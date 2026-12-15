@@ -1,81 +1,607 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Family Circle</title>
-<style>#t{max-height:92vh;overflow:auto;touch-action:pan-y}#q{width:100%;box-sizing:border-box;font-size:14px;padding:5px;margin-top:6px;user-select:text;-webkit-user-select:text}#lst{max-height:38vh;overflow:auto;margin-top:4px;background:#fff;border:1px solid #ddd;border-radius:4px;display:none}#lst div{padding:4px 6px;cursor:pointer;border-bottom:1px solid #eee;font-size:13px}#lst div:hover{background:#ffeeba}#lst small{color:#777}#cnt{font-size:11px;color:#666}#bt{position:fixed;top:8px;right:12px;z-index:3}#bt button{font-size:18px;width:40px;height:36px;margin-left:4px}svg{display:block;touch-action:none;cursor:grab}body{margin:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font:13px sans-serif;background:#fafafa}#t{position:fixed;top:8px;left:12px;max-width:340px;background:#fffd;padding:6px;border-radius:6px;z-index:2}#tip{position:fixed;pointer-events:none;background:#222;color:#fff;padding:6px 9px;border-radius:5px;display:none;font-size:12px}path{stroke:#fff;stroke-width:.7;cursor:pointer}text{pointer-events:none;font-size:9.5px;fill:#fff}button{margin-top:4px}</style>
-<div id=t><b>Family circle</b><br>Pinch or scroll to zoom, drag to pan, Fit to reset. Click an arc to drill into that branch; click the center to go back up. Hover for spouse(s). † = deceased.<br><span id=path></span><br><input id=q type=search placeholder='Search name…' autocomplete=off><div id=cnt></div><button id=tg>List all names</button><div id=lst></div></div><div id=tip></div><div id=bt><button onclick="zoomAt(1.3,innerWidth/2,innerHeight/2)">＋</button><button onclick="zoomAt(1/1.3,innerWidth/2,innerHeight/2)">－</button><button onclick="fit()">Fit</button></div><svg id=s></svg>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mangalath Family</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#ffffff;font-family:Arial,Helvetica,sans-serif;}
+  #chartSvg{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:grab;}
+  #chartSvg.dragging{cursor:grabbing;}
+  .arc{cursor:pointer;}
+  .arc-label{pointer-events:none;font-family:Arial,Helvetica,sans-serif;}
+  #panel{position:fixed;top:12px;left:12px;z-index:20;background:rgba(255,255,255,.88);border:1px solid #bbb;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.15);padding:12px 14px;max-height:92vh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;width:330px;max-width:calc(100vw - 36px);box-sizing:border-box;font-size:13px;line-height:1.35;color:#222;}
+  #panel .legend-text{font-size:12px;color:#333;margin-bottom:8px;}
+  #panel .viewing{font-size:12px;margin-bottom:8px;color:#333;}
+  #panel .viewing b{color:#111;}
+  #search{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #aaa;border-radius:5px;font-size:13px;margin:2px 0 6px;background:#fff;}
+  #listBtn{padding:5px 9px;border:1px solid #999;border-radius:5px;background:#f5f5f5;font-size:12px;cursor:pointer;}
+  #listBtn:hover{background:#ececec;}
+  #counter{font-size:11px;color:#555;margin:6px 0 4px;min-height:14px;}
+  #nameList{max-height:38vh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;border-top:1px solid #ddd;display:none;}
+  .name-item{padding:6px 4px;border-bottom:1px solid #eee;cursor:pointer;}
+  .name-item:hover{background:#fff6d6;}
+  .name-item .nm{font-weight:bold;color:#1f3b73;font-size:12.5px;}
+  .name-item .sub{color:#666;font-size:11.5px;margin-top:1px;}
+  #controls{position:fixed;top:12px;right:12px;z-index:20;display:flex;gap:6px;}
+  #controls button{width:38px;height:36px;border:1px solid #888;border-radius:6px;background:rgba(255,255,255,.92);font-size:19px;line-height:1;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.12);}
+  #controls button.fit{width:auto;padding:0 10px;font-size:13px;}
+  #controls button:hover{background:#f0f0f0;}
+  #tooltip{position:fixed;z-index:40;pointer-events:none;display:none;background:rgba(30,30,30,.94);color:#fff;padding:9px 11px;border-radius:6px;font-size:12.5px;line-height:1.45;max-width:310px;box-shadow:0 3px 14px rgba(0,0,0,.28);}
+  #tooltip .tt-name{font-weight:bold;font-size:13.5px;margin-bottom:2px;}
+  #tooltip .tt-part{color:#ffe9a8;}
+  #tooltip .tt-children{color:#ddd;margin-top:3px;}
+  @media (max-width:700px){
+    #panel{width:calc(100vw - 24px);top:8px;left:8px;padding:10px 11px;font-size:12px;}
+    #controls{top:auto;bottom:14px;right:12px;}
+  }
+</style>
+</head>
+<body>
+<svg id="chartSvg" xmlns="http://www.w3.org/2000/svg">
+  <g id="viewport">
+    <g id="chart"></g>
+    <g id="overlay"></g>
+  </g>
+</svg>
+
+<div id="panel">
+  <div class="legend-text">Mangalathu Family. Pinch or scroll to zoom, drag to pan, Fit to reset. Click an arc to drill into that branch; click the center to go up one level. Hover for spouse(s). † = deceased.</div>
+  <div class="viewing">Viewing: <b id="viewingName"></b></div>
+  <input id="search" type="search" placeholder="Search name…" autocomplete="off">
+  <button id="listBtn" type="button">List all names</button>
+  <div id="counter"></div>
+  <div id="nameList"></div>
+</div>
+
+<div id="controls">
+  <button id="zoomIn" type="button" title="Zoom in">＋</button>
+  <button id="zoomOut" type="button" title="Zoom out">－</button>
+  <button id="fitBtn" class="fit" type="button">Fit</button>
+</div>
+
+<div id="tooltip"></div>
+
 <script>
-const data={"n": "Kunjan MC Grand Appooppan †", "sp": ["Grand Ammoomma †"], "c": [{"n": "Kunjan †", "sp": ["Kai †", "Parvathy †"], "c": [{"n": "Janaki †", "sp": ["Madhavan †"], "c": [{"n": "Phalgunan †", "sp": ["Vasumathy"], "c": [{"n": "Mini Jasy", "sp": ["Jasy Kumaran (m. 12 JAN 1992)"], "c": [{"n": "Nanda Krishnan", "sp": [], "c": []}, {"n": "Anantha Krishnan", "sp": [], "c": []}]}, {"n": "PremjithLal", "sp": ["Geetha Premjith"], "c": [{"n": "Madhavan", "sp": [], "c": []}, {"n": "Arathy Krishna Minnu", "sp": ["Ashuvanth"], "c": [{"n": "Aditya Karthikeyan", "sp": [], "c": []}]}]}, {"n": "Sini", "sp": ["Manoj B"], "c": [{"n": "Krishnadev Unni", "sp": [], "c": []}]}]}, {"n": "Retnamma", "sp": ["Reghu †"], "c": [{"n": "Rajesh Regu", "sp": ["Rengeetha"], "c": [{"n": "Kannan", "sp": [], "c": []}]}, {"n": "Rani Reghu", "sp": [], "c": []}]}, {"n": "MadanaMohan", "sp": ["Radhamma"], "c": [{"n": "Mahesh", "sp": ["Lincy"], "c": []}, {"n": "Munna", "sp": ["Praseetha"], "c": [{"n": "Eva", "sp": [], "c": []}, {"n": "Adharve", "sp": [], "c": []}]}, {"n": "Anju", "sp": ["Biju"], "c": [{"n": "Vignesh", "sp": [], "c": []}, {"n": "Lekshmikutty", "sp": [], "c": []}]}]}]}, {"n": "Kunjulekekshmi †", "sp": ["Kunjupillai Kunjulekshmi †"], "c": [{"n": "Sudersanan †", "sp": ["Sarasamma †"], "c": []}, {"n": "Santhamma †", "sp": ["Raghavan †"], "c": [{"n": "Bijukumar", "sp": ["Rajasree"], "c": []}]}, {"n": "Ponnamma Uthaman †", "sp": ["Uthaman †"], "c": [{"n": "Ambika", "sp": ["Ajith"], "c": []}, {"n": "Renuka", "sp": ["Sudharam"], "c": []}, {"n": "Girija †", "sp": [], "c": []}, {"n": "Rema", "sp": ["SabuRaj"], "c": []}, {"n": "Venu", "sp": ["Jayalatha"], "c": []}]}]}, {"n": "Ammakunju †", "sp": ["Krishnan MK †"], "c": [{"n": "Vamadevn †", "sp": ["Lalitha Vamadevan"], "c": [{"n": "Krishnan", "sp": ["Santhi"], "c": []}, {"n": "Jayasree", "sp": ["Radhakrishnan"], "c": []}, {"n": "Maya Sam", "sp": ["Sam"], "c": []}]}, {"n": "Vilasini", "sp": ["Kumaran"], "c": [{"n": "Radhakrishnan", "sp": ["Vasanthi"], "c": []}, {"n": "Gopalakrishnan †", "sp": ["Ramani"], "c": []}, {"n": "Murali †", "sp": ["Prameela"], "c": []}, {"n": "Venu", "sp": ["Sujatha"], "c": []}, {"n": "Rani †", "sp": ["Shyam †"], "c": []}, {"n": "Ambili", "sp": ["Sasi"], "c": []}, {"n": "Veena", "sp": ["Anil"], "c": []}]}, {"n": "ThulasiBhai †", "sp": ["Purushothaman †"], "c": [{"n": "Binu (Chotti)", "sp": ["Vrinda"], "c": []}]}, {"n": "Natarajan †", "sp": ["Kamalamma †"], "c": [{"n": "Leena", "sp": ["Viswakumar"], "c": []}, {"n": "Hari", "sp": ["Divya"], "c": []}, {"n": "Pramesh", "sp": ["Rejitha"], "c": []}]}]}]}, {"n": "Krishnan MC †", "sp": ["Echiramma †"], "c": [{"n": "Velayudhan VK †", "sp": ["Devaki †"], "c": [{"n": "Thankamma †", "sp": ["Sukumaran †"], "c": [{"n": "Madhu", "sp": ["Girija"], "c": []}, {"n": "Balachandran †", "sp": ["Beena Balachandran"], "c": []}, {"n": "Reghu", "sp": ["Lekha"], "c": []}, {"n": "Latha", "sp": ["Sabu"], "c": []}]}, {"n": "Balachandran VV †", "sp": [], "c": []}, {"n": "Raveendran VV †", "sp": ["Retnabhai Raveendran †", "Rethnabai †"], "c": [{"n": "Nisha", "sp": [], "c": []}, {"n": "Tensingh", "sp": [], "c": []}]}, {"n": "Sarasamma †", "sp": ["Sudersanan †", "Sudersanan †"], "c": [{"n": "Seetha", "sp": ["Santhosh Anikkuttan"], "c": []}, {"n": "Usha", "sp": ["Babu"], "c": []}]}, {"n": "Vijayan †", "sp": ["Baby Saraswathy †"], "c": [{"n": "Rajeev", "sp": ["Anju Rajeev"], "c": []}, {"n": "Seema", "sp": ["Thampi"], "c": []}, {"n": "Jaya", "sp": ["Ajith"], "c": []}]}, {"n": "Surendran", "sp": ["Subha"], "c": [{"n": "Jyothi Rajeev", "sp": ["Rajeev"], "c": []}, {"n": "Joel", "sp": ["Anjana"], "c": []}, {"n": "Naveen", "sp": [], "c": []}]}, {"n": "Vijaymma †", "sp": ["Ramesan"], "c": [{"n": "Nayanthara", "sp": ["Arun"], "c": []}, {"n": "Unnikrishnan", "sp": ["Deepa"], "c": []}, {"n": "Jayakrishnan", "sp": ["Nisha"], "c": []}]}, {"n": "Murali", "sp": ["Jayanthi"], "c": [{"n": "Anand", "sp": [], "c": []}]}, {"n": "Unnikrishnan", "sp": ["Sobha"], "c": [{"n": "Manu Krishnan", "sp": ["Gayathri"], "c": []}, {"n": "Meena Krishnan", "sp": ["Biju"], "c": []}]}, {"n": "Venugopalan", "sp": ["Asha"], "c": [{"n": "Prasanth", "sp": [], "c": []}, {"n": "Aswin", "sp": [], "c": []}]}, {"n": "Remadevi", "sp": ["Raveendranathan"], "c": [{"n": "Bindhu", "sp": ["Vivek"], "c": []}, {"n": "Aju", "sp": ["Sreeja"], "c": []}, {"n": "Rajesh", "sp": ["Anuradha"], "c": []}]}, {"n": "VVGiri", "sp": ["Girijadevi"], "c": [{"n": "VishnuGiri", "sp": ["SumiSurendran"], "c": []}, {"n": "VarunVGiri", "sp": ["DeboPriya"], "c": []}]}]}]}, {"n": "Koma †", "sp": ["Ayyappan †"], "c": [{"n": "Devaki †", "sp": ["Velayudhan VK †"], "c": []}, {"n": "Kunjupillai Kunjulekshmi †", "sp": ["Kunjulekekshmi †"], "c": []}, {"n": "BhavaniAmma †", "sp": ["Baladevan †"], "c": [{"n": "Sreerenganathan †", "sp": ["Sreekumari"], "c": []}, {"n": "Radhakrishnan", "sp": ["Pennamma"], "c": []}, {"n": "Chandralekha", "sp": ["Padmarajan"], "c": []}, {"n": "Venugopal", "sp": ["Ambujam"], "c": []}, {"n": "Jayalekha", "sp": ["Madhu"], "c": []}, {"n": "Jayakrishnan", "sp": ["Uma"], "c": []}]}, {"n": "Saradha †", "sp": ["Vasudevan C †"], "c": [{"n": "Bhanudevan", "sp": ["Indira"], "c": []}, {"n": "Sreedevi", "sp": ["Sreedharan"], "c": []}, {"n": "Sudevi", "sp": ["Raju"], "c": []}, {"n": "Anidevan", "sp": ["Geethakumari"], "c": []}, {"n": "Mangaladevi", "sp": ["Sreekumar"], "c": []}, {"n": "Meeradevi (Dolly)", "sp": ["Devarajan"], "c": []}, {"n": "Sajeevdev", "sp": ["Jiji"], "c": []}]}, {"n": "Bhaskaran †", "sp": ["Omana"], "c": [{"n": "Vrinda", "sp": ["Asokan"], "c": []}, {"n": "Nanda (Hyma)", "sp": ["Murali †"], "c": []}]}]}, {"n": "Vava †", "sp": ["Kunjupillai (Vava) †"], "c": [{"n": "Krishnan MK †", "sp": ["Ammakunju †"], "c": []}, {"n": "Karthiyayani †", "sp": ["Padmanabhan †"], "c": [{"n": "Vasudevan MK †", "sp": ["Sumathi †"], "c": [{"n": "Sarala", "sp": ["Vijayan"], "c": []}, {"n": "Radha", "sp": ["Rajappan †"], "c": []}, {"n": "Jayprakash †", "sp": ["Sarojini Jayaprakash †"], "c": []}, {"n": "Geetha Swaminathan", "sp": ["Swaminathan"], "c": []}, {"n": "Gopinath", "sp": ["Suraja"], "c": []}, {"n": "Beena Suseelan", "sp": ["Suseelan"], "c": []}]}, {"n": "Viswanathan †", "sp": ["Maniyamma †"], "c": [{"n": "Sudevan", "sp": ["Beena Sudevan"], "c": []}, {"n": "Sulekha", "sp": ["Praseethan"], "c": []}, {"n": "Sunilkumar", "sp": ["Jayasree Sunil Kumar"], "c": []}, {"n": "Suresh", "sp": ["Betty"], "c": []}, {"n": "Subhash", "sp": ["Neena"], "c": []}, {"n": "Sudevi", "sp": ["Shaji"], "c": []}, {"n": "Surekha", "sp": ["Jayapalan"], "c": []}]}, {"n": "Chandramathi †", "sp": ["Rajappan †"], "c": [{"n": "Umadevi", "sp": ["Rajappan"], "c": []}, {"n": "Raju", "sp": ["Vasanthi"], "c": []}, {"n": "Jayaraj", "sp": ["Renuka Jayaraj"], "c": []}]}, {"n": "Kanakamma †", "sp": ["Karunakaran †"], "c": [{"n": "Deepthi", "sp": ["Sumej Saleel"], "c": []}, {"n": "Dipu", "sp": ["Asha Dipu"], "c": []}]}, {"n": "Ponnamma Sadasivan", "sp": ["Sadasivan †"], "c": [{"n": "Raji", "sp": ["Suresh"], "c": []}, {"n": "Sheela", "sp": ["Parthasarathi"], "c": []}, {"n": "Vinodh", "sp": ["Ajitha"], "c": []}]}]}, {"n": "Gopalan MK", "sp": ["Sarojini Gopalan"], "c": [{"n": "Dileep †", "sp": ["Girija"], "c": []}, {"n": "Molly", "sp": ["Mohanachandran"], "c": []}]}]}, {"n": "Kesavan †", "sp": ["Bhavani †"], "c": [{"n": "MK Sanu †", "sp": ["Rathnamma †"], "c": [{"n": "Renjith", "sp": ["Maya Renjith"], "c": []}, {"n": "Rekha", "sp": ["Krishnan"], "c": []}, {"n": "Geetha Jyothi", "sp": ["Jyothi"], "c": []}, {"n": "Seetha", "sp": ["Prasanth Kumar"], "c": []}, {"n": "Haris", "sp": ["Mini Haris"], "c": []}]}]}, {"n": "Sankaran †", "sp": ["Kunjamma †"], "c": [{"n": "Sumathi †", "sp": ["Vasudevan MK †"], "c": []}, {"n": "Thilakan †", "sp": [], "c": []}, {"n": "Pavithran †", "sp": ["Ponnamma Pavithran"], "c": [{"n": "Sanath †", "sp": ["Bini"], "c": []}, {"n": "Usha Pavithran", "sp": ["Sujatha Babu"], "c": []}, {"n": "Mini Murali", "sp": ["Muraleedharan"], "c": []}]}]}, {"n": "Govindan †", "sp": ["Meenakshi †"], "c": [{"n": "Sarojini Gopalan", "sp": ["Gopalan MK"], "c": []}, {"n": "Rajasimhan †", "sp": ["Chandbibi †"], "c": [{"n": "Sajin Raj", "sp": [], "c": []}, {"n": "Sunil Raj", "sp": [], "c": []}]}, {"n": "Sathyadevan †", "sp": ["Lalitha Sathyadevan †"], "c": [{"n": "Sarath (Moni)", "sp": ["Suja"], "c": []}, {"n": "Usha", "sp": ["Jayapalan"], "c": []}, {"n": "Manju", "sp": ["Laiju"], "c": []}]}, {"n": "Retnabhai Raveendran †", "sp": ["Raveendran VV †"], "c": []}, {"n": "Jagadeesh †", "sp": [], "c": []}]}, {"n": "Ammukunju †", "sp": ["Kunjupillai Ammukunju"], "c": [{"n": "Kochuparu", "sp": ["Narayanan †"], "c": [{"n": "Balakrishnan †", "sp": ["Ponnamma Balakrishnan †"], "c": [{"n": "Sheela †", "sp": ["Mohanan"], "c": []}, {"n": "Usha", "sp": ["Venu †"], "c": []}]}, {"n": "Lalitha Ravisingh †", "sp": ["Ravisingh †"], "c": [{"n": "Manoj", "sp": ["Geetha Manoj"], "c": []}]}]}]}]};
-function cnt(n){n.l=n.c.length?n.c.reduce((a,c)=>a+cnt(c),0):1;return n.l}cnt(data);(function par(n){n.c.forEach(k=>{k.p=n;par(k)})})(data);
-const pal=['#1f3b73','#0b7a75','#a64b00','#7a1f8f','#2e7d32','#b00020','#455a64','#6d4c41','#00695c','#c2185b'];
-(function col(n,c,i){n.col=c;n.c.forEach((k,j)=>col(k,i==null?pal[j%10]:c))})(data,'#333',null);
-function maxd(n){return 1+Math.max(0,...n.c.map(maxd))}
-const svg=document.getElementById('s'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
-let cur=data,stack=[],vp,ZZ=1,K=1,TX=0,TY=0,moved=false;
-function apply(){vp.setAttribute('transform',`translate(${TX},${TY})scale(${K})`)}
-function fit(){K=0.96*Math.min(innerWidth,innerHeight)/ZZ;TX=(innerWidth-ZZ*K)/2;TY=(innerHeight-ZZ*K)/2;apply()}
-function zoomAt(f,cx,cy){const nk=Math.min(12,Math.max(.1,K*f));f=nk/K;TX=cx-(cx-TX)*f;TY=cy-(cy-TY)*f;K=nk;apply()}
-svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
-const P=new Map();let g1=null,g2=null;
-function mid(){const v=[...P.values()];return{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)||1}}
-function snap(){if(P.size==1){const v=[...P.values()][0];g1={x:v.x,y:v.y,tx:TX,ty:TY};g2=null}else if(P.size>=2){const m=mid();g2={d:m.d,k:K,wx:(m.x-TX)/K,wy:(m.y-TY)/K};g1=null}}
-svg.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size==1)moved=false;else moved=true;snap()});
-addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(P.size>=2&&g2){const m=mid();K=Math.min(12,Math.max(.1,g2.k*m.d/g2.d));TX=m.x-g2.wx*K;TY=m.y-g2.wy*K;moved=true;apply()}
- else if(g1){const dx=e.clientX-g1.x,dy=e.clientY-g1.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){TX=g1.tx+dx;TY=g1.ty+dy;apply()}}});
-function up(e){P.delete(e.pointerId);snap();setTimeout(()=>{if(P.size==0)moved=false},50)}
-addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const DATA = {"rootId": "I40", "palette": ["#1f3b73", "#0b7a75", "#a64b00", "#7a1f8f", "#2e7d32", "#b00020", "#455a64", "#6d4c41", "#00695c", "#c2185b"], "nodes": {"I40": {"id": "I40", "name": "GrandAppooppan Kunjan MC", "deceased": true, "parent": null, "partners": [{"id": "I39", "name": "GrandAmmoomma", "deceased": true, "marr": null}], "children": ["I26", "I41", "I44", "I45", "I46", "I47", "I48", "I49"], "depth": 0, "leaf": 123, "color": -1}, "I26": {"id": "I26", "name": "Kunjan", "deceased": true, "parent": "I40", "partners": [{"id": "I27", "name": "Kai", "deceased": true, "marr": null}, {"id": "I42", "name": "Parvathy", "deceased": true, "marr": null}], "children": ["I17", "I28", "I43"], "depth": 1, "leaf": 34, "color": 0}, "I17": {"id": "I17", "name": "Janaki", "deceased": true, "parent": "I26", "partners": [{"id": "I16", "name": "Madhavan", "deceased": true, "marr": null}], "children": ["I5", "I18", "I19"], "depth": 2, "leaf": 12, "color": 0}, "I5": {"id": "I5", "name": "Phalgunan", "deceased": true, "parent": "I17", "partners": [{"id": "I6", "name": "Vasumathy", "deceased": false, "marr": null}], "children": ["I2", "I7", "I12"], "depth": 3, "leaf": 5, "color": 0}, "I2": {"id": "I2", "name": "Mini Jasy", "deceased": false, "parent": "I5", "partners": [{"id": "I1", "name": "Jasy Kumaran", "deceased": false, "marr": null}], "children": ["I3", "I4"], "depth": 4, "leaf": 2, "color": 0}, "I3": {"id": "I3", "name": "Nanda Krishnan", "deceased": false, "parent": "I2", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I4": {"id": "I4", "name": "Anantha Krishnan", "deceased": false, "parent": "I2", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I7": {"id": "I7", "name": "PremjithLal", "deceased": false, "parent": "I5", "partners": [{"id": "I8", "name": "Geetha", "deceased": false, "marr": null}], "children": ["I9", "I10"], "depth": 4, "leaf": 2, "color": 0}, "I9": {"id": "I9", "name": "Madhavan", "deceased": false, "parent": "I7", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I10": {"id": "I10", "name": "Arathy Krishna", "deceased": false, "parent": "I7", "partners": [{"id": "I11", "name": "Ashuvanth", "deceased": false, "marr": null}], "children": ["I15"], "depth": 5, "leaf": 1, "color": 0}, "I15": {"id": "I15", "name": "Aditya Karthikeyan", "deceased": false, "parent": "I10", "partners": [], "children": [], "depth": 6, "leaf": 1, "color": 0}, "I12": {"id": "I12", "name": "Sini", "deceased": false, "parent": "I5", "partners": [{"id": "I13", "name": "Manoj B", "deceased": false, "marr": null}], "children": ["I14"], "depth": 4, "leaf": 1, "color": 0}, "I14": {"id": "I14", "name": "Krishnadev", "deceased": false, "parent": "I12", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I18": {"id": "I18", "name": "Retnamma", "deceased": false, "parent": "I17", "partners": [{"id": "I21", "name": "Raghu", "deceased": true, "marr": null}], "children": ["I22", "I23"], "depth": 3, "leaf": 2, "color": 0}, "I22": {"id": "I22", "name": "Rajesh Raghu", "deceased": false, "parent": "I18", "partners": [{"id": "I24", "name": "Rengeetha", "deceased": false, "marr": null}], "children": ["I25"], "depth": 4, "leaf": 1, "color": 0}, "I25": {"id": "I25", "name": "Raaghav Rajesh", "deceased": false, "parent": "I22", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I23": {"id": "I23", "name": "Rani Raghu", "deceased": false, "parent": "I18", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I19": {"id": "I19", "name": "MadanaMohan", "deceased": false, "parent": "I17", "partners": [{"id": "I20", "name": "Radhamma", "deceased": false, "marr": null}], "children": ["I29", "I30", "I31"], "depth": 3, "leaf": 5, "color": 0}, "I29": {"id": "I29", "name": "Mahesh", "deceased": false, "parent": "I19", "partners": [{"id": "I32", "name": "Lincy", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I30": {"id": "I30", "name": "Manmohan P M", "deceased": false, "parent": "I19", "partners": [{"id": "I33", "name": "Praseetha", "deceased": false, "marr": null}], "children": ["I37", "I38"], "depth": 4, "leaf": 2, "color": 0}, "I37": {"id": "I37", "name": "Eva", "deceased": false, "parent": "I30", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I38": {"id": "I38", "name": "Adharv", "deceased": false, "parent": "I30", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I31": {"id": "I31", "name": "Anju", "deceased": false, "parent": "I19", "partners": [{"id": "I34", "name": "Biju", "deceased": false, "marr": null}], "children": ["I35", "I36"], "depth": 4, "leaf": 2, "color": 0}, "I35": {"id": "I35", "name": "Vignesh", "deceased": false, "parent": "I31", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I36": {"id": "I36", "name": "Lekshmikutty", "deceased": false, "parent": "I31", "partners": [], "children": [], "depth": 5, "leaf": 1, "color": 0}, "I28": {"id": "I28", "name": "Kunjulekekshmi", "deceased": true, "parent": "I26", "partners": [{"id": "I158", "name": "Kunjupillai", "deceased": true, "marr": null}], "children": ["I159", "I162", "I166"], "depth": 2, "leaf": 8, "color": 0}, "I159": {"id": "I159", "name": "Sudersanan", "deceased": true, "parent": "I28", "partners": [{"id": "I68", "name": "Sarasamma", "deceased": true, "marr": null}], "children": ["I69", "I160"], "depth": 3, "leaf": 2, "color": 0}, "I69": {"id": "I69", "name": "Seetha", "deceased": false, "parent": "I159", "partners": [{"id": "I70", "name": "Santhosh Anikkuttan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I160": {"id": "I160", "name": "Usha", "deceased": false, "parent": "I159", "partners": [{"id": "I161", "name": "Babu", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I162": {"id": "I162", "name": "Santhamma", "deceased": true, "parent": "I28", "partners": [{"id": "I163", "name": "Raghavan", "deceased": true, "marr": null}], "children": ["I164"], "depth": 3, "leaf": 1, "color": 0}, "I164": {"id": "I164", "name": "Bijukumar", "deceased": false, "parent": "I162", "partners": [{"id": "I165", "name": "Rajasree", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I166": {"id": "I166", "name": "Ponnamma", "deceased": true, "parent": "I28", "partners": [{"id": "I167", "name": "Uthaman", "deceased": true, "marr": null}], "children": ["I168", "I170", "I172", "I173", "I175"], "depth": 3, "leaf": 5, "color": 0}, "I168": {"id": "I168", "name": "Ambika", "deceased": false, "parent": "I166", "partners": [{"id": "I169", "name": "Ajith", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I170": {"id": "I170", "name": "Renuka", "deceased": false, "parent": "I166", "partners": [{"id": "I171", "name": "Sudharam", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I172": {"id": "I172", "name": "Girija", "deceased": true, "parent": "I166", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I173": {"id": "I173", "name": "Rema", "deceased": false, "parent": "I166", "partners": [{"id": "I174", "name": "SabuRaj", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I175": {"id": "I175", "name": "Venu", "deceased": false, "parent": "I166", "partners": [{"id": "I176", "name": "Jayalatha", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I43": {"id": "I43", "name": "Ammakunju", "deceased": true, "parent": "I26", "partners": [{"id": "I121", "name": "Krishnan MK", "deceased": true, "marr": null}], "children": ["I122", "I130", "I146", "I150"], "depth": 2, "leaf": 14, "color": 0}, "I122": {"id": "I122", "name": "Vamadevn", "deceased": true, "parent": "I43", "partners": [{"id": "I123", "name": "Lalitha Vamadevan", "deceased": false, "marr": null}], "children": ["I124", "I125", "I127"], "depth": 3, "leaf": 3, "color": 0}, "I124": {"id": "I124", "name": "Krishnan", "deceased": false, "parent": "I122", "partners": [{"id": "I129", "name": "Santhi", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I125": {"id": "I125", "name": "Jayasree", "deceased": false, "parent": "I122", "partners": [{"id": "I126", "name": "Radhakrishnan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I127": {"id": "I127", "name": "Maya Sam", "deceased": false, "parent": "I122", "partners": [{"id": "I128", "name": "Sam", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I130": {"id": "I130", "name": "Vilasini", "deceased": false, "parent": "I43", "partners": [{"id": "I131", "name": "Kumaran", "deceased": false, "marr": null}], "children": ["I132", "I134", "I136", "I138", "I140", "I142", "I144"], "depth": 3, "leaf": 7, "color": 0}, "I132": {"id": "I132", "name": "Radhakrishnan", "deceased": false, "parent": "I130", "partners": [{"id": "I133", "name": "Vasanthi", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I134": {"id": "I134", "name": "Gopalakrishnan", "deceased": true, "parent": "I130", "partners": [{"id": "I135", "name": "Ramani", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I136": {"id": "I136", "name": "Murali", "deceased": true, "parent": "I130", "partners": [{"id": "I137", "name": "Prameela", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I138": {"id": "I138", "name": "Venu", "deceased": false, "parent": "I130", "partners": [{"id": "I139", "name": "Sujatha", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I140": {"id": "I140", "name": "Rani", "deceased": true, "parent": "I130", "partners": [{"id": "I141", "name": "Shyam", "deceased": true, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I142": {"id": "I142", "name": "Ambili", "deceased": false, "parent": "I130", "partners": [{"id": "I143", "name": "Sasi", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I144": {"id": "I144", "name": "Veena", "deceased": false, "parent": "I130", "partners": [{"id": "I145", "name": "Anil", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I146": {"id": "I146", "name": "ThulasiBhai", "deceased": true, "parent": "I43", "partners": [{"id": "I147", "name": "Purushothaman", "deceased": true, "marr": null}], "children": ["I148"], "depth": 3, "leaf": 1, "color": 0}, "I148": {"id": "I148", "name": "Binu (Chotti)", "deceased": false, "parent": "I146", "partners": [{"id": "I149", "name": "Vrinda", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I150": {"id": "I150", "name": "Natarajan", "deceased": true, "parent": "I43", "partners": [{"id": "I151", "name": "Kamalamma", "deceased": true, "marr": null}], "children": ["I152", "I154", "I156"], "depth": 3, "leaf": 3, "color": 0}, "I152": {"id": "I152", "name": "Leena", "deceased": false, "parent": "I150", "partners": [{"id": "I153", "name": "Viswakumar", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I154": {"id": "I154", "name": "Hari", "deceased": false, "parent": "I150", "partners": [{"id": "I155", "name": "Divya", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I156": {"id": "I156", "name": "Pramesh", "deceased": false, "parent": "I150", "partners": [{"id": "I157", "name": "Rejitha", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 0}, "I41": {"id": "I41", "name": "Krishnan MC", "deceased": true, "parent": "I40", "partners": [{"id": "I50", "name": "Echiramma", "deceased": true, "marr": null}], "children": ["I51"], "depth": 1, "leaf": 27, "color": 1}, "I51": {"id": "I51", "name": "Velayudhan VK", "deceased": true, "parent": "I41", "partners": [{"id": "I52", "name": "Devaki", "deceased": true, "marr": null}], "children": ["I53", "I63", "I64", "I68", "I71", "I79", "I86", "I94", "I97", "I103", "I107", "I115"], "depth": 2, "leaf": 27, "color": 1}, "I53": {"id": "I53", "name": "Thankamma", "deceased": true, "parent": "I51", "partners": [{"id": "I54", "name": "Sukumaran", "deceased": true, "marr": null}], "children": ["I55", "I57", "I59", "I61"], "depth": 3, "leaf": 4, "color": 1}, "I55": {"id": "I55", "name": "Madhu", "deceased": false, "parent": "I53", "partners": [{"id": "I56", "name": "Girija", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I57": {"id": "I57", "name": "Balachandran", "deceased": true, "parent": "I53", "partners": [{"id": "I58", "name": "Beena", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I59": {"id": "I59", "name": "Reghu", "deceased": false, "parent": "I53", "partners": [{"id": "I60", "name": "Lekha", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I61": {"id": "I61", "name": "Latha", "deceased": false, "parent": "I53", "partners": [{"id": "I62", "name": "Sabu", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I63": {"id": "I63", "name": "Balachandran VV", "deceased": true, "parent": "I51", "partners": [], "children": [], "depth": 3, "leaf": 1, "color": 1}, "I64": {"id": "I64", "name": "Raveendran VV", "deceased": true, "parent": "I51", "partners": [{"id": "I65", "name": "Rethnabai", "deceased": true, "marr": null}], "children": ["I66", "I67"], "depth": 3, "leaf": 2, "color": 1}, "I66": {"id": "I66", "name": "Nisha", "deceased": false, "parent": "I64", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I67": {"id": "I67", "name": "Tensingh", "deceased": false, "parent": "I64", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I68": {"id": "I68", "name": "Sarasamma", "deceased": true, "parent": "I51", "partners": [{"id": "I159", "name": "Sudersanan", "deceased": true, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 1}, "I71": {"id": "I71", "name": "Vijayan", "deceased": true, "parent": "I51", "partners": [{"id": "I72", "name": "Baby Saraswathy", "deceased": true, "marr": null}], "children": ["I73", "I75", "I77"], "depth": 3, "leaf": 3, "color": 1}, "I73": {"id": "I73", "name": "Rajeev", "deceased": false, "parent": "I71", "partners": [{"id": "I74", "name": "Anju Rajeev", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I75": {"id": "I75", "name": "Seema", "deceased": false, "parent": "I71", "partners": [{"id": "I76", "name": "Thampi", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I77": {"id": "I77", "name": "Jaya", "deceased": false, "parent": "I71", "partners": [{"id": "I78", "name": "Ajith", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I79": {"id": "I79", "name": "Surendran", "deceased": false, "parent": "I51", "partners": [{"id": "I80", "name": "Subha", "deceased": false, "marr": null}], "children": ["I81", "I83", "I85"], "depth": 3, "leaf": 3, "color": 1}, "I81": {"id": "I81", "name": "Jyothi", "deceased": false, "parent": "I79", "partners": [{"id": "I82", "name": "Rajeev", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I83": {"id": "I83", "name": "Joel", "deceased": false, "parent": "I79", "partners": [{"id": "I84", "name": "Anjana", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I85": {"id": "I85", "name": "Naveen", "deceased": false, "parent": "I79", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I86": {"id": "I86", "name": "Vijaymma", "deceased": true, "parent": "I51", "partners": [{"id": "I87", "name": "Ramesan", "deceased": false, "marr": null}], "children": ["I88", "I90", "I92"], "depth": 3, "leaf": 3, "color": 1}, "I88": {"id": "I88", "name": "Nayanthara", "deceased": false, "parent": "I86", "partners": [{"id": "I89", "name": "Arun", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I90": {"id": "I90", "name": "Unnikrishnan", "deceased": false, "parent": "I86", "partners": [{"id": "I91", "name": "Deepa", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I92": {"id": "I92", "name": "Jayakrishnan", "deceased": false, "parent": "I86", "partners": [{"id": "I93", "name": "Nisha", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I94": {"id": "I94", "name": "Murali", "deceased": false, "parent": "I51", "partners": [{"id": "I95", "name": "Jayanthi", "deceased": false, "marr": null}], "children": ["I96"], "depth": 3, "leaf": 1, "color": 1}, "I96": {"id": "I96", "name": "Anand", "deceased": false, "parent": "I94", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I97": {"id": "I97", "name": "Unnikrishnan", "deceased": false, "parent": "I51", "partners": [{"id": "I98", "name": "Sobha", "deceased": false, "marr": null}], "children": ["I99", "I101"], "depth": 3, "leaf": 2, "color": 1}, "I99": {"id": "I99", "name": "Manu Krishnan", "deceased": false, "parent": "I97", "partners": [{"id": "I100", "name": "Gayathri", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I101": {"id": "I101", "name": "Meena Krishnan", "deceased": false, "parent": "I97", "partners": [{"id": "I102", "name": "Biju", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I103": {"id": "I103", "name": "Venugopalan", "deceased": false, "parent": "I51", "partners": [{"id": "I104", "name": "Asha", "deceased": false, "marr": null}], "children": ["I105", "I106"], "depth": 3, "leaf": 2, "color": 1}, "I105": {"id": "I105", "name": "Prasanth", "deceased": false, "parent": "I103", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I106": {"id": "I106", "name": "Aswin", "deceased": false, "parent": "I103", "partners": [], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I107": {"id": "I107", "name": "Remadevi", "deceased": false, "parent": "I51", "partners": [{"id": "I108", "name": "Raveendranathan", "deceased": false, "marr": null}], "children": ["I109", "I111", "I113"], "depth": 3, "leaf": 3, "color": 1}, "I109": {"id": "I109", "name": "Bindhu", "deceased": false, "parent": "I107", "partners": [{"id": "I110", "name": "Vivek", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I111": {"id": "I111", "name": "Aju", "deceased": false, "parent": "I107", "partners": [{"id": "I112", "name": "Sreeja", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I113": {"id": "I113", "name": "Rajesh", "deceased": false, "parent": "I107", "partners": [{"id": "I114", "name": "Anuradha", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I115": {"id": "I115", "name": "VVGiri", "deceased": false, "parent": "I51", "partners": [{"id": "I116", "name": "Girijadevi", "deceased": false, "marr": null}], "children": ["I117", "I119"], "depth": 3, "leaf": 2, "color": 1}, "I117": {"id": "I117", "name": "VishnuGiri", "deceased": false, "parent": "I115", "partners": [{"id": "I118", "name": "SumiSurendran", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I119": {"id": "I119", "name": "VarunVGiri", "deceased": false, "parent": "I115", "partners": [{"id": "I120", "name": "DeboPriya", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 1}, "I44": {"id": "I44", "name": "Koma", "deceased": true, "parent": "I40", "partners": [{"id": "I177", "name": "Ayyappan", "deceased": true, "marr": null}], "children": ["I52", "I158", "I178", "I180", "I182"], "depth": 1, "leaf": 17, "color": 2}, "I52": {"id": "I52", "name": "Devaki", "deceased": true, "parent": "I44", "partners": [{"id": "I51", "name": "Velayudhan VK", "deceased": true, "marr": null}], "children": [], "depth": 2, "leaf": 1, "color": 2}, "I158": {"id": "I158", "name": "Kunjupillai", "deceased": true, "parent": "I44", "partners": [{"id": "I28", "name": "Kunjulekekshmi", "deceased": true, "marr": null}], "children": [], "depth": 2, "leaf": 1, "color": 2}, "I178": {"id": "I178", "name": "BhavaniAmma", "deceased": true, "parent": "I44", "partners": [{"id": "I179", "name": "Baladevan", "deceased": true, "marr": null}], "children": ["I184", "I186", "I188", "I190", "I192", "I194"], "depth": 2, "leaf": 6, "color": 2}, "I184": {"id": "I184", "name": "Sreerenganathan", "deceased": true, "parent": "I178", "partners": [{"id": "I185", "name": "Sreekumari", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I186": {"id": "I186", "name": "Radhakrishnan", "deceased": false, "parent": "I178", "partners": [{"id": "I187", "name": "Pennamma", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I188": {"id": "I188", "name": "Chandralekha", "deceased": false, "parent": "I178", "partners": [{"id": "I189", "name": "Padmarajan", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I190": {"id": "I190", "name": "Venugopal", "deceased": false, "parent": "I178", "partners": [{"id": "I191", "name": "Ambujam", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I192": {"id": "I192", "name": "Jayalekha", "deceased": false, "parent": "I178", "partners": [{"id": "I193", "name": "Madhu", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I194": {"id": "I194", "name": "Jayakrishnan", "deceased": false, "parent": "I178", "partners": [{"id": "I195", "name": "Uma", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I180": {"id": "I180", "name": "Saradha", "deceased": true, "parent": "I44", "partners": [{"id": "I181", "name": "Vasudevan C", "deceased": true, "marr": null}], "children": ["I196", "I198", "I200", "I202", "I204", "I206", "I208"], "depth": 2, "leaf": 7, "color": 2}, "I196": {"id": "I196", "name": "Bhanudevan", "deceased": false, "parent": "I180", "partners": [{"id": "I197", "name": "Indira", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I198": {"id": "I198", "name": "Sreedevi", "deceased": false, "parent": "I180", "partners": [{"id": "I199", "name": "Sreedharan", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I200": {"id": "I200", "name": "Sudevi", "deceased": false, "parent": "I180", "partners": [{"id": "I201", "name": "Raju", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I202": {"id": "I202", "name": "Anidevan", "deceased": false, "parent": "I180", "partners": [{"id": "I203", "name": "Geethakumari", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I204": {"id": "I204", "name": "Mangaladevi", "deceased": false, "parent": "I180", "partners": [{"id": "I205", "name": "Sreekumar", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I206": {"id": "I206", "name": "Meeradevi (Dolly)", "deceased": false, "parent": "I180", "partners": [{"id": "I207", "name": "Devarajan", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I208": {"id": "I208", "name": "Sajeevdev", "deceased": false, "parent": "I180", "partners": [{"id": "I209", "name": "Jiji", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I182": {"id": "I182", "name": "Bhaskaran", "deceased": true, "parent": "I44", "partners": [{"id": "I183", "name": "Omana", "deceased": false, "marr": null}], "children": ["I210", "I212"], "depth": 2, "leaf": 2, "color": 2}, "I210": {"id": "I210", "name": "Vrinda", "deceased": false, "parent": "I182", "partners": [{"id": "I211", "name": "Asokan", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I212": {"id": "I212", "name": "Nanda (Hyma)", "deceased": false, "parent": "I182", "partners": [{"id": "I213", "name": "Murali", "deceased": true, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 2}, "I45": {"id": "I45", "name": "Vava", "deceased": true, "parent": "I40", "partners": [{"id": "I214", "name": "Kunjupillai (Vava)", "deceased": true, "marr": null}], "children": ["I121", "I215", "I217"], "depth": 1, "leaf": 24, "color": 3}, "I121": {"id": "I121", "name": "Krishnan MK", "deceased": true, "parent": "I45", "partners": [{"id": "I43", "name": "Ammakunju", "deceased": true, "marr": null}], "children": [], "depth": 2, "leaf": 1, "color": 3}, "I215": {"id": "I215", "name": "Karthiyayani", "deceased": true, "parent": "I45", "partners": [{"id": "I216", "name": "Padmanabhan", "deceased": true, "marr": null}], "children": ["I219", "I221", "I223", "I225", "I227"], "depth": 2, "leaf": 21, "color": 3}, "I219": {"id": "I219", "name": "Vasudevan MK", "deceased": true, "parent": "I215", "partners": [{"id": "I220", "name": "Sumathi", "deceased": true, "marr": null}], "children": ["I229", "I231", "I233", "I235", "I237", "I239"], "depth": 3, "leaf": 6, "color": 3}, "I229": {"id": "I229", "name": "Sarala", "deceased": false, "parent": "I219", "partners": [{"id": "I230", "name": "Vijayan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I231": {"id": "I231", "name": "Radha", "deceased": false, "parent": "I219", "partners": [{"id": "I232", "name": "Rajappan", "deceased": true, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I233": {"id": "I233", "name": "Jayprakash", "deceased": true, "parent": "I219", "partners": [{"id": "I234", "name": "Sarojini", "deceased": true, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I235": {"id": "I235", "name": "Geetha", "deceased": false, "parent": "I219", "partners": [{"id": "I236", "name": "Swaminathan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I237": {"id": "I237", "name": "Gopinath", "deceased": false, "parent": "I219", "partners": [{"id": "I238", "name": "Suraja", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I239": {"id": "I239", "name": "Beena", "deceased": false, "parent": "I219", "partners": [{"id": "I240", "name": "Suseelan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I221": {"id": "I221", "name": "Viswanathan", "deceased": true, "parent": "I215", "partners": [{"id": "I222", "name": "Maniyamma", "deceased": true, "marr": null}], "children": ["I241", "I243", "I245", "I247", "I249", "I251", "I253"], "depth": 3, "leaf": 7, "color": 3}, "I241": {"id": "I241", "name": "Sudevan", "deceased": false, "parent": "I221", "partners": [{"id": "I242", "name": "Beena Sudevan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I243": {"id": "I243", "name": "Sulekha", "deceased": false, "parent": "I221", "partners": [{"id": "I244", "name": "Praseethan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I245": {"id": "I245", "name": "Sunilkumar", "deceased": false, "parent": "I221", "partners": [{"id": "I246", "name": "Jayasree Sunil Kumar", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I247": {"id": "I247", "name": "Suresh", "deceased": false, "parent": "I221", "partners": [{"id": "I248", "name": "Betty", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I249": {"id": "I249", "name": "Subhash", "deceased": false, "parent": "I221", "partners": [{"id": "I250", "name": "Neena", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I251": {"id": "I251", "name": "Sudevi", "deceased": false, "parent": "I221", "partners": [{"id": "I252", "name": "Shaji", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I253": {"id": "I253", "name": "Surekha", "deceased": false, "parent": "I221", "partners": [{"id": "I254", "name": "Jayapalan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I223": {"id": "I223", "name": "Chandramathi", "deceased": true, "parent": "I215", "partners": [{"id": "I224", "name": "Rajappan", "deceased": true, "marr": null}], "children": ["I255", "I257", "I259"], "depth": 3, "leaf": 3, "color": 3}, "I255": {"id": "I255", "name": "Umadevi", "deceased": false, "parent": "I223", "partners": [{"id": "I256", "name": "Rajappan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I257": {"id": "I257", "name": "Raju", "deceased": false, "parent": "I223", "partners": [{"id": "I258", "name": "Vasanthi", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I259": {"id": "I259", "name": "Jayaraj", "deceased": false, "parent": "I223", "partners": [{"id": "I260", "name": "Renuka Jayaraj", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I225": {"id": "I225", "name": "Kanakamma", "deceased": true, "parent": "I215", "partners": [{"id": "I226", "name": "Karunakaran", "deceased": true, "marr": null}], "children": ["I261", "I263"], "depth": 3, "leaf": 2, "color": 3}, "I261": {"id": "I261", "name": "Deepthi", "deceased": false, "parent": "I225", "partners": [{"id": "I262", "name": "Sumej Saleel", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I263": {"id": "I263", "name": "Dipu", "deceased": false, "parent": "I225", "partners": [{"id": "I264", "name": "Asha Dipu", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I227": {"id": "I227", "name": "Ponnamma", "deceased": false, "parent": "I215", "partners": [{"id": "I228", "name": "Sadasivan", "deceased": true, "marr": null}], "children": ["I265", "I267", "I269"], "depth": 3, "leaf": 3, "color": 3}, "I265": {"id": "I265", "name": "Raji", "deceased": false, "parent": "I227", "partners": [{"id": "I266", "name": "Suresh", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I267": {"id": "I267", "name": "Sheela", "deceased": false, "parent": "I227", "partners": [{"id": "I268", "name": "Parthasarathi", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I269": {"id": "I269", "name": "Vinodh", "deceased": false, "parent": "I227", "partners": [{"id": "I270", "name": "Ajitha", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 3}, "I217": {"id": "I217", "name": "Gopalan MK", "deceased": false, "parent": "I45", "partners": [{"id": "I218", "name": "Sarojini", "deceased": false, "marr": null}], "children": ["I271", "I273"], "depth": 2, "leaf": 2, "color": 3}, "I271": {"id": "I271", "name": "Dileep", "deceased": true, "parent": "I217", "partners": [{"id": "I272", "name": "Girija", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 3}, "I273": {"id": "I273", "name": "Molly", "deceased": false, "parent": "I217", "partners": [{"id": "I274", "name": "Mohanachandran", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 3}, "I46": {"id": "I46", "name": "Kesavan", "deceased": true, "parent": "I40", "partners": [{"id": "I285", "name": "Bhavani", "deceased": true, "marr": null}], "children": ["I286"], "depth": 1, "leaf": 5, "color": 4}, "I286": {"id": "I286", "name": "MK Sanu", "deceased": true, "parent": "I46", "partners": [{"id": "I287", "name": "Rathnamma", "deceased": true, "marr": null}], "children": ["I288", "I290", "I292", "I294", "I296"], "depth": 2, "leaf": 5, "color": 4}, "I288": {"id": "I288", "name": "Renjith", "deceased": false, "parent": "I286", "partners": [{"id": "I289", "name": "Maya Renjith", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 4}, "I290": {"id": "I290", "name": "Rekha", "deceased": false, "parent": "I286", "partners": [{"id": "I291", "name": "Krishnan", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 4}, "I292": {"id": "I292", "name": "Geetha Jyothi", "deceased": false, "parent": "I286", "partners": [{"id": "I293", "name": "Jyothi", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 4}, "I294": {"id": "I294", "name": "Seetha", "deceased": false, "parent": "I286", "partners": [{"id": "I295", "name": "Prasanth Kumar", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 4}, "I296": {"id": "I296", "name": "Haris", "deceased": false, "parent": "I286", "partners": [{"id": "I297", "name": "Mini Haris", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 4}, "I47": {"id": "I47", "name": "Sankaran", "deceased": true, "parent": "I40", "partners": [{"id": "I275", "name": "Kunjamma", "deceased": true, "marr": null}], "children": ["I220", "I276", "I277"], "depth": 1, "leaf": 5, "color": 5}, "I220": {"id": "I220", "name": "Sumathi", "deceased": true, "parent": "I47", "partners": [{"id": "I219", "name": "Vasudevan MK", "deceased": true, "marr": null}], "children": [], "depth": 2, "leaf": 1, "color": 5}, "I276": {"id": "I276", "name": "Thilakan", "deceased": true, "parent": "I47", "partners": [], "children": [], "depth": 2, "leaf": 1, "color": 5}, "I277": {"id": "I277", "name": "Pavithran", "deceased": true, "parent": "I47", "partners": [{"id": "I278", "name": "Ponnamma Pavithran", "deceased": false, "marr": null}], "children": ["I279", "I281", "I283"], "depth": 2, "leaf": 3, "color": 5}, "I279": {"id": "I279", "name": "Sanath", "deceased": true, "parent": "I277", "partners": [{"id": "I280", "name": "Bini", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 5}, "I281": {"id": "I281", "name": "Usha Pavithran", "deceased": false, "parent": "I277", "partners": [{"id": "I282", "name": "Sujatha Babu", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 5}, "I283": {"id": "I283", "name": "Mini Murali", "deceased": false, "parent": "I277", "partners": [{"id": "I284", "name": "Muraleedharan", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 5}, "I48": {"id": "I48", "name": "Govindan", "deceased": true, "parent": "I40", "partners": [{"id": "I298", "name": "Meenakshi", "deceased": true, "marr": null}], "children": ["I65", "I218", "I299", "I301", "I303"], "depth": 1, "leaf": 8, "color": 6}, "I65": {"id": "I65", "name": "Rethnabai", "deceased": true, "parent": "I48", "partners": [{"id": "I64", "name": "Raveendran VV", "deceased": true, "marr": null}], "children": [], "depth": 2, "leaf": 1, "color": 6}, "I218": {"id": "I218", "name": "Sarojini", "deceased": false, "parent": "I48", "partners": [{"id": "I217", "name": "Gopalan MK", "deceased": false, "marr": null}], "children": [], "depth": 2, "leaf": 1, "color": 6}, "I299": {"id": "I299", "name": "Rajasimhan", "deceased": true, "parent": "I48", "partners": [{"id": "I300", "name": "Chandbibi", "deceased": true, "marr": null}], "children": ["I304", "I305"], "depth": 2, "leaf": 2, "color": 6}, "I304": {"id": "I304", "name": "Sajin Raj", "deceased": false, "parent": "I299", "partners": [], "children": [], "depth": 3, "leaf": 1, "color": 6}, "I305": {"id": "I305", "name": "Sunil Raj", "deceased": false, "parent": "I299", "partners": [], "children": [], "depth": 3, "leaf": 1, "color": 6}, "I301": {"id": "I301", "name": "Sathyadevan", "deceased": true, "parent": "I48", "partners": [{"id": "I302", "name": "Lalitha Sathyadevan", "deceased": true, "marr": null}], "children": ["I306", "I308", "I310"], "depth": 2, "leaf": 3, "color": 6}, "I306": {"id": "I306", "name": "Sarath (Moni)", "deceased": false, "parent": "I301", "partners": [{"id": "I307", "name": "Suja", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 6}, "I308": {"id": "I308", "name": "Usha", "deceased": false, "parent": "I301", "partners": [{"id": "I309", "name": "Jayapalan", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 6}, "I310": {"id": "I310", "name": "Manju", "deceased": false, "parent": "I301", "partners": [{"id": "I311", "name": "Laiju", "deceased": false, "marr": null}], "children": [], "depth": 3, "leaf": 1, "color": 6}, "I303": {"id": "I303", "name": "Jagadeesh", "deceased": true, "parent": "I48", "partners": [], "children": [], "depth": 2, "leaf": 1, "color": 6}, "I49": {"id": "I49", "name": "Ammukunju", "deceased": true, "parent": "I40", "partners": [{"id": "I312", "name": "Kunjupillai Ammukunju", "deceased": false, "marr": null}], "children": ["I313"], "depth": 1, "leaf": 3, "color": 7}, "I313": {"id": "I313", "name": "Kochuparu", "deceased": false, "parent": "I49", "partners": [{"id": "I314", "name": "Narayanan", "deceased": true, "marr": null}], "children": ["I315", "I317"], "depth": 2, "leaf": 3, "color": 7}, "I315": {"id": "I315", "name": "Balakrishnan", "deceased": true, "parent": "I313", "partners": [{"id": "I316", "name": "Ponnamma Balakrishnan", "deceased": true, "marr": null}], "children": ["I319", "I321"], "depth": 3, "leaf": 2, "color": 7}, "I319": {"id": "I319", "name": "Sheela", "deceased": true, "parent": "I315", "partners": [{"id": "I320", "name": "Mohanan", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 7}, "I321": {"id": "I321", "name": "Usha", "deceased": false, "parent": "I315", "partners": [{"id": "I322", "name": "Venu", "deceased": true, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 7}, "I317": {"id": "I317", "name": "Lalitha Ravisingh", "deceased": true, "parent": "I313", "partners": [{"id": "I318", "name": "Ravisingh", "deceased": true, "marr": null}], "children": ["I323"], "depth": 3, "leaf": 1, "color": 7}, "I323": {"id": "I323", "name": "Manoj", "deceased": false, "parent": "I317", "partners": [{"id": "I324", "name": "Geetha Manoj", "deceased": false, "marr": null}], "children": [], "depth": 4, "leaf": 1, "color": 7}}};
+const PALETTE = DATA.palette;
+const nodes = DATA.nodes;
+const ROOT = DATA.rootId;
+const svg = document.getElementById('chartSvg');
+const viewport = document.getElementById('viewport');
+const chartG = document.getElementById('chart');
+const overlayG = document.getElementById('overlay');
+const tooltip = document.getElementById('tooltip');
+const panel = document.getElementById('panel');
+const searchBox = document.getElementById('search');
+const listBtn = document.getElementById('listBtn');
+const nameList = document.getElementById('nameList');
+const counterEl = document.getElementById('counter');
+const viewingName = document.getElementById('viewingName');
+const NS = 'http://www.w3.org/2000/svg';
 
-function pt(r,a){return[r*Math.sin(a),-r*Math.cos(a)]}
-function arc(r0,r1,a0,a1){const l=a1-a0>Math.PI?1:0,[x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);
-return `M${x0},${y0}A${r1},${r1} 0 ${l} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${l} 0 ${x3},${y3}Z`}
-function draw(){
-const S=Math.min(innerWidth,innerHeight);
-const D=maxd(cur),rings=Math.max(D-1,1),c0=130,w=Math.max(115,(S/2-10-c0)/rings),R=c0+rings*w,fs=12,Z=2*R+20;
-svg.setAttribute('width',innerWidth);svg.setAttribute('height',innerHeight);
-tip.style.display='none';svg.innerHTML='';const g=document.createElementNS(NS,'g');g.setAttribute('transform',`translate(${Z/2},${Z/2})`);vp=document.createElementNS(NS,'g');svg.appendChild(vp);vp.appendChild(g);ZZ=Z;fit();
-document.getElementById('path').innerHTML='<br>Viewing: <b>'+cur.n+'</b>';
-function ring(n,d,a0,a1){
- if(d>=D)return;
- let a=a0;
- n.c.forEach(k=>{const s=(a1-a0)*k.l/n.l,p=document.createElementNS(NS,'path');
-  p.setAttribute('d',arc(c0+(d-1)*w,c0+d*w-1,a,a+s-0.002));p.setAttribute('fill',k.col);p.setAttribute('fill-opacity',Math.max(.5,1-d*.08));
-  k.el=p;[k.mx,k.my]=pt(c0+(d-.5)*w,a+s/2);p.onmousemove=e=>{tip.style.display='block';tip.style.left=e.clientX+12+'px';tip.style.top=e.clientY+12+'px';
-   tip.innerHTML='<b>'+k.n+'</b>'+(k.sp.length?'<br>⚭ '+k.sp.join('<br>⚭ '):'')+'<br>'+k.c.length+' children'};
-  p.onmouseleave=()=>tip.style.display='none';
-  p.onclick=()=>{if(!moved&&k.c.length){stack.push(cur);cur=k;draw()}};g.appendChild(p);
-  const tang=s*(c0+(d-.5)*w),cw=.58,avail=w-6;
-  const pn=k.sp.length?k.sp.map(z=>z.replace(/ \(m\..*\)$/,'')).join(' & '):'';
-  const one=pn?k.n+' ⚭ '+pn:k.n,mxl=Math.max(k.n.length,pn.length+2);
-  const fA=pn?Math.min(19,avail/(cw*mxl),tang/2.5):0,fB=Math.min(19,avail/(cw*one.length),tang/1.25);
-  const f=Math.max(fA,fB);
-  if(f>=5.5){const t=document.createElementNS(NS,'text'),m=a+s/2,[x,y]=pt(c0+(d-.5)*w,m);
-   let rot=m*180/Math.PI-90;if(m>Math.PI)rot+=180;t.setAttribute('transform',`translate(${x},${y})rotate(${rot})`);t.setAttribute('text-anchor','middle');t.style.fontSize=f+'px';
-   if(fA>=fB&&pn){t.innerHTML='<tspan x="0" dy="-.2em">'+k.n+'</tspan><tspan x="0" dy="1.2em" style="fill:#ffe9a8">⚭ '+pn+'</tspan>'}
-   else{t.setAttribute('dy','.35em');t.textContent=one}
-   g.appendChild(t)}
-  ring(k,d+1,a,a+s);a+=s});
-}
-ring(cur,1,0,2*Math.PI);
-const ct=document.createElementNS(NS,'circle');ct.setAttribute('r',c0-2);ct.setAttribute('fill','#eee');ct.setAttribute('stroke','#999');ct.style.cursor='pointer';ct.onmouseenter=ct.onmousemove=()=>{tip.style.display='none'};
-ct.onclick=()=>{if(!moved&&cur.p){cur=cur.p;draw()}};g.appendChild(ct);
-const pn=cur.sp.map(z=>z.replace(/ \(m\..*\)$/,'')).join(' & ');
-const ml=Math.max(cur.n.length,pn.length+2,12),fc=Math.max(6,Math.min(20,(c0*1.85)/(.58*ml)));
-const ct2=document.createElementNS(NS,'text');ct2.setAttribute('text-anchor','middle');ct2.style.fontSize=fc+'px';
-ct2.innerHTML='<tspan x="0" dy="-.9em" style="fill:#222;font-weight:bold">'+cur.n+'</tspan><tspan x="0" dy="1.3em" style="fill:#8a5a00">'+(pn?'⚭ '+pn:'')+'</tspan><tspan x="0" dy="1.5em" style="fill:#777;font-size:'+Math.max(6,fc*.8)+'px">'+(cur.p?'(click: up one level)':'(root)')+'</tspan>';
-g.appendChild(ct2);
+let current = ROOT;
+let size = 280, cx = 140, cy = 140, ringW = 115, maxDepth = 1;
+let view = {x:0, y:0, scale:1};
+let arcGeo = {};
+let labelEls = [];
+let listVisible = false;
+let indexEntries = [];
+let suppressClick = false;
+let pointers = new Map();
+let dragState = null;
+let pinchState = null;
+let pinchUsed = false;
+
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function node(id){ return nodes[id]; }
+function fullName(n){ return n.name + (n.deceased ? ' †' : ''); }
+function partnerNames(n){
+  return n.partners.map(p => p.name + (p.deceased ? ' †' : '')).join(' & ');
 }
 
-const IDX=[];(function ix(n){IDX.push({t:n.n,k:n,s:n.sp.length?'⚭ '+n.sp.map(z=>z.replace(/ \(m\..*\)$/,'')).join(' & '):''});
- n.sp.forEach(z=>IDX.push({t:z.replace(/ \(m\..*\)$/,''),k:n,s:'partner of '+n.n,pt:1}));n.c.forEach(ix)})(data);
-IDX.sort((a,b)=>a.t.localeCompare(b.t));
-const Q=document.getElementById('q'),L=document.getElementById('lst'),CN=document.getElementById('cnt'),TG=document.getElementById('tg');
-function renderList(){const v=Q.value.trim().toLowerCase();const r=IDX.filter(e=>!v||e.t.toLowerCase().includes(v)||e.s.toLowerCase().includes(v));
- L.innerHTML='';CN.textContent=r.length+' of '+IDX.length+' names';L.style.display=(v||TG.dataset.on)?'block':'none';
- r.forEach(e=>{const d=document.createElement('div');d.innerHTML='';const b=document.createElement('b');b.textContent=e.t;d.appendChild(b);
-  if(e.s){const sm=document.createElement('small');sm.textContent='  '+e.s;d.appendChild(sm)}d.onclick=()=>goTo(e.k);L.appendChild(d)})}
-Q.oninput=renderList;
-TG.onclick=()=>{TG.dataset.on=TG.dataset.on?'':'1';TG.textContent=TG.dataset.on?'Hide list':'List all names';renderList()};
-function goTo(n){cur=n.p||n;draw();if(n.el){const o=document.createElementNS(NS,'path');o.setAttribute('d',n.el.getAttribute('d'));o.setAttribute('fill','none');o.setAttribute('stroke','#ffd600');o.setAttribute('stroke-width','5');o.setAttribute('stroke-linejoin','round');o.style.pointerEvents='none';n.el.parentNode.appendChild(o);
- K=Math.min(12,K*(innerWidth<700?3:2.2));TX=innerWidth/2-K*(ZZ/2+n.mx);TY=innerHeight/2-K*(ZZ/2+n.my);apply()}
- if(innerWidth<700){L.style.display='none';TG.dataset.on='';TG.textContent='List all names'}}
-renderList();
-addEventListener('resize',draw);draw();
+function subtreeLeaves(id){
+  const n = node(id);
+  if(!n || !n.children.length) return 1;
+  return n.children.reduce((s,c) => s + subtreeLeaves(c), 0);
+}
+function subtreeDepth(id){
+  const n = node(id);
+  if(!n || !n.children.length) return 0;
+  return 1 + Math.max(...n.children.map(subtreeDepth));
+}
+function arcPath(r0, r1, a0, a1){
+  const large = (a1 - a0) > Math.PI ? 1 : 0;
+  const x0 = cx + r1*Math.cos(a0), y0 = cy + r1*Math.sin(a0);
+  const x1 = cx + r1*Math.cos(a1), y1 = cy + r1*Math.sin(a1);
+  const x2 = cx + r0*Math.cos(a1), y2 = cy + r0*Math.sin(a1);
+  const x3 = cx + r0*Math.cos(a0), y3 = cy + r0*Math.sin(a0);
+  return 'M'+x0+' '+y0+' A'+r1+' '+r1+' 0 '+large+' 1 '+x1+' '+y1+
+         ' L'+x2+' '+y2+' A'+r0+' '+r0+' 0 '+large+' 0 '+x3+' '+y3+' Z';
+}
+
+function showTooltip(ev, n){
+  let html = '<div class="tt-name">'+escapeHtml(fullName(n))+'</div>';
+  n.partners.forEach(p => {
+    let line = '⚭ '+escapeHtml(p.name + (p.deceased ? ' †' : ''));
+    if(p.marr) line += ' <span style="color:#bbb">(m. '+escapeHtml(p.marr)+')</span>';
+    html += '<div class="tt-part">'+line+'</div>';
+  });
+  html += '<div class="tt-children">'+n.children.length+' children</div>';
+  tooltip.innerHTML = html;
+  tooltip.style.display = 'block';
+  moveTooltip(ev);
+}
+function moveTooltip(ev){
+  if(tooltip.style.display !== 'block') return;
+  const pad = 14;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  const r = tooltip.getBoundingClientRect();
+  if(x + r.width > window.innerWidth - 6) x = ev.clientX - r.width - pad;
+  if(y + r.height > window.innerHeight - 6) y = ev.clientY - r.height - pad;
+  tooltip.style.left = Math.max(4,x)+'px';
+  tooltip.style.top = Math.max(4,y)+'px';
+}
+function hideTooltip(){ tooltip.style.display = 'none'; }
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function fitFont(lines, r0, r1, a0, a1){
+  const midR = (r0 + r1) / 2;
+  const radial = r1 - r0;
+  const arcHeight = Math.max(0.5, (a1-a0) * midR);
+  const maxLen = Math.max(...lines.map(s => s.length));
+  const f1 = (radial - 10) / (0.58 * Math.max(1,maxLen));
+  const f2 = (arcHeight - 8) / (lines.length * 1.18);
+  return Math.min(19, f1, f2);
+}
+
+function addLabel(n, a0, a1, r0, r1){
+  const nm = fullName(n);
+  const ps = partnerNames(n);
+  let layoutA, layoutB, fsA, fsB;
+  if(ps){
+    layoutA = {lines:[nm, '⚭ '+ps], two:true};
+    layoutB = {lines:[nm+' ⚭ '+ps], two:false};
+  } else {
+    layoutA = {lines:[nm], two:false};
+    layoutB = {lines:[nm], two:false};
+  }
+  fsA = fitFont(layoutA.lines, r0, r1, a0, a1);
+  fsB = fitFont(layoutB.lines, r0, r1, a0, a1);
+  const useA = fsA >= fsB;
+  const fs = Math.max(0.1, useA ? fsA : fsB);
+  const lay = useA ? layoutA : layoutB;
+
+  const mid = (a0+a1)/2;
+  const deg = mid * 180/Math.PI;
+  const left = Math.cos(mid) < 0;
+  const rot = left ? deg + 180 : deg;
+  const x = left ? -((r0+r1)/2) : ((r0+r1)/2);
+
+  const g = document.createElementNS(NS,'g');
+  g.setAttribute('class','arc-label');
+  g.setAttribute('transform','translate('+cx+','+cy+') rotate('+rot+')');
+
+  if(lay.two){
+    const t1 = document.createElementNS(NS,'text');
+    t1.setAttribute('x',x); t1.setAttribute('y',-fs*0.58);
+    t1.setAttribute('text-anchor','middle');
+    t1.setAttribute('dominant-baseline','middle');
+    t1.setAttribute('fill','#ffffff');
+    t1.setAttribute('font-size',fs);
+    t1.textContent = nm;
+    const t2 = document.createElementNS(NS,'text');
+    t2.setAttribute('x',x); t2.setAttribute('y',fs*0.62);
+    t2.setAttribute('text-anchor','middle');
+    t2.setAttribute('dominant-baseline','middle');
+    t2.setAttribute('fill','#ffe9a8');
+    t2.setAttribute('font-size',fs);
+    t2.textContent = '⚭ '+ps;
+    g.appendChild(t1); g.appendChild(t2);
+  } else {
+    const t = document.createElementNS(NS,'text');
+    t.setAttribute('x',x); t.setAttribute('y',0);
+    t.setAttribute('text-anchor','middle');
+    t.setAttribute('dominant-baseline','middle');
+    t.setAttribute('fill','#ffffff');
+    t.setAttribute('font-size',fs);
+    t.textContent = lay.lines[0];
+    g.appendChild(t);
+  }
+  chartG.appendChild(g);
+  labelEls.push({el:g, fs:fs});
+}
+
+function drawArc(n, a0, a1, depth){
+  const r0 = 130 + (depth-1)*ringW;
+  const r1 = r0 + ringW;
+  const d = arcPath(r0, r1, a0, a1);
+  const p = document.createElementNS(NS,'path');
+  p.setAttribute('d', d);
+  p.setAttribute('class','arc');
+  p.setAttribute('data-id', n.id);
+  const col = (n.color >= 0 ? PALETTE[n.color % PALETTE.length] : PALETTE[0]);
+  p.setAttribute('fill', col);
+  p.setAttribute('fill-opacity', String(Math.max(0.5, 0.95 - (depth-1)*0.06)));
+  p.setAttribute('stroke','#ffffff');
+  p.setAttribute('stroke-width','0.8');
+  p.setAttribute('stroke-opacity','0.55');
+  p.addEventListener('pointerenter', ev => showTooltip(ev, n));
+  p.addEventListener('pointermove', moveTooltip);
+  p.addEventListener('pointerleave', hideTooltip);
+  chartG.appendChild(p);
+
+  const mid = (a0+a1)/2;
+  const midR = (r0+r1)/2;
+  arcGeo[n.id] = {d:d, midAngle:mid, midR:midR,
+    x: cx + midR*Math.cos(mid), y: cy + midR*Math.sin(mid)};
+
+  addLabel(n, a0, a1, r0, r1);
+
+  if(n.children.length){
+    drawChildren(n, a0, a1, depth+1);
+  }
+}
+
+function drawChildren(parent, a0, a1, depth){
+  const kids = parent.children.map(id => node(id)).filter(Boolean);
+  if(!kids.length) return;
+  const total = kids.reduce((s,k) => s + subtreeLeaves(k.id), 0);
+  let cur = a0;
+  kids.forEach(k => {
+    const span = (a1-a0) * (subtreeLeaves(k.id) / total);
+    drawArc(k, cur, cur+span, depth);
+    cur += span;
+  });
+}
+
+function wrapWords(text, fs, maxW){
+  const maxChars = Math.max(4, Math.floor(maxW / (0.58*fs)));
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = '';
+  words.forEach(w => {
+    if(!line){ line = w; }
+    else if((line+' '+w).length <= maxChars){ line += ' '+w; }
+    else { lines.push(line); line = w; }
+  });
+  if(line) lines.push(line);
+  const out = [];
+  lines.forEach(l => {
+    if(l.length <= maxChars){ out.push(l); return; }
+    for(let i=0;i<l.length;i+=maxChars) out.push(l.slice(i,i+maxChars));
+  });
+  return out;
+}
+
+function drawCenter(){
+  const n = node(current);
+  const g = document.createElementNS(NS,'g');
+  const c = document.createElementNS(NS,'circle');
+  c.setAttribute('cx',cx); c.setAttribute('cy',cy); c.setAttribute('r',130);
+  c.setAttribute('fill','#eeeeee'); c.setAttribute('stroke','#999999');
+  c.setAttribute('stroke-width','1.5');
+  c.setAttribute('style','cursor:pointer;');
+  c.setAttribute('data-center','1');
+  c.addEventListener('pointerenter', hideTooltip);
+  c.addEventListener('pointermove', hideTooltip);
+  g.appendChild(c);
+
+  const nm = fullName(n);
+  const ps = partnerNames(n);
+  const hint = current === ROOT ? '(root)' : '(click: up one level)';
+  let sc = 1;
+  let nameLines, partnerLines;
+  while(sc > 0.22){
+    const nfs = 22*sc, pfs = 16*sc;
+    nameLines = wrapWords(nm, nfs, 218);
+    partnerLines = ps ? wrapWords('⚭ '+ps, pfs, 218) : [];
+    const hfs = 12*sc;
+    const total = nameLines.length*nfs*1.16 + partnerLines.length*pfs*1.28 + hfs*1.5 + 8;
+    if(total <= 214) break;
+    sc *= 0.94;
+  }
+  const nfs = 22*sc, pfs = 16*sc, hfs = 12*sc;
+  if(!nameLines) nameLines = wrapWords(nm, nfs, 218);
+  if(!partnerLines) partnerLines = ps ? wrapWords('⚭ '+ps, pfs, 218) : [];
+
+  const items = [];
+  nameLines.forEach((l,i) => items.push({text:l, fs:nfs, fill:'#111111', bold:true, factor:1.16}));
+  partnerLines.forEach(l => items.push({text:l, fs:pfs, fill:'#8a5a00', bold:false, factor:1.28}));
+  items.push({text:hint, fs:hfs, fill:'#666666', bold:false, factor:1.5});
+  const totalH = items.reduce((s,it) => s + it.fs*it.factor, 0) + 4;
+  let yy = cy - totalH/2;
+  items.forEach(it => {
+    yy += it.fs*it.factor/2;
+    const t = document.createElementNS(NS,'text');
+    t.setAttribute('x',cx); t.setAttribute('y',yy);
+    t.setAttribute('text-anchor','middle');
+    t.setAttribute('dominant-baseline','middle');
+    t.setAttribute('font-size',it.fs);
+    t.setAttribute('font-family','Arial,Helvetica,sans-serif');
+    t.setAttribute('font-weight',it.bold ? 'bold' : 'normal');
+    t.setAttribute('fill',it.fill);
+    t.setAttribute('pointer-events','none');
+    t.textContent = it.text;
+    g.appendChild(t);
+    yy += it.fs*it.factor/2;
+  });
+  chartG.appendChild(g);
+}
+
+function render(){
+  hideTooltip();
+  chartG.innerHTML = '';
+  overlayG.innerHTML = '';
+  labelEls = [];
+  arcGeo = {};
+  viewingName.textContent = node(current).name;
+
+  maxDepth = subtreeDepth(current);
+  const minSide = Math.min(window.innerWidth, window.innerHeight);
+  ringW = Math.max(115, (0.48*minSide - 130) / Math.max(1,maxDepth));
+  const R = 130 + maxDepth*ringW;
+  size = 2*R + 20;
+  cx = size/2; cy = size/2;
+
+  drawCenter();
+  const cnode = node(current);
+  if(cnode.children.length){
+    drawChildren(cnode, -Math.PI/2, -Math.PI/2 + 2*Math.PI, 1);
+  }
+  applyView();
+}
+
+function applyView(){
+  viewport.setAttribute('transform','translate('+view.x+','+view.y+') scale('+view.scale+')');
+  const vis = 5.5;
+  labelEls.forEach(item => {
+    if(item.fs * view.scale >= vis) item.el.style.display = '';
+    else item.el.style.display = 'none';
+  });
+}
+
+function fitView(){
+  const s = 0.96 * Math.min(window.innerWidth, window.innerHeight) / size;
+  view.scale = s;
+  view.x = (window.innerWidth - size*s)/2;
+  view.y = (window.innerHeight - size*s)/2;
+  applyView();
+}
+
+function zoomAt(mx,my,factor){
+  const ns = clamp(view.scale*factor, 0.1, 12);
+  const chartX = (mx - view.x)/view.scale;
+  const chartY = (my - view.y)/view.scale;
+  view.scale = ns;
+  view.x = mx - chartX*ns;
+  view.y = my - chartY*ns;
+  applyView();
+}
+
+function addHighlight(id){
+  overlayG.innerHTML = '';
+  const g = arcGeo[id];
+  if(!g) return;
+  const p = document.createElementNS(NS,'path');
+  p.setAttribute('d',g.d);
+  p.setAttribute('fill','none');
+  p.setAttribute('stroke','#ffd600');
+  p.setAttribute('stroke-width','5');
+  p.setAttribute('stroke-linejoin','round');
+  p.setAttribute('pointer-events','none');
+  overlayG.appendChild(p);
+}
+
+/* ---------------- index / search ---------------- */
+function buildIndex(){
+  const entries = [];
+  const blood = new Set(Object.keys(nodes));
+  Object.values(nodes).forEach(n => {
+    const ps = partnerNames(n);
+    entries.push({
+      id:n.id, name:n.name, type:'blood', text: ps ? '⚭ '+ps : '',
+      search: (n.name+' '+ps).toLowerCase(), spouseNode:null
+    });
+  });
+  const seenPartners = new Set();
+  Object.values(nodes).forEach(n => {
+    n.partners.forEach(p => {
+      if(blood.has(p.id) || seenPartners.has(p.id)) return;
+      seenPartners.add(p.id);
+      entries.push({
+        id:p.id, name:p.name, type:'partner', text:'partner of '+n.name,
+        search:(p.name+' partner of '+n.name).toLowerCase(), spouseNode:n.id
+      });
+    });
+  });
+  entries.sort((a,b) => a.name.localeCompare(b.name) || a.text.localeCompare(b.text));
+  indexEntries = entries;
+}
+function renderList(){
+  if(!listVisible){
+    nameList.style.display = 'none';
+    counterEl.textContent = '';
+    return;
+  }
+  const q = searchBox.value.trim().toLowerCase();
+  const filtered = indexEntries.filter(e => !q || e.search.includes(q));
+  counterEl.textContent = filtered.length+' of '+indexEntries.length+' names';
+  nameList.style.display = 'block';
+  if(!filtered.length){
+    nameList.innerHTML = '<div class="name-item" style="cursor:default;color:#777;">No matches</div>';
+    return;
+  }
+  nameList.innerHTML = filtered.map(e => {
+    const idx = indexEntries.indexOf(e);
+    return '<div class="name-item" data-index="'+idx+'"><div class="nm">'+escapeHtml(e.name)+'</div>'+
+           (e.text ? '<div class="sub">'+escapeHtml(e.text)+'</div>' : '')+'</div>';
+  }).join('');
+}
+function pickEntry(e){
+  let centerId, arcId;
+  if(e.type === 'blood'){
+    const n = nodes[e.id];
+    arcId = e.id;
+    centerId = n.parent || ROOT;
+  } else {
+    const sp = nodes[e.spouseNode];
+    arcId = sp.id;
+    centerId = sp.parent || ROOT;
+  }
+  current = centerId;
+  render();
+
+  const fitScale = 0.96 * Math.min(window.innerWidth, window.innerHeight) / size;
+  const factor = window.innerWidth < 700 ? 3 : 2.2;
+  const target = arcGeo[arcId];
+  view.scale = clamp(fitScale*factor, 0.1, 12);
+  if(target){
+    view.x = window.innerWidth/2 - target.x*view.scale;
+    view.y = window.innerHeight/2 - target.y*view.scale;
+  } else {
+    view.x = (window.innerWidth - size*view.scale)/2;
+    view.y = (window.innerHeight - size*view.scale)/2;
+  }
+  applyView();
+  addHighlight(arcId);
+  if(window.innerWidth < 700){
+    listVisible = false;
+    renderList();
+  }
+}
+nameList.addEventListener('click', ev => {
+  const item = ev.target.closest('.name-item');
+  if(!item || !item.dataset.index) return;
+  const entry = indexEntries[Number(item.dataset.index)];
+  if(entry) pickEntry(entry);
+});
+searchBox.addEventListener('input', () => { listVisible = true; renderList(); });
+listBtn.addEventListener('click', () => {
+  listVisible = !listVisible;
+  if(listVisible && !searchBox.value.trim()){
+    // showing the full alphabetical list
+  }
+  renderList();
+});
+
+/* ---------------- controls ---------------- */
+document.getElementById('zoomIn').addEventListener('click', () => zoomAt(window.innerWidth/2, window.innerHeight/2, 1.3));
+document.getElementById('zoomOut').addEventListener('click', () => zoomAt(window.innerWidth/2, window.innerHeight/2, 1/1.3));
+document.getElementById('fitBtn').addEventListener('click', fitView);
+
+/* ---------------- wheel, drag, pinch ---------------- */
+svg.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  const factor = Math.exp(-ev.deltaY * 0.0015);
+  zoomAt(ev.clientX, ev.clientY, factor);
+}, {passive:false});
+
+function midpoint(a,b){ return {x:(a.x+b.x)/2, y:(a.y+b.y)/2}; }
+function distance(a,b){ return Math.hypot(a.x-b.x, a.y-b.y); }
+
+function doTap(x,y){
+  const el = document.elementFromPoint(x,y);
+  if(!el) return;
+  const arc = el.closest('.arc');
+  if(arc){
+    const n = nodes[arc.getAttribute('data-id')];
+    if(n && n.children.length){
+      current = n.id;
+      render();
+      fitView();
+    }
+    return;
+  }
+  if(el.closest('[data-center]')){
+    if(current === ROOT) return;
+    const p = node(current).parent;
+    if(p){ current = p; render(); fitView(); }
+  }
+}
+
+svg.addEventListener('pointerdown', ev => {
+  if(ev.pointerType === 'mouse' && ev.button !== 0) return;
+  svg.setPointerCapture(ev.pointerId);
+  pointers.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+  svg.classList.add('dragging');
+  if(pointers.size === 1){
+    dragState = {lastX:ev.clientX, lastY:ev.clientY, moved:0};
+    pinchState = null;
+    pinchUsed = false;
+  } else if(pointers.size === 2){
+    const pts = [...pointers.values()];
+    pinchState = {
+      startDist: Math.max(1, distance(pts[0],pts[1])),
+      startMid: midpoint(pts[0],pts[1]),
+      startScale: view.scale,
+      startX: view.x,
+      startY: view.y
+    };
+    dragState = null;
+  }
+  ev.preventDefault();
+});
+
+svg.addEventListener('pointermove', ev => {
+  if(!pointers.has(ev.pointerId)) return;
+  pointers.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+
+  if(pointers.size === 1 && dragState){
+    const dx = ev.clientX - dragState.lastX;
+    const dy = ev.clientY - dragState.lastY;
+    view.x += dx; view.y += dy;
+    dragState.lastX = ev.clientX; dragState.lastY = ev.clientY;
+    dragState.moved += Math.hypot(dx,dy);
+    applyView();
+    ev.preventDefault();
+  } else if(pointers.size >= 2 && pinchState){
+    const pts = [...pointers.values()].slice(0,2);
+    const d = Math.max(1, distance(pts[0],pts[1]));
+    const m = midpoint(pts[0],pts[1]);
+    const ns = clamp(pinchState.startScale * (d / pinchState.startDist), 0.1, 12);
+    const chartX = (pinchState.startMid.x - pinchState.startX) / pinchState.startScale;
+    const chartY = (pinchState.startMid.y - pinchState.startY) / pinchState.startScale;
+    view.scale = ns;
+    view.x = m.x - chartX*ns;
+    view.y = m.y - chartY*ns;
+    pinchUsed = true;
+    applyView();
+    ev.preventDefault();
+  }
+});
+
+function endPointer(ev, cancelled){
+  const hadMulti = pointers.size > 1;
+  const moved = dragState ? dragState.moved : 0;
+  pointers.delete(ev.pointerId);
+  if(pointers.size === 0){
+    if(!cancelled && !pinchUsed && !hadMulti && moved <= 6){
+      doTap(ev.clientX, ev.clientY);
+    }
+    dragState = null;
+    pinchState = null;
+    svg.classList.remove('dragging');
+  } else if(pointers.size === 1){
+    const p = [...pointers.values()][0];
+    dragState = {lastX:p.x, lastY:p.y, moved:0};
+    pinchState = null;
+  }
+}
+svg.addEventListener('pointerup', ev => endPointer(ev, false));
+svg.addEventListener('pointercancel', ev => endPointer(ev, true));
+
+/* ---------------- startup ---------------- */
+window.addEventListener('resize', () => {
+  render();
+  fitView();
+});
+
+buildIndex();
+render();
+fitView();
 </script>
+</body>
+</html>
