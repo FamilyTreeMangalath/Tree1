@@ -266,13 +266,14 @@ const bk=document.getElementById('booklet'),bkin=document.getElementById('bkin')
 CODE[0]='1';D.forEach((n,i)=>n.c.forEach((c,k)=>CODE[c]=CODE[i]+'.'+(k+1)));
 let bkBuilt=false;
 function buildBooklet(){
- if(bkBuilt)return;bkBuilt=true;const per=48,pages=Math.ceil(D.length/per);
+ if(bkBuilt)return;bkBuilt=true;const per=48,SL=[];D.forEach((n,i)=>{if(i>0&&n.ci!==D[i-1].ci){while(SL.length%3)SL.push(null);if(SL.length%per)for(let k=0;k<3;k++)SL.push(null)}SL.push(i)});const pages=Math.ceil(SL.length/per);
  for(let p=0;p<pages;p++){
   const pg=document.createElement('div');pg.className='page';
   const mk=(c,t,x)=>{const e=document.createElement('div');e.className=c;e.textContent=t;return e};
   pg.append(mk('ph','Mangalath Family Booklet'),mk('pd','Code = position in the family (1 = root, 1.1 = first child, 1.1.2 = second child of 1.1).  † = deceased.  ⚭ = partner.'),mk('pl',''));
   const gr=document.createElement('div');gr.className='gr';
-  for(let i=p*per;i<Math.min(D.length,(p+1)*per);i++){
+  for(let q=p*per;q<Math.min(SL.length,(p+1)*per);q++){
+   const i=SL[q];if(i===null){gr.appendChild(document.createElement('div'));continue}
    const n=D[i],cd=document.createElement('div');cd.className='cd';
    const cb=mk('cb','');cb.style.background=n.ci<0?'#333':PAL[n.ci%PAL.length];
    const cc=mk('cc',CODE[i]);cc.style.left='7pt';
