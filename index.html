@@ -1,344 +1,546 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Mangalath Family</title><style>
-html,body{margin:0;height:100%;overflow:hidden;background:#fafafa;font-family:Arial,Helvetica,sans-serif}
-#svg{position:fixed;left:0;top:0;width:100%;height:100%;touch-action:none;display:block}
-#legend{position:fixed;left:8px;top:8px;background:rgba(255,255,255,.85);padding:8px 10px;border-radius:6px;font-size:13px;max-height:92%;max-height:92vh;overflow-y:auto;touch-action:pan-y;box-sizing:border-box;width:280px;max-width:calc(100vw - 150px);box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:6}
-#legend input{width:100%;box-sizing:border-box;margin-top:6px;padding:5px;font-size:14px}
-#legend button{margin-top:6px;padding:5px 8px;font-size:13px}
-#cnt{display:none;margin-top:6px;color:#555;font-size:12px}
-#list{display:none;max-height:38vh;overflow-y:auto;touch-action:pan-y;margin-top:4px;border-top:1px solid #ddd}
-.it{padding:4px 2px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}.it:hover{background:#ffe9a8}.sub{color:#8a5a00;font-size:12px}
-#btns{position:fixed;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 310px);z-index:5}
-#btns button{font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:6px 12px;border:1px solid #888;background:#fff;border-radius:6px;cursor:pointer}
-#zbtns button{font-size:18px}
-#vbar button.on{background:#1f3b73;color:#fff;border-color:#1f3b73}
-#outline{display:none;position:fixed;left:300px;right:8px;top:56px;bottom:8px;overflow:auto;background:#fff;border:1px solid #ccc;border-radius:6px;padding:6px;font-size:14px}
-#booklet{display:none;position:fixed;left:300px;right:8px;top:56px;bottom:8px;overflow:auto;background:#777;border:1px solid #ccc;border-radius:6px;padding:10px}
-@media(max-width:700px){#outline,#booklet{left:8px;top:200px}#btns{max-width:calc(100vw - 16px);top:auto;bottom:8px;z-index:30}}
-.row{padding:3px 4px;cursor:pointer;white-space:nowrap}.row:hover{background:#f3f3f3}.row.hl{outline:3px solid #ffd600}.row.up{color:#555;font-style:italic}.tg{display:inline-block;width:16px;color:#555}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.cn{color:#888;font-size:12px}
-.otb{position:sticky;top:-6px;background:#fff;padding:4px 0 6px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #ddd;margin-bottom:4px;z-index:3}.otb button{font-size:13px;padding:4px 9px;border:1px solid #888;background:#f7f7f7;border-radius:5px;cursor:pointer}
-.page{position:relative;width:595pt;height:841pt;margin:0 auto 12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);overflow:hidden;font-family:'DejaVu Sans',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page .ph{position:absolute;left:24pt;top:24pt;font-weight:bold;font-size:12pt;color:#222}
-.page .pd{position:absolute;left:24pt;top:42pt;font-size:7.5pt;color:#666;white-space:nowrap}
-.page .pl{position:absolute;left:24pt;right:24pt;top:52pt;border-top:.75pt solid #999}
-.page .gr{position:absolute;left:24pt;top:58pt;right:24pt;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:38pt;gap:6pt}
-.page .pf{position:absolute;left:0;right:0;bottom:12pt;text-align:center;font-size:7.5pt;color:#666}
-.cd{position:relative;border:.6pt solid #bbb;border-radius:3pt;overflow:hidden;padding:0 0 0 7pt;box-sizing:border-box}
-.cd .cb{position:absolute;left:0;top:0;bottom:0;width:3pt}
-.cd .cc{position:absolute;top:3pt;font-weight:bold;font-size:8.5pt}
-.cd .cp{position:absolute;top:4pt;right:4pt;font-size:6.5pt;color:#888}
-.cd .cn2{position:absolute;top:15pt;left:7pt;right:3pt;font-weight:bold;font-size:8.5pt;color:#111;line-height:10pt;max-height:20pt;overflow:hidden}
-.cd .cq{position:absolute;left:7pt;right:3pt;bottom:2pt;font-size:7.5pt;color:#8a5a00;line-height:9pt;max-height:18pt;overflow:hidden}
-.cd.nt .cq{font-size:6pt;line-height:7pt;white-space:nowrap}
-.cd.hl{outline:3pt solid #ffd600;z-index:2}
-@media print{html,body{overflow:visible!important;height:auto!important;background:#fff!important}
-body>*{display:none!important}
-body[data-pv=booklet] #booklet{display:block!important;position:static!important;overflow:visible!important;border:0!important;padding:0!important;background:#fff!important}
-body[data-pv=outline] #outline{display:block!important;position:static!important;overflow:visible!important;border:0!important;padding:0!important}
-body[data-pv=outline] .otb{display:none!important}
-body[data-pv=chart] #svg{display:block!important;position:static!important;width:100%!important;height:auto!important;max-height:100vh}
-#bkin{zoom:1!important}.page{margin:0!important;box-shadow:none!important;page-break-after:always;break-after:page}.page:last-child{page-break-after:auto;break-after:auto}.cd.hl{outline:none}}
-.sb{position:fixed;display:none;background:rgba(0,0,0,.1);border-radius:7px;z-index:4;touch-action:none}.sb .th{position:absolute;background:#666;border-radius:7px;opacity:.85;cursor:pointer}.sb .th:hover{opacity:1}
-#vs{right:3px;top:60px;bottom:20px;width:14px}#vs .th{left:1px;right:1px}#hs{left:3px;right:20px;bottom:3px;height:14px}#hs .th{top:1px;bottom:1px}
-#tip{position:fixed;display:none;pointer-events:none;background:rgba(30,30,30,.92);color:#fff;padding:6px 9px;border-radius:5px;font-size:13px;z-index:10;max-width:300px}
-</style></head><body>
-<svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="g"></g></svg>
-<div id="legend"><div>Mangalathu Family.&nbsp; † = deceased.</div><div id="viewing" style="margin-top:4px;font-weight:bold"></div>
-<input id="q" type="text" placeholder="Search name…" autocomplete="off"><button id="all" type="button">List all names</button>
-<div id="cnt"></div><div id="list"></div></div>
-<div id="btns"><div id="vbar" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"></div><button id="pbtn" type="button">🖨 Print</button><div id="zbtns" style="display:flex;gap:6px"><button id="zin" type="button">＋</button><button id="zout" type="button">－</button><button id="zfit" type="button">Fit</button></div></div>
-<div id="outline"></div>
-<div id="booklet"><div id="bkin"></div></div>
-<div id="vs" class="sb"><div class="th"></div></div><div id="hs" class="sb"><div class="th"></div></div>
+<title>Mangalathu Family – Family Connections</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:#dfe6ee;color:#1d2a3a}
+#top{position:fixed;left:0;right:0;top:0;min-height:54px;background:#2b3a52;color:#f1f4f8;display:flex;align-items:center;gap:10px;padding:6px 10px;z-index:20;flex-wrap:wrap}
+#top h1{font-size:17px;margin:0;white-space:nowrap;font-weight:600}
+#searchWrap{position:relative;flex:1;min-width:170px;max-width:320px}
+#search{width:100%;padding:7px 10px;border-radius:6px;border:1px solid #7a8aa3;background:#e9eef4;color:#1d2a3a;font-size:14px}
+#results{position:absolute;top:36px;left:0;right:0;max-height:55vh;overflow:auto;background:#e9eef4;border:1px solid #9aa8bb;border-radius:6px;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#results div{padding:6px 10px;cursor:pointer;font-size:13px;border-bottom:1px solid #d0d8e2;color:#1d2a3a}
+#results div:hover,#results div.act{background:#c9d6e6}
+#results small{color:#5b6b80}
+#tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+#tabs button{background:#3d5070;color:#e6ecf4;border:1px solid #556b8f;border-radius:6px;padding:6px 9px;font-size:13px;cursor:pointer;white-space:nowrap}
+#tabs button.on{background:#e0a526;color:#1d2a3a;border-color:#e0a526;font-weight:600}
+#tools{position:fixed;right:10px;z-index:15;display:flex;gap:5px}
+#tools button{min-width:36px;height:34px;border-radius:6px;border:1px solid #8796ab;background:#2b3a52;color:#f1f4f8;font-size:15px;cursor:pointer;padding:0 9px}
+#crumbs{position:fixed;left:10px;right:250px;z-index:14;font-size:12.5px;color:#2b3a52;white-space:nowrap;overflow-x:auto;padding:4px 0}
+#crumbs span{cursor:pointer;color:#1f3b73;text-decoration:underline}
+#crumbs b{color:#7a1f8f}
+#chart{position:fixed;left:0;right:0;bottom:0;touch-action:none;cursor:grab}
+#chart.drag{cursor:grabbing}
+#tip{position:fixed;pointer-events:none;background:#24324a;color:#f1f4f8;padding:7px 10px;border-radius:6px;font-size:13px;display:none;z-index:30;max-width:300px;box-shadow:0 4px 12px rgba(0,0,0,.3);line-height:1.4}
+#tip .sp{color:#ffe9a8}
+#info{position:fixed;left:10px;bottom:10px;width:290px;max-height:46vh;overflow:auto;background:rgba(214,224,236,.95);border:1px solid #9aa8bb;border-radius:8px;z-index:16;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.18);touch-action:pan-y}
+#info h3{margin:0;font-size:14px;padding:8px 10px;background:#2b3a52;color:#f1f4f8;cursor:pointer;display:flex;justify-content:space-between;position:sticky;top:0}
+#infoBody{padding:8px 10px}
+#info.min #infoBody{display:none}
+#infoBody .row{margin:4px 0}
+#infoBody .lab{color:#5b6b80;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+#infoBody a{color:#1f3b73;cursor:pointer;text-decoration:underline;display:inline-block;margin:1px 0}
+#legend{position:fixed;right:10px;bottom:10px;max-width:330px;background:rgba(214,224,236,.95);border:1px solid #9aa8bb;border-radius:8px;z-index:16;font-size:12px;padding:8px 10px;line-height:1.45}
+#legend .t{font-weight:600;margin-bottom:3px}
+#rel{position:fixed;left:10px;right:10px;z-index:15;display:none;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+#rel input{padding:6px 8px;border-radius:6px;border:1px solid #7a8aa3;background:#e9eef4;width:240px;font-size:13px}
+#rel button{padding:6px 10px;border-radius:6px;border:1px solid #8796ab;background:#2b3a52;color:#f1f4f8;cursor:pointer}
+
+#home{position:fixed;left:0;right:0;bottom:0;overflow:auto;z-index:12;display:none;touch-action:pan-y;
+ background:linear-gradient(135deg,#1f3b73 0%,#7a1f8f 38%,#c2185b 68%,#e0a526 100%);color:#fff}
+#home .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 50px}
+#home .hero{text-align:center;padding:26px 10px 10px}
+#home .eyebrow{display:inline-block;background:rgba(255,233,168,.22);border:1px solid rgba(255,233,168,.6);color:#ffe9a8;border-radius:30px;padding:5px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#home h1{font-size:clamp(36px,6.5vw,72px);margin:14px 0 6px;letter-spacing:.01em;text-shadow:0 4px 18px rgba(0,0,0,.35);font-family:Georgia,"Times New Roman",serif}
+#home .couple{font-size:clamp(17px,2.4vw,24px);color:#ffe9a8;margin-bottom:6px}
+#home .tag{font-size:16px;opacity:.92;max-width:760px;margin:10px auto 0;line-height:1.55}
+#home .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:34px 0}
+#home .stat{border-radius:14px;padding:18px 14px;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25)}
+#home .stat b{display:block;font-size:38px;line-height:1.1}
+#home .stat span{font-size:13.5px;opacity:.95}
+#home h2{font-size:22px;margin:30px 0 12px;color:#ffe9a8;font-family:Georgia,serif}
+#home .summary{background:rgba(20,28,48,.35);border-radius:14px;padding:18px 22px;line-height:1.65;font-size:15.5px;border:1px solid rgba(255,255,255,.2)}
+#home .branches{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#home .br{border-radius:12px;padding:14px 16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.35);transition:transform .15s}
+#home .br:hover{transform:translateY(-3px);border-color:#ffe9a8}
+#home .br .n{font-weight:700;font-size:17px}#home .br .s{color:#ffe9a8;font-size:13px;margin:2px 0 8px}
+#home .br .bar{height:7px;border-radius:4px;background:rgba(255,255,255,.25)}#home .br .bar i{display:block;height:100%;border-radius:4px;background:#ffe9a8}
+#home .br .c{font-size:12.5px;margin-top:6px;opacity:.95}
+#home .views{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#home .vw{background:rgba(20,28,48,.4);border:1px solid rgba(255,233,168,.45);border-radius:10px;padding:12px 14px;cursor:pointer}
+#home .vw:hover{background:rgba(224,165,38,.35)}
+#home .vw b{display:block;font-size:15px;margin-bottom:3px}#home .vw span{font-size:12.5px;opacity:.9}
+#home .start{display:inline-block;margin-top:22px;background:#ffe9a8;color:#1d2a3a;font-weight:700;border:none;border-radius:30px;padding:12px 28px;font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+svg text{user-select:none;-webkit-user-select:none}
+.hit{cursor:pointer}
+@media (max-width:700px){#top h1{font-size:14px}#info{width:auto;right:10px;max-height:34vh}#legend{display:none}#crumbs{right:10px}#rel input{width:44vw}}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>Mangalathu Family</h1>
+  <div id="searchWrap"><input id="search" placeholder="Search name…" autocomplete="off"><div id="results"></div></div>
+  <div id="tabs"></div>
+</div>
+<div id="crumbs"></div>
+<div id="tools">
+  <button id="bUp" title="Up one generation">▲ Up</button>
+  <button id="bRoot" title="Go to the root ancestor">⌂</button>
+  <button id="bIn" title="Zoom in">＋</button>
+  <button id="bOut" title="Zoom out">－</button>
+  <button id="bFit" title="Fit to screen">Fit</button>
+</div>
+<div id="rel">
+  <label>Person A <input id="relA" list="dl"></label>
+  <label>Person B <input id="relB" list="dl"></label>
+  <button id="relGo">Show connection</button>
+  <button id="relSwap">⇄</button>
+  <datalist id="dl"></datalist>
+</div>
+<svg id="chart"><g id="vp"></g></svg>
 <div id="tip"></div>
+<div id="info"><h3 id="infoH"><span>Person details</span><span id="infoT">–</span></h3><div id="infoBody"></div></div>
+<div id="legend"></div>
+<div id="home"></div>
+
+<script id="family-data" type="application/json">{"P":{"I1":{"n":"Jasy Kumaran","s":"M","d":0,"c":[],"f":["F1"]},"I2":{"n":"Mini Jasy","s":"F","d":0,"c":["F2"],"f":["F1"]},"I3":{"n":"Nanda Krishnan","s":"M","d":0,"c":["F1"],"f":[]},"I4":{"n":"Anantha Krishnan","s":"M","d":0,"c":["F1"],"f":[]},"I5":{"n":"Phalgunan","s":"M","d":1,"c":["F3"],"f":["F2"]},"I6":{"n":"Vasumathy","s":"F","d":0,"c":[],"f":["F2"]},"I7":{"n":"PremjithLal","s":"M","d":0,"c":["F2"],"f":["F4"]},"I8":{"n":"Geetha","s":"F","d":0,"c":[],"f":["F4"]},"I9":{"n":"Madhavan","s":"M","d":0,"c":["F4"],"f":[]},"I10":{"n":"Arathy Krishna","s":"F","d":0,"c":["F4"],"f":["F5"]},"I11":{"n":"Ashuvanth","s":"M","d":0,"c":[],"f":["F5"]},"I12":{"n":"Sini","s":"F","d":0,"c":["F2"],"f":["F6"]},"I13":{"n":"Manoj B","s":"M","d":0,"c":[],"f":["F6"]},"I14":{"n":"Krishnadev","s":"M","d":0,"c":["F6"],"f":[]},"I15":{"n":"Aditya Karthikeyan","s":"M","d":0,"c":["F5"],"f":[]},"I16":{"n":"Madhavan","s":"M","d":1,"c":[],"f":["F3"]},"I17":{"n":"Janaki","s":"F","d":1,"c":["F7"],"f":["F3"]},"I18":{"n":"Retnamma","s":"F","d":0,"c":["F3"],"f":["F8"]},"I19":{"n":"Dr P M MadanaMohanan","s":"M","d":0,"c":["F3"],"f":["F9"]},"I20":{"n":"Prof.Radhamma A P","s":"F","d":0,"c":[],"f":["F9"]},"I21":{"n":"Raghu","s":"M","d":1,"c":[],"f":["F8"]},"I22":{"n":"Rajesh Raghu","s":"M","d":0,"c":["F8"],"f":["F10"]},"I23":{"n":"Rani Raghu","s":"F","d":0,"c":["F8"],"f":[]},"I24":{"n":"Rengeetha","s":"F","d":0,"c":[],"f":["F10"]},"I25":{"n":"Raaghav Rajesh","s":"M","d":0,"c":["F10"],"f":[]},"I26":{"n":"Kunjan","s":"M","d":1,"c":["F12"],"f":["F7","F11"]},"I27":{"n":"Kai","s":"F","d":1,"c":[],"f":["F7"]},"I28":{"n":"Kunjulekekshmi","s":"F","d":1,"c":["F7"],"f":["F13"]},"I29":{"n":"Mahesh P M","s":"M","d":0,"c":["F9"],"f":["F14"]},"I30":{"n":"Manmohan P M","s":"M","d":0,"c":["F9"],"f":["F15"]},"I31":{"n":"Anju P M","s":"F","d":0,"c":["F9"],"f":["F16"]},"I32":{"n":"Lincy","s":"F","d":0,"c":[],"f":["F14"]},"I33":{"n":"Praseetha","s":"F","d":0,"c":[],"f":["F15"]},"I34":{"n":"Biju","s":"M","d":0,"c":[],"f":["F16"]},"I35":{"n":"Vignesh Biju","s":"M","d":0,"c":["F16"],"f":[]},"I36":{"n":"Lakshmi B","s":"F","d":0,"c":["F16"],"f":[]},"I37":{"n":"Eva","s":"F","d":0,"c":["F15"],"f":[]},"I38":{"n":"Adharv","s":"M","d":0,"c":["F15"],"f":[]},"I39":{"n":"GrandAmmoomma","s":"F","d":1,"c":[],"f":["F12"]},"I40":{"n":"Kunjunni GrandAppooppan","s":"M","d":1,"c":[],"f":["F12"]},"I41":{"n":"Krishnan MC","s":"M","d":1,"c":["F12"],"f":["F17"]},"I42":{"n":"Parvathy","s":"F","d":1,"c":[],"f":["F11"]},"I43":{"n":"Ammakunju","s":"F","d":1,"c":["F11"],"f":["F18"]},"I44":{"n":"Koma","s":"F","d":1,"c":["F12"],"f":["F19"]},"I45":{"n":"Vava","s":"F","d":1,"c":["F12"],"f":["F20"]},"I46":{"n":"Kesavan","s":"M","d":1,"c":["F12"],"f":["F21"]},"I47":{"n":"Sankaran","s":"M","d":1,"c":["F12"],"f":["F22"]},"I48":{"n":"Govindan","s":"M","d":1,"c":["F12"],"f":["F23"]},"I49":{"n":"Ammukunju","s":"F","d":1,"c":["F12"],"f":["F24"]},"I50":{"n":"Echiramma","s":"F","d":1,"c":[],"f":["F17"]},"I51":{"n":"Velayudhan VK","s":"M","d":1,"c":["F17"],"f":["F25"]},"I52":{"n":"Devaki","s":"F","d":1,"c":["F19"],"f":["F25"]},"I53":{"n":"Thankamma","s":"F","d":1,"c":["F25"],"f":["F26"]},"I54":{"n":"Sukumaran","s":"M","d":1,"c":[],"f":["F26"]},"I55":{"n":"Madhu","s":"M","d":0,"c":["F26"],"f":["F27"]},"I56":{"n":"Girija","s":"F","d":0,"c":[],"f":["F27"]},"I57":{"n":"Balachandran","s":"M","d":1,"c":["F26"],"f":["F28"]},"I58":{"n":"Beena","s":"F","d":0,"c":[],"f":["F28"]},"I59":{"n":"Reghu","s":"M","d":0,"c":["F26"],"f":["F29"]},"I60":{"n":"Lekha","s":"F","d":0,"c":[],"f":["F29"]},"I61":{"n":"Latha","s":"F","d":0,"c":["F26"],"f":["F30"]},"I62":{"n":"Sabu","s":"M","d":0,"c":[],"f":["F30"]},"I63":{"n":"Balachandran VV","s":"M","d":1,"c":["F25"],"f":[]},"I64":{"n":"Raveendran VV","s":"M","d":1,"c":["F25"],"f":["F31"]},"I65":{"n":"Rethnabai","s":"F","d":1,"c":["F23"],"f":["F31"]},"I66":{"n":"Nisha","s":"F","d":0,"c":["F31"],"f":["F32"]},"I67":{"n":"Sarasamma","s":"F","d":1,"c":["F25"],"f":["F33","F34"]},"I68":{"n":"Seetha","s":"F","d":0,"c":["F33"],"f":["F35"]},"I69":{"n":"Santhosh Anikkuttan","s":"M","d":0,"c":[],"f":["F35"]},"I70":{"n":"Vijayan","s":"M","d":1,"c":["F25"],"f":["F36"]},"I71":{"n":"Baby Saraswathy","s":"F","d":1,"c":[],"f":["F36"]},"I72":{"n":"Rajeev","s":"M","d":0,"c":["F36"],"f":["F37"]},"I73":{"n":"Anju","s":"F","d":0,"c":[],"f":["F37"]},"I74":{"n":"Seema","s":"F","d":0,"c":["F36"],"f":["F38"]},"I75":{"n":"Thampi","s":"M","d":0,"c":[],"f":["F38"]},"I76":{"n":"Jaya","s":"F","d":0,"c":["F36"],"f":["F39"]},"I77":{"n":"Ajith","s":"M","d":0,"c":[],"f":["F39"]},"I78":{"n":"Surendran","s":"M","d":0,"c":["F25"],"f":["F40"]},"I79":{"n":"Subha","s":"F","d":0,"c":[],"f":["F40"]},"I80":{"n":"Jyothi","s":"F","d":0,"c":["F40"],"f":["F41"]},"I81":{"n":"Rajeev","s":"M","d":0,"c":[],"f":["F41"]},"I82":{"n":"Joel","s":"M","d":0,"c":["F40"],"f":["F42"]},"I83":{"n":"Anjana","s":"F","d":0,"c":[],"f":["F42"]},"I84":{"n":"Naveen","s":"M","d":0,"c":["F40"],"f":[]},"I85":{"n":"Vijaymma","s":"F","d":1,"c":["F25"],"f":["F43"]},"I86":{"n":"Ramesan","s":"M","d":1,"c":[],"f":["F43"]},"I87":{"n":"Nayanthara","s":"F","d":0,"c":["F43"],"f":["F44"]},"I88":{"n":"Arun","s":"M","d":0,"c":[],"f":["F44"]},"I89":{"n":"Unnikrishnan","s":"M","d":1,"c":["F43"],"f":["F45"]},"I90":{"n":"Deepa","s":"F","d":0,"c":[],"f":["F45"]},"I91":{"n":"Jayakrishnan","s":"M","d":0,"c":["F43"],"f":["F46"]},"I92":{"n":"Nisha","s":"F","d":0,"c":[],"f":["F46"]},"I93":{"n":"Murali","s":"M","d":0,"c":["F25"],"f":["F47"]},"I94":{"n":"Jayanthi","s":"F","d":0,"c":[],"f":["F47"]},"I95":{"n":"Anand","s":"M","d":0,"c":["F47"],"f":[]},"I96":{"n":"Unnikrishnan","s":"M","d":0,"c":["F25"],"f":["F48"]},"I97":{"n":"Sobha","s":"F","d":0,"c":[],"f":["F48"]},"I98":{"n":"Manu Krishnan","s":"M","d":0,"c":["F48"],"f":["F49"]},"I99":{"n":"Gayathri","s":"F","d":0,"c":[],"f":["F49"]},"I100":{"n":"Meena Krishnan","s":"F","d":0,"c":["F48"],"f":["F50"]},"I101":{"n":"Biju","s":"M","d":0,"c":[],"f":["F50"]},"I102":{"n":"Venugopalan","s":"M","d":0,"c":["F25"],"f":["F51"]},"I103":{"n":"Asha","s":"F","d":0,"c":[],"f":["F51"]},"I104":{"n":"Prasanth","s":"M","d":0,"c":["F51"],"f":[]},"I105":{"n":"Aswin","s":"M","d":0,"c":["F51"],"f":[]},"I106":{"n":"Remadevi (Rani)","s":"F","d":0,"c":["F25"],"f":["F52"]},"I107":{"n":"Raveendranathan","s":"M","d":0,"c":[],"f":["F52"]},"I108":{"n":"Bindhu","s":"F","d":0,"c":["F52"],"f":["F53"]},"I109":{"n":"Vivek","s":"M","d":0,"c":[],"f":["F53"]},"I110":{"n":"Aju","s":"M","d":0,"c":["F52"],"f":["F54"]},"I111":{"n":"Sreeja","s":"F","d":0,"c":[],"f":["F54"]},"I112":{"n":"Rajesh","s":"M","d":0,"c":["F52"],"f":["F55"]},"I113":{"n":"Anuradha","s":"F","d":0,"c":[],"f":["F55"]},"I114":{"n":"VVGiri","s":"M","d":0,"c":["F25"],"f":["F56"]},"I115":{"n":"Girijadevi","s":"F","d":0,"c":[],"f":["F56"]},"I116":{"n":"VishnuGiri","s":"M","d":0,"c":["F56"],"f":["F57"]},"I117":{"n":"SumiSurendran","s":"F","d":0,"c":[],"f":["F57"]},"I118":{"n":"VarunVGiri","s":"M","d":0,"c":["F56"],"f":["F58"]},"I119":{"n":"DeboPriya","s":"F","d":0,"c":[],"f":["F58"]},"I120":{"n":"Krishnan MK","s":"M","d":1,"c":["F20"],"f":["F18"]},"I121":{"n":"Vamadevan","s":"M","d":1,"c":["F18"],"f":["F59"]},"I122":{"n":"Lalitha","s":"F","d":0,"c":[],"f":["F59"]},"I123":{"n":"Krishnan","s":"M","d":0,"c":["F59"],"f":["F60","F61"]},"I124":{"n":"Jayasree","s":"F","d":0,"c":["F59"],"f":["F62"]},"I125":{"n":"Radhakrishnan","s":"M","d":0,"c":[],"f":["F62"]},"I126":{"n":"Maya Sam","s":"F","d":0,"c":["F59"],"f":["F63"]},"I127":{"n":"Sam","s":"M","d":0,"c":[],"f":["F63"]},"I128":{"n":"Santhi","s":"F","d":1,"c":[],"f":["F61"]},"I129":{"n":"Vilasini","s":"F","d":1,"c":["F18"],"f":["F64"]},"I130":{"n":"Kumaran","s":"M","d":1,"c":[],"f":["F64"]},"I131":{"n":"Radhakrishnan","s":"M","d":0,"c":["F64"],"f":["F65"]},"I132":{"n":"Vasanthi","s":"F","d":0,"c":[],"f":["F65"]},"I133":{"n":"Gopalakrishnan","s":"M","d":1,"c":["F64"],"f":["F66"]},"I134":{"n":"Ramani","s":"F","d":0,"c":[],"f":["F66"]},"I135":{"n":"Murali","s":"M","d":1,"c":["F64"],"f":["F67"]},"I136":{"n":"Dr.Prameela","s":"F","d":0,"c":[],"f":["F67"]},"I137":{"n":"Venu","s":"M","d":0,"c":["F64"],"f":["F68"]},"I138":{"n":"Sujatha","s":"F","d":0,"c":[],"f":["F68"]},"I139":{"n":"Rani","s":"F","d":1,"c":["F64"],"f":["F69"]},"I140":{"n":"Shyam","s":"M","d":1,"c":[],"f":["F69"]},"I141":{"n":"Ambili","s":"F","d":0,"c":["F64"],"f":["F70"]},"I142":{"n":"Sasi","s":"M","d":0,"c":[],"f":["F70"]},"I143":{"n":"Veena","s":"F","d":1,"c":["F64"],"f":["F71"]},"I144":{"n":"Anil Prakash","s":"M","d":0,"c":[],"f":["F71"]},"I145":{"n":"ThulasiBhai","s":"F","d":1,"c":["F18"],"f":["F72"]},"I146":{"n":"Purushothaman","s":"M","d":1,"c":[],"f":["F72"]},"I147":{"n":"Binu (Chotti)","s":"M","d":0,"c":["F72"],"f":["F73"]},"I148":{"n":"Vrinda","s":"F","d":0,"c":[],"f":["F73"]},"I149":{"n":"Natarajan","s":"M","d":1,"c":["F18"],"f":["F74"]},"I150":{"n":"Kamalamma","s":"F","d":1,"c":[],"f":["F74"]},"I151":{"n":"Leena","s":"F","d":0,"c":["F74"],"f":["F75"]},"I152":{"n":"Viswakumar","s":"M","d":0,"c":[],"f":["F75"]},"I153":{"n":"Hari","s":"M","d":0,"c":["F74"],"f":["F76"]},"I154":{"n":"Divya","s":"F","d":0,"c":[],"f":["F76"]},"I155":{"n":"Pramesh","s":"M","d":0,"c":["F74"],"f":["F77"]},"I156":{"n":"Rejitha","s":"F","d":0,"c":[],"f":["F77"]},"I157":{"n":"Kunjupillai","s":"M","d":1,"c":["F19"],"f":["F13"]},"I158":{"n":"Sudersanan","s":"M","d":1,"c":["F13"],"f":["F33"]},"I159":{"n":"Usha","s":"F","d":0,"c":["F33"],"f":["F78"]},"I160":{"n":"Babu","s":"M","d":0,"c":[],"f":["F78"]},"I161":{"n":"Santhamma","s":"F","d":1,"c":["F13"],"f":["F79"]},"I162":{"n":"Raghavan","s":"M","d":1,"c":[],"f":["F79"]},"I163":{"n":"Bijukumar","s":"M","d":0,"c":["F79"],"f":["F80"]},"I164":{"n":"Rajasree","s":"F","d":0,"c":[],"f":["F80"]},"I165":{"n":"Ponnamma","s":"F","d":1,"c":["F13"],"f":["F81"]},"I166":{"n":"Uthaman","s":"M","d":1,"c":[],"f":["F81"]},"I167":{"n":"Ambika","s":"F","d":0,"c":["F81"],"f":["F82"]},"I168":{"n":"Ajith","s":"M","d":0,"c":[],"f":["F82"]},"I169":{"n":"Renuka","s":"F","d":0,"c":["F81"],"f":["F83"]},"I170":{"n":"Dr.Sudharam","s":"M","d":0,"c":[],"f":["F83"]},"I171":{"n":"Girija","s":"F","d":1,"c":["F81"],"f":[]},"I172":{"n":"Rema","s":"F","d":0,"c":["F81"],"f":["F84"]},"I173":{"n":"SabuRaj","s":"M","d":0,"c":[],"f":["F84"]},"I174":{"n":"Venu","s":"M","d":0,"c":["F81"],"f":["F85"]},"I175":{"n":"Jayalatha","s":"F","d":0,"c":[],"f":["F85"]},"I176":{"n":"Ayyappan","s":"M","d":1,"c":[],"f":["F19"]},"I177":{"n":"BhavaniAmma","s":"F","d":1,"c":["F19"],"f":["F86"]},"I178":{"n":"Baladevan","s":"M","d":1,"c":[],"f":["F86"]},"I179":{"n":"Saradha","s":"F","d":1,"c":["F19"],"f":["F87"]},"I180":{"n":"Vasudevan C","s":"M","d":1,"c":[],"f":["F87"]},"I181":{"n":"Bhaskaran","s":"M","d":1,"c":["F19"],"f":["F88"]},"I182":{"n":"Omana","s":"F","d":0,"c":[],"f":["F88"]},"I183":{"n":"Sreerenganathan","s":"M","d":1,"c":["F86"],"f":["F89"]},"I184":{"n":"Sreekumari","s":"F","d":0,"c":[],"f":["F89"]},"I185":{"n":"Radhakrishnan","s":"M","d":1,"c":["F86"],"f":["F90"]},"I186":{"n":"Pennamma","s":"F","d":0,"c":[],"f":["F90"]},"I187":{"n":"Chandralekha","s":"F","d":1,"c":["F86"],"f":["F91"]},"I188":{"n":"Padmarajan","s":"M","d":0,"c":[],"f":["F91"]},"I189":{"n":"Venugopal","s":"M","d":1,"c":["F86"],"f":["F92"]},"I190":{"n":"Ambujam","s":"F","d":0,"c":[],"f":["F92"]},"I191":{"n":"Jayalekha","s":"F","d":0,"c":["F86"],"f":["F93"]},"I192":{"n":"Madhu","s":"M","d":0,"c":[],"f":["F93"]},"I193":{"n":"Jayakrishnan","s":"M","d":0,"c":["F86"],"f":["F94"]},"I194":{"n":"Uma","s":"F","d":0,"c":[],"f":["F94"]},"I195":{"n":"Bhanudevan","s":"M","d":1,"c":["F87"],"f":["F95"]},"I196":{"n":"Indira","s":"F","d":0,"c":[],"f":["F95"]},"I197":{"n":"Sreedevi","s":"F","d":1,"c":["F87"],"f":["F96"]},"I198":{"n":"Sreedharan","s":"M","d":0,"c":[],"f":["F96"]},"I199":{"n":"Sudevi","s":"F","d":0,"c":["F87"],"f":["F97"]},"I200":{"n":"Raju","s":"M","d":0,"c":[],"f":["F97"]},"I201":{"n":"Anidevan","s":"M","d":0,"c":["F87"],"f":["F98"]},"I202":{"n":"Geethakumari","s":"F","d":0,"c":[],"f":["F98"]},"I203":{"n":"Mangaladevi","s":"F","d":0,"c":["F87"],"f":["F99"]},"I204":{"n":"Sreekumar","s":"M","d":0,"c":[],"f":["F99"]},"I205":{"n":"Meeradevi (Dolly)","s":"F","d":0,"c":["F87"],"f":["F100"]},"I206":{"n":"Devarajan","s":"M","d":0,"c":[],"f":["F100"]},"I207":{"n":"Sajeevdev","s":"M","d":0,"c":["F87"],"f":["F101"]},"I208":{"n":"Jiji","s":"F","d":0,"c":[],"f":["F101"]},"I209":{"n":"Vrinda","s":"F","d":0,"c":["F88"],"f":["F102"]},"I210":{"n":"Asokan","s":"M","d":0,"c":[],"f":["F102"]},"I211":{"n":"Nanda (Hyma)","s":"F","d":0,"c":["F88"],"f":["F103"]},"I212":{"n":"Murali","s":"M","d":1,"c":[],"f":["F103"]},"I213":{"n":"Kunjupillai (Vava)","s":"M","d":1,"c":[],"f":["F20"]},"I214":{"n":"Karthiyayani","s":"F","d":1,"c":["F20"],"f":["F104"]},"I215":{"n":"Padmanabhan","s":"M","d":1,"c":[],"f":["F104"]},"I216":{"n":"Gopalan MK","s":"M","d":0,"c":["F20"],"f":["F105"]},"I217":{"n":"Sarojini","s":"F","d":0,"c":["F23"],"f":["F105"]},"I218":{"n":"Vasudevan MK","s":"M","d":1,"c":["F104"],"f":["F106"]},"I219":{"n":"Sumathi","s":"F","d":1,"c":["F22"],"f":["F106"]},"I220":{"n":"Viswanathan","s":"M","d":1,"c":["F104"],"f":["F107"]},"I221":{"n":"Maniyamma","s":"F","d":1,"c":[],"f":["F107"]},"I222":{"n":"Chandramathi","s":"F","d":1,"c":["F104"],"f":["F108"]},"I223":{"n":"Rajappan","s":"M","d":1,"c":[],"f":["F108"]},"I224":{"n":"Kanakamma","s":"F","d":1,"c":["F104"],"f":["F109"]},"I225":{"n":"Karunakaran","s":"M","d":1,"c":[],"f":["F109"]},"I226":{"n":"Ponnamma","s":"F","d":0,"c":["F104"],"f":["F110"]},"I227":{"n":"Sadasivan","s":"M","d":1,"c":[],"f":["F110"]},"I228":{"n":"Sarala","s":"F","d":0,"c":["F106"],"f":["F111"]},"I229":{"n":"Vijayan","s":"M","d":0,"c":[],"f":["F111"]},"I230":{"n":"Radha","s":"F","d":0,"c":["F106"],"f":["F112"]},"I231":{"n":"Rajappan","s":"M","d":1,"c":[],"f":["F112"]},"I232":{"n":"Jayprakash","s":"M","d":1,"c":["F106"],"f":["F113"]},"I233":{"n":"Sarojini","s":"F","d":1,"c":[],"f":["F113"]},"I234":{"n":"Geetha","s":"F","d":0,"c":["F106"],"f":["F114"]},"I235":{"n":"Swaminathan","s":"M","d":0,"c":[],"f":["F114"]},"I236":{"n":"Gopinath","s":"M","d":0,"c":["F106"],"f":["F115"]},"I237":{"n":"Suraja","s":"F","d":0,"c":[],"f":["F115"]},"I238":{"n":"Beena","s":"F","d":0,"c":["F106"],"f":["F116"]},"I239":{"n":"Suseelan","s":"M","d":0,"c":[],"f":["F116"]},"I240":{"n":"Sudevan","s":"M","d":0,"c":["F107"],"f":["F117"]},"I241":{"n":"Beena Sudevan","s":"F","d":0,"c":[],"f":["F117"]},"I242":{"n":"Sulekha (Molly)","s":"F","d":1,"c":["F107"],"f":["F118"]},"I243":{"n":"Praseethan","s":"M","d":0,"c":[],"f":["F118"]},"I244":{"n":"Sunilkumar","s":"M","d":0,"c":["F107"],"f":["F119"]},"I245":{"n":"Jayasree Sunil Kumar","s":"F","d":0,"c":[],"f":["F119"]},"I246":{"n":"Suresh","s":"M","d":0,"c":["F107"],"f":["F120"]},"I247":{"n":"Betty","s":"F","d":0,"c":[],"f":["F120"]},"I248":{"n":"Subhash","s":"M","d":0,"c":["F107"],"f":["F121"]},"I249":{"n":"Neena","s":"F","d":0,"c":[],"f":["F121"]},"I250":{"n":"Sudevi","s":"F","d":0,"c":["F107"],"f":["F122"]},"I251":{"n":"Shaji","s":"M","d":0,"c":[],"f":["F122"]},"I252":{"n":"Surekha","s":"F","d":0,"c":["F107"],"f":["F123"]},"I253":{"n":"Jayapalan","s":"M","d":0,"c":[],"f":["F123"]},"I254":{"n":"Umadevi","s":"F","d":0,"c":["F108"],"f":["F124"]},"I255":{"n":"Rajappan","s":"M","d":0,"c":[],"f":["F124"]},"I256":{"n":"Raju","s":"M","d":0,"c":["F108"],"f":["F125"]},"I257":{"n":"Vasanthi","s":"F","d":0,"c":[],"f":["F125"]},"I258":{"n":"Jayaraj","s":"M","d":0,"c":["F108"],"f":["F126"]},"I259":{"n":"Renuka Jayaraj","s":"F","d":0,"c":[],"f":["F126"]},"I260":{"n":"Deepthi","s":"F","d":0,"c":["F109"],"f":["F127"]},"I261":{"n":"Sumej Saleel","s":"M","d":0,"c":[],"f":["F127"]},"I262":{"n":"Dipu","s":"M","d":0,"c":["F109"],"f":["F128"]},"I263":{"n":"Asha Dipu","s":"F","d":0,"c":[],"f":["F128"]},"I264":{"n":"Raji","s":"F","d":0,"c":["F110"],"f":["F129"]},"I265":{"n":"Suresh","s":"M","d":0,"c":[],"f":["F129"]},"I266":{"n":"Sheela","s":"F","d":0,"c":["F110"],"f":["F130"]},"I267":{"n":"Parthasarathi","s":"M","d":0,"c":[],"f":["F130"]},"I268":{"n":"Vinodh","s":"M","d":0,"c":["F110"],"f":["F131"]},"I269":{"n":"Ajitha","s":"F","d":0,"c":[],"f":["F131"]},"I270":{"n":"Dileep","s":"M","d":1,"c":["F105"],"f":["F132"]},"I271":{"n":"Girija","s":"F","d":0,"c":[],"f":["F132"]},"I272":{"n":"Molly","s":"F","d":0,"c":["F105"],"f":["F133"]},"I273":{"n":"Mohanachandran","s":"M","d":0,"c":[],"f":["F133"]},"I274":{"n":"Kunjamma","s":"F","d":1,"c":[],"f":["F22"]},"I275":{"n":"Thilakan","s":"M","d":1,"c":["F22"],"f":[]},"I276":{"n":"Pavithran","s":"M","d":1,"c":["F22"],"f":["F134"]},"I277":{"n":"Ponnamma","s":"F","d":0,"c":[],"f":["F134"]},"I278":{"n":"Sanath","s":"M","d":1,"c":["F134"],"f":["F135"]},"I279":{"n":"Bini","s":"F","d":0,"c":[],"f":["F135"]},"I280":{"n":"Usha Pavithran","s":"F","d":0,"c":["F134"],"f":["F136"]},"I281":{"n":"Sujatha Babu","s":"M","d":0,"c":[],"f":["F136"]},"I282":{"n":"Mini Murali","s":"F","d":0,"c":["F134"],"f":["F137"]},"I283":{"n":"Muraleedharan","s":"M","d":0,"c":[],"f":["F137"]},"I284":{"n":"Bhavani","s":"F","d":1,"c":[],"f":["F21"]},"I285":{"n":"MK Sanu","s":"M","d":1,"c":["F21"],"f":["F138"]},"I286":{"n":"Rathnamma","s":"F","d":1,"c":[],"f":["F138"]},"I287":{"n":"Renjith","s":"M","d":0,"c":["F138"],"f":["F139"]},"I288":{"n":"Maya Renjith","s":"F","d":0,"c":[],"f":["F139"]},"I289":{"n":"Rekha","s":"F","d":0,"c":["F138"],"f":["F140"]},"I290":{"n":"Krishnan","s":"M","d":0,"c":[],"f":["F140"]},"I291":{"n":"Geetha Jyothi","s":"F","d":0,"c":["F138"],"f":["F141"]},"I292":{"n":"Jyothi","s":"M","d":0,"c":[],"f":["F141"]},"I293":{"n":"Seetha","s":"F","d":0,"c":["F138"],"f":["F142"]},"I294":{"n":"Prasanth Kumar","s":"M","d":0,"c":[],"f":["F142"]},"I295":{"n":"Haris","s":"M","d":0,"c":["F138"],"f":["F143"]},"I296":{"n":"Mini Haris","s":"F","d":0,"c":[],"f":["F143"]},"I297":{"n":"Meenakshi","s":"F","d":1,"c":[],"f":["F23"]},"I298":{"n":"Rajasimhan","s":"M","d":1,"c":["F23"],"f":["F144"]},"I299":{"n":"Chandbibi","s":"F","d":1,"c":[],"f":["F144"]},"I300":{"n":"Sathyadevan","s":"M","d":1,"c":["F23"],"f":["F145"]},"I301":{"n":"Lalitha","s":"F","d":1,"c":[],"f":["F145"]},"I302":{"n":"Jagadeesh","s":"M","d":1,"c":["F23"],"f":[]},"I303":{"n":"Sajin Raj","s":"M","d":0,"c":["F144"],"f":[]},"I304":{"n":"Sunil Raj","s":"M","d":0,"c":["F144"],"f":[]},"I305":{"n":"Sarath (Moni)","s":"M","d":0,"c":["F145"],"f":["F146"]},"I306":{"n":"Suja","s":"F","d":0,"c":[],"f":["F146"]},"I307":{"n":"Usha","s":"F","d":0,"c":["F145"],"f":["F147"]},"I308":{"n":"Jayapalan","s":"M","d":0,"c":[],"f":["F147"]},"I309":{"n":"Manju","s":"F","d":0,"c":["F145"],"f":["F148"]},"I310":{"n":"Laiju","s":"M","d":0,"c":[],"f":["F148"]},"I311":{"n":"Kunjupillai Ammukunju","s":"M","d":0,"c":[],"f":["F24"]},"I312":{"n":"Kochuparu","s":"F","d":0,"c":["F24"],"f":["F149"]},"I313":{"n":"Narayanan","s":"M","d":1,"c":[],"f":["F149"]},"I314":{"n":"Balakrishnan","s":"M","d":1,"c":["F149"],"f":["F150"]},"I315":{"n":"Ponnamma","s":"F","d":1,"c":[],"f":["F150"]},"I316":{"n":"Lalitha","s":"F","d":1,"c":["F149"],"f":["F151"]},"I317":{"n":"Ravisingh","s":"M","d":1,"c":[],"f":["F151"]},"I318":{"n":"Sheela","s":"F","d":1,"c":["F150"],"f":["F152"]},"I319":{"n":"Mohanan","s":"M","d":0,"c":[],"f":["F152"]},"I320":{"n":"Usha","s":"F","d":0,"c":["F150"],"f":["F153"]},"I321":{"n":"Venu","s":"M","d":1,"c":[],"f":["F153"]},"I322":{"n":"Manoj","s":"M","d":0,"c":["F151"],"f":["F154"]},"I323":{"n":"Geetha Manoj","s":"F","d":0,"c":[],"f":["F154"]},"I324":{"n":"Rathi","s":"F","d":0,"c":[],"f":["F60"]},"I325":{"n":"Tensingh","s":"M","d":0,"c":[],"f":["F32"]},"I326":{"n":"Jayakrishnan K S","s":"M","d":0,"c":["F83"],"f":["F155"]},"I327":{"n":"Dr.Devu Mahesan","s":"F","d":0,"c":[],"f":["F155"]},"I328":{"n":"HariKrishnan K S","s":"M","d":0,"c":["F83"],"f":["F156"]},"I329":{"n":"Dr.Aamie S Panicker","s":"F","d":0,"c":[],"f":["F156"]},"I330":{"n":"Induja Saburaj","s":"F","d":0,"c":["F84"],"f":[]},"I331":{"n":"Mahavishnu Das","s":"M","d":0,"c":["F82"],"f":[]},"I332":{"n":"Kesav Santhosh","s":"M","d":0,"c":["F35"],"f":["F157"]},"I333":{"n":"Gadha Viswambharan","s":"F","d":0,"c":[],"f":["F157"]},"I334":{"n":"Ananthu (Sethu)","s":"M","d":0,"c":["F35"],"f":["F158"]},"I335":{"n":"Anjana","s":"F","d":0,"c":[],"f":["F158"]},"I336":{"n":"Deepu","s":"M","d":0,"c":["F78"],"f":["F159"]},"I337":{"n":"Deepthi","s":"F","d":0,"c":[],"f":["F159"]},"I338":{"n":"Anand Sai","s":"M","d":0,"c":["F80"],"f":[]},"I339":{"n":"Abhiram Sai","s":"M","d":0,"c":["F80"],"f":[]},"I340":{"n":"Parvathy Radhakrishnan","s":"F","d":0,"c":["F62"],"f":["F160"]},"I341":{"n":"Aneesh Bhatnagar","s":"M","d":0,"c":[],"f":["F160"]},"I342":{"n":"Dev Bhatnagar","s":"M","d":0,"c":["F160"],"f":[]},"I343":{"n":"Sreedharan Radhakrishnan","s":"M","d":0,"c":["F62"],"f":["F161"]},"I344":{"n":"Kaiki","s":"F","d":0,"c":[],"f":["F161"]},"I345":{"n":"Sreeram Sam","s":"M","d":0,"c":["F63"],"f":[]},"I346":{"n":"Anjali","s":"F","d":0,"c":["F65"],"f":["F162"]},"I347":{"n":"Ruby","s":"F","d":0,"c":[],"f":["F162"]},"I348":{"n":"Gayathri","s":"F","d":0,"c":["F162"],"f":[]},"I349":{"n":"Krishnaraj","s":"M","d":0,"c":["F162"],"f":[]},"I350":{"n":"Lekha","s":"F","d":0,"c":["F66"],"f":["F163"]},"I351":{"n":"Chandralal","s":"M","d":0,"c":[],"f":["F163"]},"I352":{"n":"Balamurali","s":"M","d":0,"c":["F67"],"f":["F164"]},"I353":{"n":"Radhika","s":"F","d":0,"c":[],"f":["F164"]},"I354":{"n":"Hameer Kalyan","s":"M","d":0,"c":["F164"],"f":[]},"I355":{"n":"Rahul Deep","s":"M","d":0,"c":["F67"],"f":["F165"]},"I356":{"n":"Dr.Malini","s":"F","d":0,"c":[],"f":["F165"]},"I357":{"n":"Mihir Deep","s":"M","d":0,"c":["F165"],"f":[]},"I358":{"n":"Unnikrishnan","s":"M","d":0,"c":["F68"],"f":[]},"I359":{"n":"Anantha Krishnan","s":"F","d":0,"c":["F68"],"f":[]},"I360":{"n":"Devi S","s":"","d":0,"c":["F69"],"f":["F166"]},"I361":{"n":"Arun Kumar","s":"M","d":0,"c":[],"f":["F166"]},"I362":{"n":"Sreeparvathy","s":"F","d":0,"c":["F166"],"f":[]},"I363":{"n":"Sai Shankar","s":"M","d":0,"c":["F166"],"f":[]},"I364":{"n":"Krishna S","s":"F","d":0,"c":["F69"],"f":["F167"]},"I365":{"n":"Vipin","s":"M","d":0,"c":[],"f":["F167"]},"I366":{"n":"Sidharth Vipin","s":"M","d":0,"c":["F167"],"f":[]},"I367":{"n":"Dr.Induja","s":"F","d":0,"c":["F70"],"f":["F168"]},"I368":{"n":"Dr.JijiPrasad","s":"M","d":0,"c":[],"f":["F168"]},"I369":{"n":"Nanditha Prasad","s":"F","d":0,"c":["F168"],"f":[]},"I370":{"n":"Avanthika Prasad","s":"F","d":0,"c":["F168"],"f":[]},"I371":{"n":"Neeraja","s":"F","d":0,"c":["F70"],"f":["F169"]},"I372":{"n":"Anoop Vettath","s":"M","d":0,"c":[],"f":["F169"]},"I373":{"n":"Gowtham Vettath","s":"M","d":0,"c":["F169"],"f":[]},"I374":{"n":"Abhiram Vettath","s":"M","d":0,"c":["F169"],"f":[]},"I375":{"n":"Anil Anand","s":"","d":0,"c":["F71"],"f":["F170"]},"I376":{"n":"Madhavan Anand","s":"M","d":0,"c":["F170"],"f":[]},"I377":{"n":"Anil Sandeep","s":"M","d":0,"c":["F71"],"f":["F171"]},"I378":{"n":"Gana","s":"F","d":0,"c":[],"f":["F171"]},"I379":{"n":"Adithya Vipin","s":"M","d":0,"c":["F167"],"f":[]},"I380":{"n":"Soumya","s":"F","d":0,"c":["F66"],"f":["F172"]},"I381":{"n":"Akhil Babu","s":"M","d":0,"c":[],"f":["F172"]},"I382":{"n":"Sia Ananthu","s":"F","d":0,"c":["F158"],"f":[]},"I383":{"n":"Yuvan","s":"M","d":0,"c":["F157"],"f":[]},"I384":{"n":"Dhyuthi","s":"F","d":0,"c":["F157"],"f":[]}},"F":{"F1":{"h":"I1","w":"I2","k":["I3","I4"],"m":""},"F2":{"h":"I5","w":"I6","k":["I2","I7","I12"],"m":""},"F3":{"h":"I16","w":"I17","k":["I5","I18","I19"],"m":""},"F4":{"h":"I7","w":"I8","k":["I9","I10"],"m":""},"F5":{"h":"I11","w":"I10","k":["I15"],"m":""},"F6":{"h":"I13","w":"I12","k":["I14"],"m":""},"F7":{"h":"I26","w":"I27","k":["I17","I28"],"m":""},"F11":{"h":"I26","w":"I42","k":["I43"],"m":""},"F8":{"h":"I21","w":"I18","k":["I22","I23"],"m":""},"F9":{"h":"I19","w":"I20","k":["I29","I30","I31"],"m":""},"F10":{"h":"I22","w":"I24","k":["I25"],"m":""},"F12":{"h":"I40","w":"I39","k":["I26","I41","I44","I45","I46","I47","I48","I49"],"m":""},"F13":{"h":"I157","w":"I28","k":["I158","I161","I165"],"m":""},"F14":{"h":"I29","w":"I32","k":[],"m":""},"F15":{"h":"I30","w":"I33","k":["I37","I38"],"m":""},"F16":{"h":"I34","w":"I31","k":["I35","I36"],"m":""},"F17":{"h":"I41","w":"I50","k":["I51"],"m":""},"F18":{"h":"I120","w":"I43","k":["I121","I129","I145","I149"],"m":""},"F19":{"h":"I176","w":"I44","k":["I52","I157","I177","I179","I181"],"m":""},"F20":{"h":"I213","w":"I45","k":["I120","I214","I216"],"m":""},"F21":{"h":"I46","w":"I284","k":["I285"],"m":""},"F22":{"h":"I47","w":"I274","k":["I219","I275","I276"],"m":""},"F23":{"h":"I48","w":"I297","k":["I65","I217","I298","I300","I302"],"m":""},"F24":{"h":"I311","w":"I49","k":["I312"],"m":""},"F25":{"h":"I51","w":"I52","k":["I53","I63","I64","I67","I70","I78","I85","I93","I96","I102","I106","I114"],"m":""},"F26":{"h":"I54","w":"I53","k":["I55","I57","I59","I61"],"m":""},"F27":{"h":"I55","w":"I56","k":[],"m":""},"F28":{"h":"I57","w":"I58","k":[],"m":""},"F29":{"h":"I59","w":"I60","k":[],"m":""},"F30":{"h":"I62","w":"I61","k":[],"m":""},"F31":{"h":"I64","w":"I65","k":["I66"],"m":""},"F32":{"h":"I325","w":"I66","k":[],"m":""},"F33":{"h":"I158","w":"I67","k":["I68","I159"],"m":""},"F34":{"h":null,"w":"I67","k":[],"m":""},"F35":{"h":"I69","w":"I68","k":["I332","I334"],"m":""},"F36":{"h":"I70","w":"I71","k":["I72","I74","I76"],"m":""},"F37":{"h":"I72","w":"I73","k":[],"m":""},"F38":{"h":"I75","w":"I74","k":[],"m":""},"F39":{"h":"I77","w":"I76","k":[],"m":""},"F40":{"h":"I78","w":"I79","k":["I80","I82","I84"],"m":""},"F41":{"h":"I81","w":"I80","k":[],"m":""},"F42":{"h":"I82","w":"I83","k":[],"m":""},"F43":{"h":"I86","w":"I85","k":["I87","I89","I91"],"m":""},"F44":{"h":"I88","w":"I87","k":[],"m":""},"F45":{"h":"I89","w":"I90","k":[],"m":""},"F46":{"h":"I91","w":"I92","k":[],"m":""},"F47":{"h":"I93","w":"I94","k":["I95"],"m":""},"F48":{"h":"I96","w":"I97","k":["I98","I100"],"m":""},"F49":{"h":"I98","w":"I99","k":[],"m":""},"F50":{"h":"I101","w":"I100","k":[],"m":""},"F51":{"h":"I102","w":"I103","k":["I104","I105"],"m":""},"F52":{"h":"I107","w":"I106","k":["I108","I110","I112"],"m":""},"F53":{"h":"I109","w":"I108","k":[],"m":""},"F54":{"h":"I110","w":"I111","k":[],"m":""},"F55":{"h":"I112","w":"I113","k":[],"m":""},"F56":{"h":"I114","w":"I115","k":["I116","I118"],"m":""},"F57":{"h":"I116","w":"I117","k":[],"m":""},"F58":{"h":"I118","w":"I119","k":[],"m":""},"F59":{"h":"I121","w":"I122","k":["I123","I124","I126"],"m":""},"F60":{"h":"I123","w":"I324","k":[],"m":""},"F61":{"h":"I123","w":"I128","k":[],"m":""},"F62":{"h":"I125","w":"I124","k":["I340","I343"],"m":""},"F63":{"h":"I127","w":"I126","k":["I345"],"m":""},"F64":{"h":"I130","w":"I129","k":["I131","I133","I135","I137","I139","I141","I143"],"m":""},"F65":{"h":"I131","w":"I132","k":["I346"],"m":""},"F66":{"h":"I133","w":"I134","k":["I350","I380"],"m":""},"F67":{"h":"I135","w":"I136","k":["I352","I355"],"m":""},"F68":{"h":"I137","w":"I138","k":["I358","I359"],"m":""},"F69":{"h":"I140","w":"I139","k":["I360","I364"],"m":""},"F70":{"h":"I142","w":"I141","k":["I367","I371"],"m":""},"F71":{"h":"I144","w":"I143","k":["I375","I377"],"m":""},"F72":{"h":"I146","w":"I145","k":["I147"],"m":""},"F73":{"h":"I147","w":"I148","k":[],"m":""},"F74":{"h":"I149","w":"I150","k":["I151","I153","I155"],"m":""},"F75":{"h":"I152","w":"I151","k":[],"m":""},"F76":{"h":"I153","w":"I154","k":[],"m":""},"F77":{"h":"I155","w":"I156","k":[],"m":""},"F78":{"h":"I160","w":"I159","k":["I336"],"m":""},"F79":{"h":"I162","w":"I161","k":["I163"],"m":""},"F80":{"h":"I163","w":"I164","k":["I338","I339"],"m":""},"F81":{"h":"I166","w":"I165","k":["I167","I169","I171","I172","I174"],"m":""},"F82":{"h":"I168","w":"I167","k":["I331"],"m":""},"F83":{"h":"I170","w":"I169","k":["I326","I328"],"m":""},"F84":{"h":"I173","w":"I172","k":["I330"],"m":""},"F85":{"h":"I174","w":"I175","k":[],"m":""},"F86":{"h":"I178","w":"I177","k":["I183","I185","I187","I189","I191","I193"],"m":""},"F87":{"h":"I180","w":"I179","k":["I195","I197","I199","I201","I203","I205","I207"],"m":""},"F88":{"h":"I181","w":"I182","k":["I209","I211"],"m":""},"F89":{"h":"I183","w":"I184","k":[],"m":""},"F90":{"h":"I185","w":"I186","k":[],"m":""},"F91":{"h":"I188","w":"I187","k":[],"m":""},"F92":{"h":"I189","w":"I190","k":[],"m":""},"F93":{"h":"I192","w":"I191","k":[],"m":""},"F94":{"h":"I193","w":"I194","k":[],"m":""},"F95":{"h":"I195","w":"I196","k":[],"m":""},"F96":{"h":"I198","w":"I197","k":[],"m":""},"F97":{"h":"I200","w":"I199","k":[],"m":""},"F98":{"h":"I201","w":"I202","k":[],"m":""},"F99":{"h":"I204","w":"I203","k":[],"m":""},"F100":{"h":"I206","w":"I205","k":[],"m":""},"F101":{"h":"I207","w":"I208","k":[],"m":""},"F102":{"h":"I210","w":"I209","k":[],"m":""},"F103":{"h":"I212","w":"I211","k":[],"m":""},"F104":{"h":"I215","w":"I214","k":["I218","I220","I222","I224","I226"],"m":""},"F105":{"h":"I216","w":"I217","k":["I270","I272"],"m":""},"F106":{"h":"I218","w":"I219","k":["I228","I230","I232","I234","I236","I238"],"m":""},"F107":{"h":"I220","w":"I221","k":["I240","I242","I244","I246","I248","I250","I252"],"m":""},"F108":{"h":"I223","w":"I222","k":["I254","I256","I258"],"m":""},"F109":{"h":"I225","w":"I224","k":["I260","I262"],"m":""},"F110":{"h":"I227","w":"I226","k":["I264","I266","I268"],"m":""},"F111":{"h":"I229","w":"I228","k":[],"m":""},"F112":{"h":"I231","w":"I230","k":[],"m":""},"F113":{"h":"I232","w":"I233","k":[],"m":""},"F114":{"h":"I235","w":"I234","k":[],"m":""},"F115":{"h":"I236","w":"I237","k":[],"m":""},"F116":{"h":"I239","w":"I238","k":[],"m":""},"F117":{"h":"I240","w":"I241","k":[],"m":""},"F118":{"h":"I243","w":"I242","k":[],"m":""},"F119":{"h":"I244","w":"I245","k":[],"m":""},"F120":{"h":"I246","w":"I247","k":[],"m":""},"F121":{"h":"I248","w":"I249","k":[],"m":""},"F122":{"h":"I251","w":"I250","k":[],"m":""},"F123":{"h":"I253","w":"I252","k":[],"m":""},"F124":{"h":"I255","w":"I254","k":[],"m":""},"F125":{"h":"I256","w":"I257","k":[],"m":""},"F126":{"h":"I258","w":"I259","k":[],"m":""},"F127":{"h":"I261","w":"I260","k":[],"m":""},"F128":{"h":"I262","w":"I263","k":[],"m":""},"F129":{"h":"I265","w":"I264","k":[],"m":""},"F130":{"h":"I267","w":"I266","k":[],"m":""},"F131":{"h":"I268","w":"I269","k":[],"m":""},"F132":{"h":"I270","w":"I271","k":[],"m":""},"F133":{"h":"I273","w":"I272","k":[],"m":""},"F134":{"h":"I276","w":"I277","k":["I278","I280","I282"],"m":""},"F135":{"h":"I278","w":"I279","k":[],"m":""},"F136":{"h":"I281","w":"I280","k":[],"m":""},"F137":{"h":"I283","w":"I282","k":[],"m":""},"F138":{"h":"I285","w":"I286","k":["I287","I289","I291","I293","I295"],"m":""},"F139":{"h":"I287","w":"I288","k":[],"m":""},"F140":{"h":"I290","w":"I289","k":[],"m":""},"F141":{"h":"I292","w":"I291","k":[],"m":""},"F142":{"h":"I294","w":"I293","k":[],"m":""},"F143":{"h":"I295","w":"I296","k":[],"m":""},"F144":{"h":"I298","w":"I299","k":["I303","I304"],"m":""},"F145":{"h":"I300","w":"I301","k":["I305","I307","I309"],"m":""},"F146":{"h":"I305","w":"I306","k":[],"m":""},"F147":{"h":"I308","w":"I307","k":[],"m":""},"F148":{"h":"I310","w":"I309","k":[],"m":""},"F149":{"h":"I313","w":"I312","k":["I314","I316"],"m":""},"F150":{"h":"I314","w":"I315","k":["I318","I320"],"m":""},"F151":{"h":"I317","w":"I316","k":["I322"],"m":""},"F152":{"h":"I319","w":"I318","k":[],"m":""},"F153":{"h":"I321","w":"I320","k":[],"m":""},"F154":{"h":"I322","w":"I323","k":[],"m":""},"F155":{"h":"I326","w":"I327","k":[],"m":""},"F156":{"h":"I328","w":"I329","k":[],"m":""},"F157":{"h":"I332","w":"I333","k":["I383","I384"],"m":""},"F158":{"h":"I334","w":"I335","k":["I382"],"m":""},"F159":{"h":"I336","w":"I337","k":[],"m":""},"F160":{"h":"I341","w":"I340","k":["I342"],"m":""},"F161":{"h":"I343","w":"I344","k":[],"m":""},"F162":{"h":"I346","w":"I347","k":["I348","I349"],"m":""},"F163":{"h":"I351","w":"I350","k":[],"m":""},"F164":{"h":"I352","w":"I353","k":["I354"],"m":""},"F165":{"h":"I355","w":"I356","k":["I357"],"m":""},"F166":{"h":"I361","w":"I360","k":["I362","I363"],"m":""},"F167":{"h":"I365","w":"I364","k":["I366","I379"],"m":""},"F168":{"h":"I368","w":"I367","k":["I369","I370"],"m":""},"F169":{"h":"I372","w":"I371","k":["I373","I374"],"m":""},"F170":{"h":null,"w":"I375","k":["I376"],"m":""},"F171":{"h":"I377","w":"I378","k":[],"m":""},"F172":{"h":"I381","w":"I380","k":[],"m":""}},"po":["I1","I2","I3","I4","I5","I6","I7","I8","I9","I10","I11","I12","I13","I14","I15","I16","I17","I18","I19","I20","I21","I22","I23","I24","I25","I26","I27","I28","I29","I30","I31","I32","I33","I34","I35","I36","I37","I38","I39","I40","I41","I42","I43","I44","I45","I46","I47","I48","I49","I50","I51","I52","I53","I54","I55","I56","I57","I58","I59","I60","I61","I62","I63","I64","I65","I66","I67","I68","I69","I70","I71","I72","I73","I74","I75","I76","I77","I78","I79","I80","I81","I82","I83","I84","I85","I86","I87","I88","I89","I90","I91","I92","I93","I94","I95","I96","I97","I98","I99","I100","I101","I102","I103","I104","I105","I106","I107","I108","I109","I110","I111","I112","I113","I114","I115","I116","I117","I118","I119","I120","I121","I122","I123","I124","I125","I126","I127","I128","I129","I130","I131","I132","I133","I134","I135","I136","I137","I138","I139","I140","I141","I142","I143","I144","I145","I146","I147","I148","I149","I150","I151","I152","I153","I154","I155","I156","I157","I158","I159","I160","I161","I162","I163","I164","I165","I166","I167","I168","I169","I170","I171","I172","I173","I174","I175","I176","I177","I178","I179","I180","I181","I182","I183","I184","I185","I186","I187","I188","I189","I190","I191","I192","I193","I194","I195","I196","I197","I198","I199","I200","I201","I202","I203","I204","I205","I206","I207","I208","I209","I210","I211","I212","I213","I214","I215","I216","I217","I218","I219","I220","I221","I222","I223","I224","I225","I226","I227","I228","I229","I230","I231","I232","I233","I234","I235","I236","I237","I238","I239","I240","I241","I242","I243","I244","I245","I246","I247","I248","I249","I250","I251","I252","I253","I254","I255","I256","I257","I258","I259","I260","I261","I262","I263","I264","I265","I266","I267","I268","I269","I270","I271","I272","I273","I274","I275","I276","I277","I278","I279","I280","I281","I282","I283","I284","I285","I286","I287","I288","I289","I290","I291","I292","I293","I294","I295","I296","I297","I298","I299","I300","I301","I302","I303","I304","I305","I306","I307","I308","I309","I310","I311","I312","I313","I314","I315","I316","I317","I318","I319","I320","I321","I322","I323","I324","I325","I326","I327","I328","I329","I330","I331","I332","I333","I334","I335","I336","I337","I338","I339","I340","I341","I342","I343","I344","I345","I346","I347","I348","I349","I350","I351","I352","I353","I354","I355","I356","I357","I358","I359","I360","I361","I362","I363","I364","I365","I366","I367","I368","I369","I370","I371","I372","I373","I374","I375","I376","I377","I378","I379","I380","I381","I382","I383","I384"],"fo":["F1","F2","F3","F4","F5","F6","F7","F11","F8","F9","F10","F12","F13","F14","F15","F16","F17","F18","F19","F20","F21","F22","F23","F24","F25","F26","F27","F28","F29","F30","F31","F32","F33","F34","F35","F36","F37","F38","F39","F40","F41","F42","F43","F44","F45","F46","F47","F48","F49","F50","F51","F52","F53","F54","F55","F56","F57","F58","F59","F60","F61","F62","F63","F64","F65","F66","F67","F68","F69","F70","F71","F72","F73","F74","F75","F76","F77","F78","F79","F80","F81","F82","F83","F84","F85","F86","F87","F88","F89","F90","F91","F92","F93","F94","F95","F96","F97","F98","F99","F100","F101","F102","F103","F104","F105","F106","F107","F108","F109","F110","F111","F112","F113","F114","F115","F116","F117","F118","F119","F120","F121","F122","F123","F124","F125","F126","F127","F128","F129","F130","F131","F132","F133","F134","F135","F136","F137","F138","F139","F140","F141","F142","F143","F144","F145","F146","F147","F148","F149","F150","F151","F152","F153","F154","F155","F156","F157","F158","F159","F160","F161","F162","F163","F164","F165","F166","F167","F168","F169","F170","F171","F172"]}</script>
 <script>
-const D=[{"n":"GrandAppooppan Kunjan MC †","pt":[["GrandAmmoomma †",null]],"c":[1,27,66,98,148,155,162,173],"p":null,"d":0,"ci":-1,"k":0},{"n":"Kunjan †","pt":[["Kai †",null],["Parvathy †",null]],"c":[2,25,26],"p":0,"d":1,"ci":0,"k":0},{"n":"Janaki †","pt":[["Madhavan †",null]],"c":[3,13,17],"p":1,"d":2,"ci":0,"k":0},{"n":"Phalgunan †","pt":[["Vasumathy",null]],"c":[4,7,11],"p":2,"d":3,"ci":0,"k":0},{"n":"Mini Jasy","pt":[["Jasy Kumaran",null]],"c":[5,6],"p":3,"d":4,"ci":0,"k":0},{"n":"Nanda Krishnan","pt":[],"c":[],"p":4,"d":5,"ci":0,"k":0},{"n":"Anantha Krishnan","pt":[],"c":[],"p":4,"d":5,"ci":0,"k":0},{"n":"PremjithLal","pt":[["Geetha",null]],"c":[8,9],"p":3,"d":4,"ci":0,"k":0},{"n":"Madhavan","pt":[],"c":[],"p":7,"d":5,"ci":0,"k":0},{"n":"Arathy Krishna","pt":[["Ashuvanth",null]],"c":[10],"p":7,"d":5,"ci":0,"k":0},{"n":"Aditya Karthikeyan","pt":[],"c":[],"p":9,"d":6,"ci":0,"k":0},{"n":"Sini","pt":[["Manoj B",null]],"c":[12],"p":3,"d":4,"ci":0,"k":0},{"n":"Krishnadev","pt":[],"c":[],"p":11,"d":5,"ci":0,"k":0},{"n":"Retnamma","pt":[["Raghu †",null]],"c":[14,16],"p":2,"d":3,"ci":0,"k":0},{"n":"Rajesh Raghu","pt":[["Rengeetha",null]],"c":[15],"p":13,"d":4,"ci":0,"k":0},{"n":"Raaghav Rajesh","pt":[],"c":[],"p":14,"d":5,"ci":0,"k":0},{"n":"Rani Raghu","pt":[],"c":[],"p":13,"d":4,"ci":0,"k":0},{"n":"Dr P M MadanaMohanan","pt":[["Radhamma A P",null]],"c":[18,19,22],"p":2,"d":3,"ci":0,"k":0},{"n":"Mahesh P M","pt":[["Lincy",null]],"c":[],"p":17,"d":4,"ci":0,"k":0},{"n":"Manmohan P M","pt":[["Praseetha",null]],"c":[20,21],"p":17,"d":4,"ci":0,"k":0},{"n":"Eva","pt":[],"c":[],"p":19,"d":5,"ci":0,"k":0},{"n":"Adharv","pt":[],"c":[],"p":19,"d":5,"ci":0,"k":0},{"n":"Anju P M","pt":[["Biju",null]],"c":[23,24],"p":17,"d":4,"ci":0,"k":0},{"n":"Vignesh Biju","pt":[],"c":[],"p":22,"d":5,"ci":0,"k":0},{"n":"Lakshmi B","pt":[],"c":[],"p":22,"d":5,"ci":0,"k":0},{"n":"Kunjulekekshmi †","pt":[["Kunjupillai †",null]],"c":[],"p":1,"d":2,"ci":0,"k":1,"h":68},{"n":"Ammakunju †","pt":[["Krishnan MK †",null]],"c":[],"p":1,"d":2,"ci":0,"k":1,"h":99},{"n":"Krishnan MC †","pt":[["Echiramma †",null]],"c":[28],"p":0,"d":1,"ci":1,"k":0},{"n":"Velayudhan VK †","pt":[["Devaki †",null]],"c":[29,34,35,38,39,43,47,51,53,56,59,63],"p":27,"d":2,"ci":1,"k":0},{"n":"Thankamma †","pt":[["Sukumaran †",null]],"c":[30,31,32,33],"p":28,"d":3,"ci":1,"k":0},{"n":"Madhu","pt":[["Girija",null]],"c":[],"p":29,"d":4,"ci":1,"k":0},{"n":"Balachandran †","pt":[["Beena",null]],"c":[],"p":29,"d":4,"ci":1,"k":0},{"n":"Reghu","pt":[["Lekha",null]],"c":[],"p":29,"d":4,"ci":1,"k":0},{"n":"Latha","pt":[["Sabu",null]],"c":[],"p":29,"d":4,"ci":1,"k":0},{"n":"Balachandran VV †","pt":[],"c":[],"p":28,"d":3,"ci":1,"k":0},{"n":"Raveendran VV †","pt":[["Rethnabai †",null]],"c":[36,37],"p":28,"d":3,"ci":1,"k":0},{"n":"Nisha","pt":[],"c":[],"p":35,"d":4,"ci":1,"k":0},{"n":"Tensingh","pt":[],"c":[],"p":35,"d":4,"ci":1,"k":0},{"n":"Sarasamma †","pt":[["Sudersanan †",null]],"c":[],"p":28,"d":3,"ci":1,"k":1,"h":69},{"n":"Vijayan †","pt":[["Baby Saraswathy †",null]],"c":[40,41,42],"p":28,"d":3,"ci":1,"k":0},{"n":"Rajeev","pt":[["Anju",null]],"c":[],"p":39,"d":4,"ci":1,"k":0},{"n":"Seema","pt":[["Thampi",null]],"c":[],"p":39,"d":4,"ci":1,"k":0},{"n":"Jaya","pt":[["Ajith",null]],"c":[],"p":39,"d":4,"ci":1,"k":0},{"n":"Surendran","pt":[["Subha",null]],"c":[44,45,46],"p":28,"d":3,"ci":1,"k":0},{"n":"Jyothi","pt":[["Rajeev",null]],"c":[],"p":43,"d":4,"ci":1,"k":0},{"n":"Joel","pt":[["Anjana",null]],"c":[],"p":43,"d":4,"ci":1,"k":0},{"n":"Naveen","pt":[],"c":[],"p":43,"d":4,"ci":1,"k":0},{"n":"Vijaymma †","pt":[["Ramesan",null]],"c":[48,49,50],"p":28,"d":3,"ci":1,"k":0},{"n":"Nayanthara","pt":[["Arun",null]],"c":[],"p":47,"d":4,"ci":1,"k":0},{"n":"Unnikrishnan","pt":[["Deepa",null]],"c":[],"p":47,"d":4,"ci":1,"k":0},{"n":"Jayakrishnan","pt":[["Nisha",null]],"c":[],"p":47,"d":4,"ci":1,"k":0},{"n":"Murali","pt":[["Jayanthi",null]],"c":[52],"p":28,"d":3,"ci":1,"k":0},{"n":"Anand","pt":[],"c":[],"p":51,"d":4,"ci":1,"k":0},{"n":"Unnikrishnan","pt":[["Sobha",null]],"c":[54,55],"p":28,"d":3,"ci":1,"k":0},{"n":"Manu Krishnan","pt":[["Gayathri",null]],"c":[],"p":53,"d":4,"ci":1,"k":0},{"n":"Meena Krishnan","pt":[["Biju",null]],"c":[],"p":53,"d":4,"ci":1,"k":0},{"n":"Venugopalan","pt":[["Asha",null]],"c":[57,58],"p":28,"d":3,"ci":1,"k":0},{"n":"Prasanth","pt":[],"c":[],"p":56,"d":4,"ci":1,"k":0},{"n":"Aswin","pt":[],"c":[],"p":56,"d":4,"ci":1,"k":0},{"n":"Remadevi","pt":[["Raveendranathan",null]],"c":[60,61,62],"p":28,"d":3,"ci":1,"k":0},{"n":"Bindhu","pt":[["Vivek",null]],"c":[],"p":59,"d":4,"ci":1,"k":0},{"n":"Aju","pt":[["Sreeja",null]],"c":[],"p":59,"d":4,"ci":1,"k":0},{"n":"Rajesh","pt":[["Anuradha",null]],"c":[],"p":59,"d":4,"ci":1,"k":0},{"n":"VVGiri","pt":[["Girijadevi",null]],"c":[64,65],"p":28,"d":3,"ci":1,"k":0},{"n":"VishnuGiri","pt":[["SumiSurendran",null]],"c":[],"p":63,"d":4,"ci":1,"k":0},{"n":"VarunVGiri","pt":[["DeboPriya",null]],"c":[],"p":63,"d":4,"ci":1,"k":0},{"n":"Koma †","pt":[["Ayyappan †",null]],"c":[67,68,80,87,95],"p":0,"d":1,"ci":2,"k":0},{"n":"Devaki †","pt":[["Velayudhan VK †",null]],"c":[],"p":66,"d":2,"ci":2,"k":1,"h":28},{"n":"Kunjupillai †","pt":[["Kunjulekekshmi †",null]],"c":[69,72,74],"p":66,"d":2,"ci":2,"k":0},{"n":"Sudersanan †","pt":[["Sarasamma †",null]],"c":[70,71],"p":68,"d":3,"ci":2,"k":0},{"n":"Seetha","pt":[["Santhosh Anikkuttan",null]],"c":[],"p":69,"d":4,"ci":2,"k":0},{"n":"Usha","pt":[["Babu",null]],"c":[],"p":69,"d":4,"ci":2,"k":0},{"n":"Santhamma †","pt":[["Raghavan †",null]],"c":[73],"p":68,"d":3,"ci":2,"k":0},{"n":"Bijukumar","pt":[["Rajasree",null]],"c":[],"p":72,"d":4,"ci":2,"k":0},{"n":"Ponnamma †","pt":[["Uthaman †",null]],"c":[75,76,77,78,79],"p":68,"d":3,"ci":2,"k":0},{"n":"Ambika","pt":[["Ajith",null]],"c":[],"p":74,"d":4,"ci":2,"k":0},{"n":"Renuka","pt":[["Sudharam",null]],"c":[],"p":74,"d":4,"ci":2,"k":0},{"n":"Girija †","pt":[],"c":[],"p":74,"d":4,"ci":2,"k":0},{"n":"Rema","pt":[["SabuRaj",null]],"c":[],"p":74,"d":4,"ci":2,"k":0},{"n":"Venu","pt":[["Jayalatha",null]],"c":[],"p":74,"d":4,"ci":2,"k":0},{"n":"BhavaniAmma †","pt":[["Baladevan †",null]],"c":[81,82,83,84,85,86],"p":66,"d":2,"ci":2,"k":0},{"n":"Sreerenganathan †","pt":[["Sreekumari",null]],"c":[],"p":80,"d":3,"ci":2,"k":0},{"n":"Radhakrishnan","pt":[["Pennamma",null]],"c":[],"p":80,"d":3,"ci":2,"k":0},{"n":"Chandralekha","pt":[["Padmarajan",null]],"c":[],"p":80,"d":3,"ci":2,"k":0},{"n":"Venugopal","pt":[["Ambujam",null]],"c":[],"p":80,"d":3,"ci":2,"k":0},{"n":"Jayalekha","pt":[["Madhu",null]],"c":[],"p":80,"d":3,"ci":2,"k":0},{"n":"Jayakrishnan","pt":[["Uma",null]],"c":[],"p":80,"d":3,"ci":2,"k":0},{"n":"Saradha †","pt":[["Vasudevan C †",null]],"c":[88,89,90,91,92,93,94],"p":66,"d":2,"ci":2,"k":0},{"n":"Bhanudevan","pt":[["Indira",null]],"c":[],"p":87,"d":3,"ci":2,"k":0},{"n":"Sreedevi","pt":[["Sreedharan",null]],"c":[],"p":87,"d":3,"ci":2,"k":0},{"n":"Sudevi","pt":[["Raju",null]],"c":[],"p":87,"d":3,"ci":2,"k":0},{"n":"Anidevan","pt":[["Geethakumari",null]],"c":[],"p":87,"d":3,"ci":2,"k":0},{"n":"Mangaladevi","pt":[["Sreekumar",null]],"c":[],"p":87,"d":3,"ci":2,"k":0},{"n":"Meeradevi (Dolly)","pt":[["Devarajan",null]],"c":[],"p":87,"d":3,"ci":2,"k":0},{"n":"Sajeevdev","pt":[["Jiji",null]],"c":[],"p":87,"d":3,"ci":2,"k":0},{"n":"Bhaskaran †","pt":[["Omana",null]],"c":[96,97],"p":66,"d":2,"ci":2,"k":0},{"n":"Vrinda","pt":[["Asokan",null]],"c":[],"p":95,"d":3,"ci":2,"k":0},{"n":"Nanda (Hyma)","pt":[["Murali †",null]],"c":[],"p":95,"d":3,"ci":2,"k":0},{"n":"Vava †","pt":[["Kunjupillai (Vava) †",null]],"c":[99,118,145],"p":0,"d":1,"ci":3,"k":0},{"n":"Krishnan MK †","pt":[["Ammakunju †",null]],"c":[100,104,112,114],"p":98,"d":2,"ci":3,"k":0},{"n":"Vamadevan †","pt":[["Lalitha",null]],"c":[101,102,103],"p":99,"d":3,"ci":3,"k":0},{"n":"Krishnan","pt":[["Santhi",null]],"c":[],"p":100,"d":4,"ci":3,"k":0},{"n":"Jayasree","pt":[["Radhakrishnan",null]],"c":[],"p":100,"d":4,"ci":3,"k":0},{"n":"Maya Sam","pt":[["Sam",null]],"c":[],"p":100,"d":4,"ci":3,"k":0},{"n":"Vilasini","pt":[["Kumaran",null]],"c":[105,106,107,108,109,110,111],"p":99,"d":3,"ci":3,"k":0},{"n":"Radhakrishnan","pt":[["Vasanthi",null]],"c":[],"p":104,"d":4,"ci":3,"k":0},{"n":"Gopalakrishnan †","pt":[["Ramani",null]],"c":[],"p":104,"d":4,"ci":3,"k":0},{"n":"Murali †","pt":[["Prameela",null]],"c":[],"p":104,"d":4,"ci":3,"k":0},{"n":"Venu","pt":[["Sujatha",null]],"c":[],"p":104,"d":4,"ci":3,"k":0},{"n":"Rani †","pt":[["Shyam †",null]],"c":[],"p":104,"d":4,"ci":3,"k":0},{"n":"Ambili","pt":[["Sasi",null]],"c":[],"p":104,"d":4,"ci":3,"k":0},{"n":"Veena","pt":[["Anil",null]],"c":[],"p":104,"d":4,"ci":3,"k":0},{"n":"ThulasiBhai †","pt":[["Purushothaman †",null]],"c":[113],"p":99,"d":3,"ci":3,"k":0},{"n":"Binu (Chotti)","pt":[["Vrinda",null]],"c":[],"p":112,"d":4,"ci":3,"k":0},{"n":"Natarajan †","pt":[["Kamalamma †",null]],"c":[115,116,117],"p":99,"d":3,"ci":3,"k":0},{"n":"Leena","pt":[["Viswakumar",null]],"c":[],"p":114,"d":4,"ci":3,"k":0},{"n":"Hari","pt":[["Divya",null]],"c":[],"p":114,"d":4,"ci":3,"k":0},{"n":"Pramesh","pt":[["Rejitha",null]],"c":[],"p":114,"d":4,"ci":3,"k":0},{"n":"Karthiyayani †","pt":[["Padmanabhan †",null]],"c":[119,126,134,138,141],"p":98,"d":2,"ci":3,"k":0},{"n":"Vasudevan MK †","pt":[["Sumathi †",null]],"c":[120,121,122,123,124,125],"p":118,"d":3,"ci":3,"k":0},{"n":"Sarala","pt":[["Vijayan",null]],"c":[],"p":119,"d":4,"ci":3,"k":0},{"n":"Radha","pt":[["Rajappan †",null]],"c":[],"p":119,"d":4,"ci":3,"k":0},{"n":"Jayprakash †","pt":[["Sarojini †",null]],"c":[],"p":119,"d":4,"ci":3,"k":0},{"n":"Geetha","pt":[["Swaminathan",null]],"c":[],"p":119,"d":4,"ci":3,"k":0},{"n":"Gopinath","pt":[["Suraja",null]],"c":[],"p":119,"d":4,"ci":3,"k":0},{"n":"Beena","pt":[["Suseelan",null]],"c":[],"p":119,"d":4,"ci":3,"k":0},{"n":"Viswanathan †","pt":[["Maniyamma †",null]],"c":[127,128,129,130,131,132,133],"p":118,"d":3,"ci":3,"k":0},{"n":"Sudevan","pt":[["Beena Sudevan",null]],"c":[],"p":126,"d":4,"ci":3,"k":0},{"n":"Sulekha","pt":[["Praseethan",null]],"c":[],"p":126,"d":4,"ci":3,"k":0},{"n":"Sunilkumar","pt":[["Jayasree Sunil Kumar",null]],"c":[],"p":126,"d":4,"ci":3,"k":0},{"n":"Suresh","pt":[["Betty",null]],"c":[],"p":126,"d":4,"ci":3,"k":0},{"n":"Subhash","pt":[["Neena",null]],"c":[],"p":126,"d":4,"ci":3,"k":0},{"n":"Sudevi","pt":[["Shaji",null]],"c":[],"p":126,"d":4,"ci":3,"k":0},{"n":"Surekha","pt":[["Jayapalan",null]],"c":[],"p":126,"d":4,"ci":3,"k":0},{"n":"Chandramathi †","pt":[["Rajappan †",null]],"c":[135,136,137],"p":118,"d":3,"ci":3,"k":0},{"n":"Umadevi","pt":[["Rajappan",null]],"c":[],"p":134,"d":4,"ci":3,"k":0},{"n":"Raju","pt":[["Vasanthi",null]],"c":[],"p":134,"d":4,"ci":3,"k":0},{"n":"Jayaraj","pt":[["Renuka Jayaraj",null]],"c":[],"p":134,"d":4,"ci":3,"k":0},{"n":"Kanakamma †","pt":[["Karunakaran †",null]],"c":[139,140],"p":118,"d":3,"ci":3,"k":0},{"n":"Deepthi","pt":[["Sumej Saleel",null]],"c":[],"p":138,"d":4,"ci":3,"k":0},{"n":"Dipu","pt":[["Asha Dipu",null]],"c":[],"p":138,"d":4,"ci":3,"k":0},{"n":"Ponnamma","pt":[["Sadasivan †",null]],"c":[142,143,144],"p":118,"d":3,"ci":3,"k":0},{"n":"Raji","pt":[["Suresh",null]],"c":[],"p":141,"d":4,"ci":3,"k":0},{"n":"Sheela","pt":[["Parthasarathi",null]],"c":[],"p":141,"d":4,"ci":3,"k":0},{"n":"Vinodh","pt":[["Ajitha",null]],"c":[],"p":141,"d":4,"ci":3,"k":0},{"n":"Gopalan MK","pt":[["Sarojini",null]],"c":[146,147],"p":98,"d":2,"ci":3,"k":0},{"n":"Dileep †","pt":[["Girija",null]],"c":[],"p":145,"d":3,"ci":3,"k":0},{"n":"Molly","pt":[["Mohanachandran",null]],"c":[],"p":145,"d":3,"ci":3,"k":0},{"n":"Kesavan †","pt":[["Bhavani †",null]],"c":[149],"p":0,"d":1,"ci":4,"k":0},{"n":"MK Sanu †","pt":[["Rathnamma †",null]],"c":[150,151,152,153,154],"p":148,"d":2,"ci":4,"k":0},{"n":"Renjith","pt":[["Maya Renjith",null]],"c":[],"p":149,"d":3,"ci":4,"k":0},{"n":"Rekha","pt":[["Krishnan",null]],"c":[],"p":149,"d":3,"ci":4,"k":0},{"n":"Geetha Jyothi","pt":[["Jyothi",null]],"c":[],"p":149,"d":3,"ci":4,"k":0},{"n":"Seetha","pt":[["Prasanth Kumar",null]],"c":[],"p":149,"d":3,"ci":4,"k":0},{"n":"Haris","pt":[["Mini Haris",null]],"c":[],"p":149,"d":3,"ci":4,"k":0},{"n":"Sankaran †","pt":[["Kunjamma †",null]],"c":[156,157,158],"p":0,"d":1,"ci":5,"k":0},{"n":"Sumathi †","pt":[["Vasudevan MK †",null]],"c":[],"p":155,"d":2,"ci":5,"k":1,"h":119},{"n":"Thilakan †","pt":[],"c":[],"p":155,"d":2,"ci":5,"k":0},{"n":"Pavithran †","pt":[["Ponnamma",null]],"c":[159,160,161],"p":155,"d":2,"ci":5,"k":0},{"n":"Sanath †","pt":[["Bini",null]],"c":[],"p":158,"d":3,"ci":5,"k":0},{"n":"Usha Pavithran","pt":[["Sujatha Babu",null]],"c":[],"p":158,"d":3,"ci":5,"k":0},{"n":"Mini Murali","pt":[["Muraleedharan",null]],"c":[],"p":158,"d":3,"ci":5,"k":0},{"n":"Govindan †","pt":[["Meenakshi †",null]],"c":[163,164,165,168,172],"p":0,"d":1,"ci":6,"k":0},{"n":"Rethnabai †","pt":[["Raveendran VV †",null]],"c":[],"p":162,"d":2,"ci":6,"k":1,"h":35},{"n":"Sarojini","pt":[["Gopalan MK",null]],"c":[],"p":162,"d":2,"ci":6,"k":1,"h":145},{"n":"Rajasimhan †","pt":[["Chandbibi †",null]],"c":[166,167],"p":162,"d":2,"ci":6,"k":0},{"n":"Sajin Raj","pt":[],"c":[],"p":165,"d":3,"ci":6,"k":0},{"n":"Sunil Raj","pt":[],"c":[],"p":165,"d":3,"ci":6,"k":0},{"n":"Sathyadevan †","pt":[["Lalitha †",null]],"c":[169,170,171],"p":162,"d":2,"ci":6,"k":0},{"n":"Sarath (Moni)","pt":[["Suja",null]],"c":[],"p":168,"d":3,"ci":6,"k":0},{"n":"Usha","pt":[["Jayapalan",null]],"c":[],"p":168,"d":3,"ci":6,"k":0},{"n":"Manju","pt":[["Laiju",null]],"c":[],"p":168,"d":3,"ci":6,"k":0},{"n":"Jagadeesh †","pt":[],"c":[],"p":162,"d":2,"ci":6,"k":0},{"n":"Ammukunju †","pt":[["Kunjupillai Ammukunju",null]],"c":[174],"p":0,"d":1,"ci":7,"k":0},{"n":"Kochuparu","pt":[["Narayanan †",null]],"c":[175,178],"p":173,"d":2,"ci":7,"k":0},{"n":"Balakrishnan †","pt":[["Ponnamma †",null]],"c":[176,177],"p":174,"d":3,"ci":7,"k":0},{"n":"Sheela †","pt":[["Mohanan",null]],"c":[],"p":175,"d":4,"ci":7,"k":0},{"n":"Usha","pt":[["Venu †",null]],"c":[],"p":175,"d":4,"ci":7,"k":0},{"n":"Lalitha †","pt":[["Ravisingh †",null]],"c":[179],"p":174,"d":3,"ci":7,"k":0},{"n":"Manoj","pt":[["Geetha Manoj",null]],"c":[],"p":178,"d":4,"ci":7,"k":0}];
-const PAL=["#1f3b73","#0b7a75","#a64b00","#7a1f8f","#2e7d32","#b00020","#455a64","#6d4c41","#00695c","#c2185b"];
-const noteLine=i=>{const n=D[i];return '⚭ '+ptxt(i)+(n.k?'  ↳ children under '+(n.h!==undefined?(D[n.h].pt.length?'him':'partner'):'partner'):'')};
-const NS="http://www.w3.org/2000/svg",R0=130,MINW=115,NOTE="↳ children under partner";
-const svg=document.getElementById('svg'),g=document.getElementById('g'),tip=document.getElementById('tip');
-const leaves=new Array(D.length),maxd=new Array(D.length);
-(function f(i){const n=D[i];if(!n.c.length){leaves[i]=1;maxd[i]=n.d;return}let s=0,m=n.d;for(const c of n.c){f(c);s+=leaves[c];m=Math.max(m,maxd[c])}leaves[i]=s;maxd[i]=m})(0);
-let cur=0,geo={},hl=null,view={s:1,tx:0,ty:0},canvasS=1,fitS=1,VIEW='fan',cw=1,ch=1;
-const ptxt=n=>D[n].pt.map(p=>p[0]).join(' & ');
-function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function pos(cx,cy,r,a){return[cx+r*Math.sin(a),cy-r*Math.cos(a)]}
-function sub(i){const o=[];(function f(k){o.push(k);D[k].c.forEach(f)})(i);return o}
-function arcPath(cx,cy,r0,r1,a0,a1){
- if(a1-a0>=2*Math.PI-1e-6){const m=(a0+a1)/2;return arcPath(cx,cy,r0,r1,a0,m)+arcPath(cx,cy,r0,r1,m,a1)}
- const l=(a1-a0)>Math.PI?1:0,p1=pos(cx,cy,r1,a0),p2=pos(cx,cy,r1,a1),p3=pos(cx,cy,r0,a1),p4=pos(cx,cy,r0,a0);
- return`M${p1[0]} ${p1[1]}A${r1} ${r1} 0 ${l} 1 ${p2[0]} ${p2[1]}L${p3[0]} ${p3[1]}A${r0} ${r0} 0 ${l} 0 ${p4[0]} ${p4[1]}Z`}
-function hideTip(){tip.style.display='none'}
-function drawFan(){
- hideTip();hl=null;geo={};g.textContent='';
- const W=innerWidth,H=innerHeight,Dp=Math.max(1,maxd[cur]-D[cur].d);
- const ringW=Math.max(MINW,(Math.min(W,H)/2-10-R0)/Dp),R=R0+Dp*ringW;canvasS=2*R+20;cw=ch=canvasS;const cx=R+10,cy=R+10;
- const arcs=el('g',{},g),labs=el('g',{},g);
- const place=(i,a0,a1,k)=>{
-  const n=D[i],r0=R0+(k-1)*ringW,r1=r0+ringW;
-  const p=el('path',{d:arcPath(cx,cy,r0,r1,a0,a1),fill:PAL[n.ci%PAL.length],'fill-opacity':Math.max(0.5,1-0.07*(k-1)),stroke:'#fff','stroke-width':1,'data-n':i},arcs);
-  if(n.c.length)p.style.cursor='pointer';
-  {const q=pos(cx,cy,(r0+r1)/2,(a0+a1)/2);geo[i]={px:q[0],py:q[1],d:p.getAttribute('d')}}
-  label(labs,i,cx,cy,r0,r1,a0,a1,ringW);
-  let a=a0;for(const c of n.c){const s=(a1-a0)*leaves[c]/leaves[i];place(c,a,a+s,k+1);a+=s}
- };
- let a=0;for(const c of D[cur].c){const s=2*Math.PI*leaves[c]/leaves[cur];place(c,a,a+s,1);a+=s}
- center(cx,cy);
- document.getElementById('viewing').textContent='Viewing: '+D[cur].n;
+"use strict";
+const D=JSON.parse(document.getElementById('family-data').textContent);
+const P=D.P,F=D.F,PO=D.po,FO=D.fo;
+const PAL=['#1f3b73','#0b7a75','#a64b00','#7a1f8f','#2e7d32','#b00020','#455a64','#6d4c41','#00695c','#c2185b'];
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('chart'),vp=document.getElementById('vp'),tip=document.getElementById('tip');
+
+/* ---------- relationship helpers ---------- */
+const nm=id=>P[id]?P[id].n+(P[id].d?' †':''):'?';
+function parentsOf(id){const r=[];for(const f of P[id].c){const x=F[f];if(!x)continue;if(x.h)r.push(x.h);if(x.w&&x.w!==x.h)r.push(x.w);}return r;}
+function spousesOf(id){const r=[];for(const f of P[id].f){const x=F[f];if(!x)continue;const o=x.h===id?x.w:x.h;if(o)r.push({id:o,f});}return r;}
+function kidsOf(id){const r=[];for(const f of P[id].f){const x=F[f];if(!x)continue;for(const c of x.k)if(!r.includes(c))r.push(c);}return r;}
+function siblingsOf(id){const r=[];for(const f of P[id].c){const x=F[f];if(!x)continue;for(const c of x.k)if(c!==id&&!r.includes(c))r.push(c);}return r;}
+const partnerTxt=id=>spousesOf(id).map(s=>nm(s.id)).join(' & ');
+
+/* root couple: family whose members have no parents, with most descendants */
+function descCount(id){const seen=new Set();(function go(p){for(const k of kidsOf(p))if(!seen.has(k)){seen.add(k);go(k);}})(id);return seen.size;}
+let ROOT=null,best=-1;
+for(const f of FO){const x=F[f];const m=[x.h,x.w].filter(Boolean);if(!m.length||m.some(p=>P[p].c.length))continue;
+  const c=descCount(m[0]);if(c>best){best=c;ROOT=x.h||x.w;}}
+
+/* blood tree: blood parent, generation, branch colour */
+const bp={},gen={},branch={},blood=new Set([ROOT]);gen[ROOT]=0;
+(function(){const vf=new Set();let rk=0;
+  function visit(id){for(const f of P[id].f){if(vf.has(f))continue;vf.add(f);
+    for(const c of F[f].k){if(blood.has(c))continue;blood.add(c);bp[c]=id;gen[c]=gen[id]+1;branch[c]=id===ROOT?(rk++):branch[id];visit(c);}}}
+  visit(ROOT);})();
+// spouses take generation/branch of their blood partner
+for(const id of PO){if(blood.has(id))continue;const s=spousesOf(id).find(s=>blood.has(s.id));
+  if(s){gen[id]=gen[s.id];branch[id]=branch[s.id];}}
+// anyone still missing: propagate from relatives
+for(let pass=0;pass<5;pass++)for(const id of PO){if(gen[id]!==undefined)continue;
+  const p=parentsOf(id).find(x=>gen[x]!==undefined);if(p){gen[id]=gen[p]+1;branch[id]=branch[p];continue;}
+  const k=kidsOf(id).find(x=>gen[x]!==undefined);if(k){gen[id]=gen[k]-1;branch[id]=branch[k];}}
+const colorOf=id=>branch[id]===undefined?'#455a64':PAL[branch[id]%PAL.length];
+const upOf=id=>bp[id]||parentsOf(id).find(p=>P[p].c.length)||parentsOf(id)[0]||(spousesOf(id).find(s=>blood.has(s.id))||{}).id||null;
+
+/* ---------- state ---------- */
+let focus=ROOT,view='home',T={k:1,x:0,y:0},moved=false,hlId=null;
+const VIEWS=[['home','Home'],['fan','Fan chart'],['tree','Descendant tree'],['radial','Radial tree'],['pedigree','Ancestor chart'],['hour','Hourglass'],['geno','Genogram'],['net','Network'],['rel','Relationship'],['stats','Statistics']];
+
+/* ---------- svg helpers ---------- */
+function el(tag,attrs,parent,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!==undefined)e.textContent=txt;(parent||vp).appendChild(e);return e;}
+const fitFont=(txt,w,max)=>Math.min(max,w/(0.58*Math.max(1,txt.length)));
+function card(x,y,w,h,id,o={}){ // centred at x,y
+  const g=el('g',{class:'hit','data-id':id,'data-act':o.act||'focus'});
+  const fill=o.fill||colorOf(id);
+  el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:6,fill,stroke:id===focus?'#ffd600':'#1d2a3a','stroke-width':id===focus?3:0.8,opacity:blood.has(id)?1:0.82},g);
+  const n=nm(id),sp=o.noSp?'':partnerTxt(id);
+  if(sp&&h>=30){const f1=fitFont(n,w-10,13),f2=fitFont('⚭ '+sp,w-10,11);
+    el('text',{x,y:y-3,'text-anchor':'middle','font-size':f1,'font-weight':600,fill:'#fff'},g,n);
+    el('text',{x,y:y+f2+3,'text-anchor':'middle','font-size':f2,fill:'#ffe9a8'},g,'⚭ '+sp);}
+  else{const f1=fitFont(n,w-10,13);el('text',{x,y:y+f1*0.35,'text-anchor':'middle','font-size':f1,'font-weight':600,fill:'#fff'},g,n);}
+  if(o.badge)el('text',{x:x+w/2-6,y:y-h/2+11,'text-anchor':'end','font-size':10,fill:'#ffe9a8'},g,o.badge);
+  return g;
 }
-function label(par,i,cx,cy,r0,r1,a0,a1,ringW){
- const n=D[i],span=a1-a0,rm=(r0+r1)/2,pad=10,name=n.n,pt=ptxt(i);
- const best=(chars,lines,fl)=>{for(let fs=19;fs>=(fl||5.5);fs-=0.25){const L=chars*0.58*fs;if(L>ringW-pad)continue;const rs=rm-L/2;if(rs*span*0.94>=lines*1.15*fs)return fs}return 0};
- let mode,fs;
- if(n.k){const L2=noteLine(i).length;fs=best(Math.max(name.length,L2),2);mode='A';if(fs<5.5){const B=best(name.length+pt.length+3,1);if(B>fs){fs=B;mode='B'}}if(fs<5.5){const a2=best(Math.max(name.length,L2),2,2),b2=best(name.length+pt.length+3,1,2);if(a2>=b2){fs=a2;mode='A'}else{fs=b2;mode='B'}}}
- else if(!pt){fs=best(name.length,1);mode='B'}
- else{const A=best(Math.max(name.length,pt.length+2),2),B=best(name.length+pt.length+3,1);if(A>=B){fs=A;mode='A'}else{fs=B;mode='B'}}
- if(fs<(n.k?2:5.5))return;
- const ang=(a0+a1)/2,deg=ang*180/Math.PI,left=deg>180;
- const t=el('g',{transform:`translate(${cx} ${cy}) rotate(${left?deg+90:deg-90})`,'pointer-events':'none'},par);
- const x=left?-rm:rm,base={x:x,'text-anchor':'middle','font-size':fs,fill:'#fff','font-family':'Arial,Helvetica,sans-serif','dominant-baseline':'central'};
- const T=(s,y,extra)=>{const e=el('text',Object.assign({},base,{y:y},extra||{}),t);e.textContent=s};
- if(n.k&&mode==='A'){T(name,-0.58*fs);T(noteLine(i),0.58*fs,{fill:'#ffe9a8','font-style':'italic'})}
- else if(mode==='A'){T(name,-0.58*fs);T('⚭ '+pt,0.58*fs,{fill:'#ffe9a8'})}
- else T(pt?name+' ⚭ '+pt:name,0);
-}
-function wrap(txt,fs,w,cw){const ws=txt.split(' '),out=[];let l='';for(const x of ws){const t=l?l+' '+x:x;if(l&&t.length*cw*fs>w){out.push(l);l=x}else l=t}if(l)out.push(l);return out}
-function center(cx,cy){
- const c=el('g',{class:'ctr'},g);
- el('circle',{cx,cy,r:R0,fill:'#eee',stroke:'#999','stroke-width':2,class:'ctr'},c).style.cursor='pointer';
- const n=D[cur],pt=ptxt(cur)?'⚭ '+ptxt(cur):'',hint=cur===0?'(root)':'(click: up one level)',MW=180,MH=180;
- let fs=26,nl,pl,hf;
- for(;fs>=5;fs-=0.5){nl=wrap(n.n,fs,MW,0.62);pl=pt?wrap(pt,fs,MW,0.58):[];hf=Math.min(12,fs*0.6);
-  const ok=[...nl.map(l=>l.length*0.62*fs),...pl.map(l=>l.length*0.58*fs),hint.length*0.58*hf].every(w=>w<=MW);
-  const h=(nl.length+pl.length)*1.15*fs+1.3*hf;if(ok&&h<=MH)break}
- const h=(nl.length+pl.length)*1.15*fs+1.3*hf;let y=cy-h/2;
- const add=(s,sz,fill,bold)=>{const t=el('text',{x:cx,y:y+sz*0.575,'text-anchor':'middle','dominant-baseline':'central','font-size':sz,fill,'font-weight':bold?'bold':'normal','font-family':'Arial,Helvetica,sans-serif','pointer-events':'none'},c);t.textContent=s;y+=1.15*sz};
- nl.forEach(s=>add(s,fs,'#222',true));pl.forEach(s=>add(s,fs,'#8a5a00',false));y+=0.15*hf;add(hint,hf,'#666',false);
-}
-function apply(){g.setAttribute('transform',`translate(${view.tx} ${view.ty}) scale(${view.s})`);updSB()}
-const SBv=document.getElementById('vs'),SBh=document.getElementById('hs');
-function sbCalc(vert){const tr=vert?SBv:SBh,th=tr.firstChild,tl=vert?tr.clientHeight:tr.clientWidth,tot=(vert?ch:cw)*view.s,vp=vert?innerHeight:innerWidth,off=-(vert?view.ty:view.tx);return{tr,th,tl,tot,vp,off}}
-function updSB(){
- const on=VIEW==='tree';SBv.style.display=SBh.style.display=on?'block':'none';if(!on)return;
- [true,false].forEach(v=>{const c=sbCalc(v);let len=c.tot>c.vp?Math.max(24,c.tl*c.vp/c.tot):c.tl;len=Math.min(len,c.tl);
-  const fr=c.tot>c.vp?Math.min(1,Math.max(0,c.off/(c.tot-c.vp))):0,p=fr*(c.tl-len);
-  c.th.style[v?'height':'width']=len+'px';c.th.style[v?'top':'left']=p+'px'})
-}
-[true,false].forEach(v=>{const tr=v?SBv:SBh,th=tr.firstChild;let d=null;
- th.addEventListener('pointerdown',e=>{e.stopPropagation();th.setPointerCapture(e.pointerId);d={p:v?e.clientY:e.clientX}});
- th.addEventListener('pointermove',e=>{if(!d)return;const c=sbCalc(v),cur_=v?e.clientY:e.clientX,dp=cur_-d.p;d.p=cur_;
-  const len=c.tot>c.vp?Math.max(24,c.tl*c.vp/c.tot):c.tl,range=c.tl-len;if(range<=0||c.tot<=c.vp)return;
-  const o=Math.min(c.tot-c.vp,Math.max(0,c.off+dp*(c.tot-c.vp)/range));if(v)view.ty=-o;else view.tx=-o;apply()});
- th.addEventListener('pointerup',()=>{d=null});th.addEventListener('pointercancel',()=>{d=null});
- tr.addEventListener('pointerdown',e=>{if(e.target!==tr)return;const c=sbCalc(v),r=tr.getBoundingClientRect(),pp=(v?e.clientY-r.top:e.clientX-r.left)/c.tl;
-  if(c.tot<=c.vp)return;const o=Math.min(c.tot-c.vp,Math.max(0,pp*c.tot-c.vp/2));if(v)view.ty=-o;else view.tx=-o;apply()})});
-function fit(){const W=innerWidth,H=innerHeight;fitS=Math.min(0.96*Math.min(W/cw,H/ch),12);view.s=fitS;view.tx=(W-cw*fitS)/2;view.ty=(H-ch*fitS)/2;apply()}
-function zoomAt(mx,my,k){const s=Math.min(12,Math.max(0.1,view.s*k));k=s/view.s;view.tx=mx-(mx-view.tx)*k;view.ty=my-(my-view.ty)*k;view.s=s;apply()}
-function tipShow(i,e){
- const n=D[i];tip.textContent='';
- const b=document.createElement('div');b.style.fontWeight='bold';b.textContent=n.n;tip.appendChild(b);
- n.pt.forEach(p=>{const d=document.createElement('div');d.textContent='⚭ '+p[0]+(p[1]?' (m. '+p[1]+')':'');tip.appendChild(d)});
- if(n.k){const d=document.createElement('div');d.textContent='↳ children under '+(n.h!==undefined?D[n.h].n:'partner')+' (click to go there)';tip.appendChild(d)}
- const d=document.createElement('div');d.textContent=n.c.length+' children';tip.appendChild(d);
- tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;
- tip.style.left=Math.max(4,Math.min(innerWidth-w-4,e.clientX+14))+'px';tip.style.top=Math.max(4,Math.min(innerHeight-hh-4,e.clientY+14))+'px'}
-const ptrs=new Map();let moved=false,pinched=false,downT=null,start=null,lastD=0,lastM=null;
-svg.addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse'&&e.button!==0)return;
- hideTip();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(ptrs.size===1){moved=false;pinched=false;downT=e.target;start={x:e.clientX,y:e.clientY}}
- if(ptrs.size===2){pinched=true;const[a,b]=[...ptrs.values()];lastD=Math.hypot(a.x-b.x,a.y-b.y);lastM={x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
-});
-window.addEventListener('pointermove',e=>{
- const p=ptrs.get(e.pointerId);
- if(!p){if(e.pointerType==='mouse'&&e.target.closest&&e.target.closest('#svg')){hover(e)}else hideTip();return}
- const ox=p.x,oy=p.y;p.x=e.clientX;p.y=e.clientY;
- if(ptrs.size===1){if(!moved&&Math.hypot(p.x-start.x,p.y-start.y)>5)moved=true;if(moved){hideTip();view.tx+=p.x-ox;view.ty+=p.y-oy;apply()}}
- else if(ptrs.size>=2){moved=true;const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-  view.tx+=m.x-lastM.x;view.ty+=m.y-lastM.y;if(lastD>0)zoomAt(m.x,m.y,d/lastD);else apply();lastD=d;lastM=m}
-});
-function hover(e){
- const t=e.target.closest('[data-n],.ctr');
- if(!t||t.closest('.ctr')){hideTip();return}
- tipShow(+t.getAttribute('data-n'),e)}
-const up=e=>{
- if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
- if(ptrs.size===0){const ok=!moved&&!pinched&&e.type==='pointerup';if(ok&&downT)tap(downT);pinched=false;moved=false;downT=null}
- else if(ptrs.size===1){const q=[...ptrs.values()][0];start={x:q.x,y:q.y}}
-};
-window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
-svg.addEventListener('pointerleave',hideTip);
-function tap(t){
- if(!t.closest)return;
- {const a0=t.closest('[data-n]');if(a0&&VIEW!=='booklet'){const i0=+a0.getAttribute('data-n');if(D[i0].k&&D[i0].h!==undefined){pick(D[i0].h);return}}}
- if(VIEW!=='fan'){const a=t.closest('[data-n]');if(!a)return;const i=+a.getAttribute('data-n');if(i===cur){if(D[cur].p!==null){cur=D[cur].p;draw();fit()}}else if(D[i].c.length){cur=i;draw();fit()}return}
- if(t.closest('.ctr')){const p=D[cur].p;if(p!==null){cur=p;draw();fit()}return}
- const a=t.closest('[data-n]');if(a){const i=+a.getAttribute('data-n');if(D[i].c.length){cur=i;draw();fit()}}
-}
-svg.addEventListener('wheel',e=>{e.preventDefault();hideTip();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.15:1/1.15)},{passive:false});
-document.getElementById('zin').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,1.3);
-document.getElementById('zout').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,1/1.3);
-document.getElementById('zfit').onclick=()=>fit();
-addEventListener('resize',()=>{draw();if(VIEW!=='outline'&&VIEW!=='booklet')fit()});
-const IDX=[];D.forEach((n,i)=>{IDX.push({name:n.n,sub:n.pt.length?'⚭ '+ptxt(i):'',n:i});n.pt.forEach(p=>IDX.push({name:p[0],sub:'partner of '+n.n,n:i}))});
-IDX.sort((a,b)=>a.name.toLowerCase().localeCompare(b.name.toLowerCase())||a.sub.localeCompare(b.sub));
-const q=document.getElementById('q'),list=document.getElementById('list'),cnt=document.getElementById('cnt');let shown=false;
-function render(){
- const s=q.value.trim().toLowerCase();list.textContent='';
- if(!shown){list.style.display='none';cnt.style.display='none';return}
- list.style.display='block';cnt.style.display='block';let c=0;
- for(const x of IDX){if(s&&!(x.name+' '+x.sub).toLowerCase().includes(s))continue;c++;
-  const d=document.createElement('div');d.className='it';const a=document.createElement('span');a.textContent=x.name;d.appendChild(a);
-  if(x.sub){const b=document.createElement('span');b.className='sub';b.textContent=' '+x.sub;d.appendChild(b)}
-  d.onclick=()=>pick(x.n);list.appendChild(d)}
- cnt.textContent=c+' of '+IDX.length+' names'}
-q.addEventListener('input',()=>{shown=q.value!=='';render()});
-document.getElementById('all').onclick=()=>{shown=!shown;render()};
-function pick(n){
- const narrow=innerWidth<700;if(narrow){shown=false;render()}
- if(VIEW==='outline'){cur=0;outlinePick(n);return}
- if(VIEW==='booklet'){bookletPick(n);return}
- if(VIEW==='tree'){let k=n,inside=false;while(k!==null){if(k===cur){inside=true;break}k=D[k].p}
-  if(!inside)cur=0;const keep=view.s;draw();const o=geo[n];
-  if(o){const s=Math.min(12,Math.max(keep,1));view.s=s;view.tx=innerWidth/2-o.px*s;view.ty=innerHeight/2-o.py*s;apply();
-   hl=el('path',{d:o.d,fill:'none',stroke:'#ffd600','stroke-width':4,'pointer-events':'none'},g)}
-  return}
- cur=D[n].p===null?0:D[n].p;draw();
- const o=geo[n];
- if(o){const s=Math.min(12,fitS_now()*(narrow?3:2.2));
-  view.s=s;view.tx=innerWidth/2-o.px*s;view.ty=innerHeight/2-o.py*s;apply();
-  hl=el('path',{d:o.d,fill:'none',stroke:'#ffd600','stroke-width':5,'pointer-events':'none'},g)}
- else fit();
-}
-function fitS_now(){return 0.96*Math.min(innerWidth/cw,innerHeight/ch)}
-function drawTree(){
- hideTip();hl=null;geo={};g.textContent='';
- const BW=140,BH=40,RH=46,IND=18,GAPC=16,M=30,TOP=BH+40,base=D[cur].d;
- const pos_={},colW=[],heads=D[cur].c;let maxRows=0;
- heads.forEach((h0,ci)=>{let row=0,md=0;(function f(i,dd){pos_[i]={col:ci,row:row++,dd};md=Math.max(md,dd);D[i].c.forEach(c=>f(c,dd+1))})(h0,0);colW.push(BW+md*IND+GAPC);maxRows=Math.max(maxRows,row)});
- const colX=[];let x0=M;colW.forEach(w=>{colX.push(x0);x0+=w});
- const totW=Math.max(x0-GAPC+M,BW+2*M);cw=totW;ch=TOP+M+maxRows*RH;
- const eg=el('g',{},g),ng=el('g',{},g);
- const bx=i=>colX[pos_[i].col]+pos_[i].dd*IND,by=i=>TOP+M/2+pos_[i].row*RH;
- const topx=(totW-BW)/2,topy=M/2;
- if(heads.length){const busY=topy+BH+(TOP-BH-M/2)/2;
-  const xs=heads.map(h0=>bx(h0)+BW/2);
-  el('path',{d:`M${topx+BW/2} ${topy+BH}V${busY}M${Math.min(...xs)} ${busY}H${Math.max(...xs)}`+heads.map(h0=>`M${bx(h0)+BW/2} ${busY}V${by(h0)}`).join(''),fill:'none',stroke:'#999','stroke-width':1.5},eg)}
- Object.keys(pos_).forEach(k=>{const i=+k,n=D[i];if(n.p===null||i===cur||pos_[i].dd===0)return;const pp=n.p;
-  el('path',{d:`M${bx(pp)+10} ${by(pp)+BH}V${by(i)+BH/2}H${bx(i)}`,fill:'none',stroke:'#999','stroke-width':1.2},eg)});
- const box=(i,x,y)=>{
-  const n=D[i],pt=ptxt(i),nm=n.n,gg=el('g',{'data-n':i},ng);
-  if(n.c.length||i===cur&&n.p!==null)gg.style.cursor='pointer';
-  el('rect',{x,y,width:BW,height:BH,rx:6,fill:n.ci<0?'#555':PAL[n.ci%PAL.length],stroke:'#fff','stroke-width':1.2},gg);
-  const fs=Math.max(5.5,Math.min(11,(BW-8)/(0.58*Math.max(nm.length,n.k?noteLine(i).length:(pt?pt.length+2:0))),BH/2.6));
-  const cx=x+BW/2,m=y+BH/2;
-  const mk=(t,yy,fill,it)=>{const e=el('text',{x:cx,y:yy,'text-anchor':'middle','dominant-baseline':'central','font-size':fs,fill,'font-family':'Arial,Helvetica,sans-serif','pointer-events':'none'},gg);if(it)e.setAttribute('font-style','italic');e.textContent=t};
-  if(pt){mk(nm,m-fs*0.62,'#fff');mk(n.k?noteLine(i):'⚭ '+pt,m+fs*0.7,'#ffe9a8',n.k)}else mk(nm,m,'#fff');
-  geo[i]={px:cx,py:m,d:`M${x} ${y}h${BW}v${BH}h${-BW}Z`};
- };
- box(cur,topx,topy);
- Object.keys(pos_).forEach(k=>{const i=+k;box(i,bx(i),by(i))});
- document.getElementById('viewing').textContent='Viewing: '+D[cur].n;
-}
-function drawRadial(){
- hideTip();hl=null;geo={};g.textContent='';
- const base=D[cur].d,Dp=Math.max(1,maxd[cur]-base),STEP=Math.max(150,(Math.min(innerWidth,innerHeight)/2-60)/Dp),R=Dp*STEP+170,cx=R,cy=R;cw=ch=2*R;
- const A={};let leaf=0;const NL=leaves[cur];
- (function f(i){const n=D[i];if(!n.c.length){A[i]=(leaf++ +0.5)/NL*2*Math.PI;return}n.c.forEach(f);A[i]=(A[n.c[0]]+A[n.c[n.c.length-1]])/2})(cur);
- const eg=el('g',{},g),ng=el('g',{},g);
- const P=i=>pos(cx,cy,(D[i].d-base)*STEP,(D[i].d===base?0:A[i]));
- sub(cur).forEach(i=>{const n=D[i];if(i===cur)return;const a=P(n.p),b=P(i);el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#aaa','stroke-width':1.5},eg)});
- sub(cur).forEach(i=>{
-  const n=D[i],p=P(i),col=n.ci<0?'#555':PAL[n.ci%PAL.length],gg=el('g',{'data-n':i},ng);
-  if(n.c.length||i===cur&&n.p!==null)gg.style.cursor='pointer';
-  const r=i===cur?26:(n.c.length?9:6);
-  el('circle',{cx:p[0],cy:p[1],r,fill:col,stroke:'#fff','stroke-width':1.5},gg);
-  geo[i]={px:p[0],py:p[1],d:`M${p[0]-r-2} ${p[1]}a${r+2} ${r+2} 0 1 0 ${2*r+4} 0a${r+2} ${r+2} 0 1 0 ${-2*r-4} 0Z`};
-  if(i===cur){const t=el('text',{x:p[0],y:p[1]+r+16,'text-anchor':'middle','font-size':14,'font-weight':'bold',fill:'#222','font-family':'Arial,Helvetica,sans-serif','pointer-events':'none'},gg);t.textContent=n.n;return}
-  const deg=A[i]*180/Math.PI,left=deg>180,
-   t=el('g',{transform:`translate(${p[0]} ${p[1]}) rotate(${left?deg+90:deg-90})`,'pointer-events':'none'},gg),
-   e=el('text',{x:left?-(r+5):(r+5),y:0,'text-anchor':left?'end':'start','dominant-baseline':'central','font-size':11,fill:'#222','font-family':'Arial,Helvetica,sans-serif',stroke:'#fafafa','stroke-width':3,'paint-order':'stroke'},t);
-  e.textContent=n.n;
- });
- document.getElementById('viewing').textContent='Viewing: '+D[cur].n;
-}
-const ol=document.getElementById('outline'),open_=new Set([0]),rows={};
-function drawOutline(){
- hideTip();hl=null;geo={};ol.textContent='';open_.add(cur);
- const tb=document.createElement('div');tb.className='otb';
- [['Expand all',expandAll],['Expand +1 level',expandOne],['Collapse −1 level',collapseOne],['Collapse all',collapseAll]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;tb.appendChild(b)});ol.appendChild(tb);
- if(D[cur].p!==null){const u=document.createElement('div');u.className='row up';u.textContent='▲ up one level ('+D[D[cur].p].n+')';u.onclick=()=>{cur=D[cur].p;draw()};ol.appendChild(u)}
- const base=D[cur].d;
- (function f(i,host){
-  const n=D[i],row=document.createElement('div');row.className='row';row.style.paddingLeft=((n.d-base)*18+4)+'px';
-  const tg=document.createElement('span');tg.className='tg';tg.textContent=n.c.length?(open_.has(i)?'▾':'▸'):'·';
-  const dot=document.createElement('span');dot.className='dot';dot.style.background=n.ci<0?'#555':PAL[n.ci%PAL.length];
-  const nm=document.createElement('b');nm.textContent=n.n;
-  row.append(tg,dot,nm);
-  if(n.pt.length){const p=document.createElement('span');p.className='sub';p.textContent=' '+noteLine(i);row.appendChild(p)}
-  if(n.c.length){const c=document.createElement('span');c.className='cn';c.textContent=' · '+n.c.length+' children';row.appendChild(c)}
-  row.onclick=()=>{if(n.k&&n.h!==undefined){pick(n.h);return}if(n.c.length){open_.has(i)?open_.delete(i):open_.add(i);drawOutline()}};
-  host.appendChild(row);rows[i]=row;
-  if(n.c.length&&open_.has(i))n.c.forEach(c=>f(c,host));
- })(cur,ol);
- document.getElementById('viewing').textContent='Viewing: '+D[cur].n;
-}
-function vis(f){(function w(i){f(i);if(D[i].c.length&&open_.has(i))D[i].c.forEach(w)})(cur)}
-function expandAll(){sub(cur).forEach(i=>{if(D[i].c.length)open_.add(i)});drawOutline()}
-function expandOne(){const t=[];vis(i=>{if(D[i].c.length&&!open_.has(i))t.push(i)});t.forEach(i=>open_.add(i));drawOutline()}
-function collapseOne(){let m=-1;vis(i=>{if(D[i].c.length&&open_.has(i))m=Math.max(m,D[i].d)});if(m<=D[cur].d)return;vis(i=>{if(D[i].c.length&&open_.has(i)&&D[i].d===m)open_.delete(i)});drawOutline()}
-function collapseAll(){open_.clear();drawOutline()}
-function outlinePick(n){
- let k=D[n].p;while(k!==null){open_.add(k);k=D[k].p}
- draw();const r=rows[n];if(r){r.classList.add('hl');r.scrollIntoView({block:'center'})}
-}
-const bk=document.getElementById('booklet'),bkin=document.getElementById('bkin'),CODE=[],cards={};
-CODE[0]='1';D.forEach((n,i)=>n.c.forEach((c,k)=>CODE[c]=CODE[i]+'.'+(k+1)));
-let bkBuilt=false;
-function buildBooklet(){
- if(bkBuilt)return;bkBuilt=true;const per=64,SL=[];
- D.forEach((n,i)=>{if(i>0&&n.ci!==D[i-1].ci){while(SL.length%4)SL.push(null);if(SL.length%per)for(let k=0;k<4;k++)SL.push(null)}SL.push(i)});
- const pages=Math.ceil(SL.length/per);
- for(let p=0;p<pages;p++){
-  const pg=document.createElement('div');pg.className='page';
-  const mk=(c,t)=>{const e=document.createElement('div');e.className=c;e.textContent=t;return e};
-  pg.append(mk('ph','Mangalath Family Booklet'),mk('pd','Code = position in the family (1 = root, 1.1 = first child, 1.1.2 = second child of 1.1).  † = deceased.  ⚭ = partner.'),mk('pl',''));
-  const gr=document.createElement('div');gr.className='gr';
-  for(let q=p*per;q<Math.min(SL.length,(p+1)*per);q++){
-   const i=SL[q];if(i===null){gr.appendChild(document.createElement('div'));continue}
-   const n=D[i],cd=document.createElement('div');cd.className='cd'+(n.k?' nt':'');
-   const cb=mk('cb','');cb.style.background=n.ci<0?'#333':PAL[n.ci%PAL.length];
-   const cc=mk('cc',CODE[i]);cc.style.left='7pt';
-   cd.append(cb,cc);if(n.p!==null)cd.appendChild(mk('cp','child of '+CODE[n.p]));
-   {const a=mk('cn2',n.n);a.style.fontSize=Math.min(8.5,122/(0.64*n.n.length))+'pt';a.style.whiteSpace='nowrap';cd.appendChild(a)}if(n.pt.length){const t=noteLine(i),b=mk('cq',t);b.style.fontSize=Math.min(7.5,122/(0.6*t.length))+'pt';b.style.whiteSpace='nowrap';b.style.lineHeight='9pt';cd.appendChild(b)}
-   if(n.k&&n.h!==undefined){cd.style.cursor='pointer';cd.onclick=()=>pick(n.h)}gr.appendChild(cd);cards[i]=cd}
-  pg.append(gr,mk('pf','Page '+(p+1)+' of '+pages));bkin.appendChild(pg)}
-}
-function bkZoom(){const w=bk.clientWidth-20,pw=595*96/72;bkin.style.zoom=Math.min(1,w/pw)}
-function drawBooklet(){hideTip();buildBooklet();bkZoom();document.getElementById('viewing').textContent='Viewing: Booklet (all '+D.length+' blood people)'}
-function bookletPick(n){draw();for(const k in cards)cards[k].classList.remove('hl');const c=cards[n];if(c){c.classList.add('hl');c.scrollIntoView({block:'center'})}}
-const VN={fan:'Fan chart',tree:'Top-down tree',radial:'Radial tree',outline:'Outline list',booklet:'Booklet'};
-function draw(){
- const o=VIEW==='outline',b=VIEW==='booklet';svg.style.display=(o||b)?'none':'block';ol.style.display=o?'block':'none';bk.style.display=b?'block':'none';
- document.getElementById('zbtns').style.display=(o||b)?'none':'flex';
- updSB();
- [...document.getElementById('vbar').children].forEach(x=>x.classList.toggle('on',x.dataset.v===VIEW));
- ({fan:drawFan,tree:drawTree,radial:drawRadial,outline:drawOutline,booklet:drawBooklet})[VIEW]();
-}
-const vb=document.getElementById('vbar');
-for(const k in VN){const b=document.createElement('button');b.type='button';b.dataset.v=k;b.textContent=VN[k];b.onclick=()=>{VIEW=k;draw();if(k!=='outline'&&k!=='booklet')fit()};vb.appendChild(b)}
-let saved=null;
-function pgStyle(land){let st=document.getElementById('pgstyle');if(!st){st=document.createElement('style');st.id='pgstyle';document.head.appendChild(st)}st.textContent=land===null?'@page{size:A4;margin:0}':'@page{size:A4 '+(land?'landscape':'portrait')+';margin:8mm}'}
-addEventListener('beforeprint',()=>{
- if(VIEW==='booklet'){document.body.dataset.pv='booklet';pgStyle(null)}
- else if(VIEW==='outline'){document.body.dataset.pv='outline';pgStyle(false)}
- else{document.body.dataset.pv='chart';const W=innerWidth,H=innerHeight,s=view.s;
-  saved={vb:svg.getAttribute('viewBox'),tr:g.getAttribute('transform')};
-  svg.setAttribute('viewBox',`${-view.tx/s} ${-view.ty/s} ${W/s} ${H/s}`);g.setAttribute('transform','');pgStyle(W>=H)}
-});
-addEventListener('afterprint',()=>{delete document.body.dataset.pv;
- if(saved){if(saved.vb===null)svg.removeAttribute('viewBox');else svg.setAttribute('viewBox',saved.vb);g.setAttribute('transform',saved.tr||'');saved=null}});
-document.getElementById('pbtn').onclick=()=>window.print();
-draw();fit();render();
-</script></body></html>
+const link=(d,col,w,dash)=>el('path',{d,fill:'none',stroke:col||'#6b7a90','stroke-width':w||1.4,'stroke-dasharray':dash||''});
+
+/* ---------- pan / zoom ---------- */
+function apply(){vp.setAttribute('transform',`translate(${T.x},${T.y}) scale(${T.k})`);}
+function box(){const r=svg.getBoundingClientRect();return{w:r.width,h:r.height};}
+function fit(pad=0.94){const b=vp.getBBox();
+  if(!b||!b.width)return;const s=box();const k=Math.min(s.w*pad/b.width,s.h*pad/b.height,1.3);
+  T.k=k;T.x=s.w/2-(b.x+b.width/2)*k;T.y=s.h/2-(b.y+b.height/2)*k;apply();}
+function zoomAt(f,cx,cy){const k=Math.max(0.05,Math.min(14,T.k*f));const r=k/T.k;T.x=cx-(cx-T.x)*r;T.y=cy-(cy-T.y)*r;T.k=k;apply();}
+function centerOn(id,k){const g=vp.querySelector(`[data-id="${id}"]`);if(!g)return;const b=g.getBBox();const s=box();
+  T.k=k||Math.max(T.k,1.6);T.x=s.w/2-(b.x+b.width/2)*T.k;T.y=s.h/2-(b.y+b.height/2)*T.k;apply();}
+const ptrs=new Map();let start=null,pinch=null;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  if(ptrs.size===1)start={x:e.clientX,y:e.clientY,tx:T.x,ty:T.y};
+  if(ptrs.size===2){for(const k of ptrs.keys())try{svg.setPointerCapture(k);}catch(_){}const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:T.k,tx:T.x,ty:T.y,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};moved=true;}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const top=svg.getBoundingClientRect().top;
+  if(ptrs.size===2&&pinch){const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const k=Math.max(0.05,Math.min(14,pinch.k*d/pinch.d));
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-top,r=k/pinch.k;T.k=k;T.x=mx-(pinch.mx-pinch.tx)*r;T.y=my-(pinch.my-top-pinch.ty)*r;apply();}
+  else if(ptrs.size===1&&start){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6&&!moved){moved=true;try{svg.setPointerCapture(e.pointerId);}catch(_){}svg.classList.add('drag');hideTip();}
+    if(moved){T.x=start.tx+dx;T.y=start.ty+dy;apply();}}});
+function up(e){ptrs.delete(e.pointerId);svg.classList.remove('drag');if(ptrs.size<2)pinch=null;
+  if(ptrs.size===1){const p=[...ptrs.values()][0];start={x:p.x,y:p.y,tx:T.x,ty:T.y};}else start=null;}
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+svg.addEventListener('click',e=>{if(moved){moved=false;return;}const g=e.target.closest('[data-act]');if(!g)return;hideTip();
+  const id=g.getAttribute('data-id'),act=g.getAttribute('data-act');
+  if(act==='up'){const u=upOf(focus);if(u)setFocus(u);}
+  else if(act==='toggle'){collapsed.has(id)?collapsed.delete(id):collapsed.add(id);selected=id;showInfo(id);render(false);}
+  else if(act==='net'){setFocus(id,{keep:true});}
+  else if(id)setFocus(id);});
+document.getElementById('bIn').onclick=()=>{const s=box();zoomAt(1.3,s.w/2,s.h/2);};
+document.getElementById('bOut').onclick=()=>{const s=box();zoomAt(1/1.3,s.w/2,s.h/2);};
+document.getElementById('bFit').onclick=()=>fit();
+document.getElementById('bUp').onclick=()=>{const u=upOf(focus);if(u)setFocus(u);};
+document.getElementById('bRoot').onclick=()=>setFocus(ROOT);
+
+/* ---------- tooltip ---------- */
+function tipHtml(id){const p=P[id];let h=`<b>${esc(nm(id))}</b>`;
+  for(const s of spousesOf(id))h+=`<br><span class="sp">⚭ ${esc(nm(s.id))}${F[s.f].m?' (m. '+esc(F[s.f].m)+')':''}</span>`;
+  const pr=parentsOf(id);if(pr.length)h+=`<br>Child of ${pr.map(x=>esc(nm(x))).join(' & ')}`;
+  const k=kidsOf(id).length;h+=`<br>${k} child${k===1?'':'ren'}${gen[id]!==undefined?' · Generation '+(gen[id]+1):''}`;
+  if(!blood.has(id))h+='<br><i>Spouse / in-law (not blood)</i>';return h;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hideTip(){tip.style.display='none';}
+svg.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const g=e.target.closest('[data-id]');
+  if(!g||g.getAttribute('data-act')==='up'||!g.getAttribute('data-id')){hideTip();return;}tip.innerHTML=tipHtml(g.getAttribute('data-id'));tip.style.display='block';});
+svg.addEventListener('pointermove',e=>{if(tip.style.display==='block'){const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-6);tip.style.left=x+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-6)+'px';}});
+svg.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('[data-id]'))hideTip();});
+
+/* ---------- info panel ---------- */
+const infoEl=document.getElementById('info');
+document.getElementById('infoH').onclick=()=>{infoEl.classList.toggle('min');document.getElementById('infoT').textContent=infoEl.classList.contains('min')?'+':'–';};
+if(innerWidth<700){infoEl.classList.add('min');document.getElementById('infoT').textContent='+';}
+function showInfo(id){const p=P[id];const lk=x=>`<a data-go="${x}">${esc(nm(x))}</a>`;
+  let h=`<div class="row" style="font-size:15px;font-weight:600">${esc(nm(id))}</div>`;
+  h+=`<div class="row">${p.s==='M'?'Male':p.s==='F'?'Female':'Sex not recorded'} · ${p.d?'Deceased':'Living / not recorded'} · ${blood.has(id)?'Blood descendant':'Spouse / in-law (not blood)'}${gen[id]!==undefined?' · Gen '+(gen[id]+1):''}</div>`;
+  const pr=parentsOf(id);h+=`<div class="lab">Parents</div>${pr.length?pr.map(lk).join('<br>'):'—'}`;
+  const sp=spousesOf(id);h+=`<div class="lab">Spouse(s)</div>${sp.length?sp.map(s=>lk(s.id)+(F[s.f].m?' (m. '+esc(F[s.f].m)+')':'')).join('<br>'):'—'}`;
+  const sb=siblingsOf(id);h+=`<div class="lab">Siblings (${sb.length})</div>${sb.length?sb.map(lk).join('<br>'):'—'}`;
+  const k=kidsOf(id);h+=`<div class="lab">Children (${k.length})</div>${k.length?k.map(lk).join('<br>'):'—'}`;
+  h+=`<div class="lab">Descendants</div>${descCount(id)}`;
+  document.getElementById('infoBody').innerHTML=h;}
+document.getElementById('infoBody').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)setFocus(a.getAttribute('data-go'));});
+
+/* ---------- breadcrumb (lineage to root) ---------- */
+function lineage(id){const r=[id];let c=id,g=0;while(g++<60){const u=upOf(c);if(!u||r.includes(u))break;r.unshift(u);c=u;}return r;}
+function crumbs(){const L=lineage(focus);document.getElementById('crumbs').innerHTML='Lineage: '+L.map((x,i)=>i===L.length-1?`<b>${esc(nm(x))}</b>`:`<span data-go="${x}">${esc(nm(x))}</span>`).join(' › ');}
+document.getElementById('crumbs').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)setFocus(a.getAttribute('data-go'));});
+
+/* ---------- search ---------- */
+const sIn=document.getElementById('search'),sRes=document.getElementById('results');
+const INDEX=PO.map(id=>({id,t:(nm(id)+' '+partnerTxt(id)).toLowerCase()})).sort((a,b)=>P[a.id].n.localeCompare(P[b.id].n));
+function doSearch(){const q=sIn.value.trim().toLowerCase();if(!q){sRes.style.display='none';return;}
+  const m=INDEX.filter(x=>x.t.includes(q)).slice(0,60);
+  sRes.innerHTML=m.length?m.map((x,i)=>`<div data-go="${x.id}" class="${i?'':'act'}">${esc(nm(x.id))}<br><small>${blood.has(x.id)?(partnerTxt(x.id)?'⚭ '+esc(partnerTxt(x.id)):'blood descendant'):'partner of '+esc(spousesOf(x.id).map(s=>nm(s.id)).join(' & '))}</small></div>`).join(''):'<div>No match</div>';
+  sRes.style.display='block';}
+sIn.addEventListener('input',doSearch);sIn.addEventListener('focus',doSearch);
+sIn.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=sRes.querySelector('[data-go]');if(a)pick(a.getAttribute('data-go'));}if(e.key==='Escape')sRes.style.display='none';});
+sRes.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a)pick(a.getAttribute('data-go'));});
+function pick(id){sRes.style.display='none';sIn.value='';sIn.blur();
+  if(view==='rel'){relB.value=label(id);drawRel();return;}
+  if(view==='home')goView('fan');setFocus(id,{search:true});}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#searchWrap'))sRes.style.display='none';});
+
+/* ---------- generic tidy tree layout ---------- */
+let collapsed=new Set(),selected=null;
+function tidy(rootId,getKids,maxDepth,useCollapse){let leaf=0;const nodes=[],seen=new Set();
+  function rec(id,depth,parent){seen.add(id);const n={id,depth,parent,kids:[],all:getKids(id).length};nodes.push(n);
+    if(depth<maxDepth&&!(useCollapse&&collapsed.has(id)))for(const k of getKids(id))if(!seen.has(k))n.kids.push(rec(k,depth+1,n));
+    if(!n.kids.length){n.pos=leaf;n.leaves=1;leaf++;}else{n.pos=(n.kids[0].pos+n.kids[n.kids.length-1].pos)/2;n.leaves=n.kids.reduce((a,c)=>a+c.leaves,0);}
+    return n;}
+  const root=rec(rootId,0,null);return{root,nodes,leaves:leaf,depth:Math.max(...nodes.map(n=>n.depth))};}
+
+/* ---------- VIEW: fan chart (sunburst of descendants) ---------- */
+function polar(r,a){return[r*Math.cos(a),r*Math.sin(a)];}
+function arcPath(r0,r1,a0,a1){const big=a1-a0>Math.PI?1:0;
+  if(a1-a0>=2*Math.PI-1e-6)a1=a0+2*Math.PI-1e-4;
+  const[x0,y0]=polar(r1,a0),[x1,y1]=polar(r1,a1),[x2,y2]=polar(r0,a1),[x3,y3]=polar(r0,a0);
+  return`M${x0},${y0}A${r1},${r1} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${big} 0 ${x3},${y3}Z`;}
+function drawFan(){const t=tidy(focus,kidsOf,99,false);const C=130;const s=box();
+  const ring=Math.max(115,(Math.min(s.w,s.h)/2/0.96*1.0-C)/Math.max(1,t.depth));
+  // branch colours relative to focus
+  const col={};t.root.kids.forEach((k,i)=>{(function paint(n){col[n.id]=PAL[i%PAL.length];n.kids.forEach(paint);})(k);});
+  const A0=-Math.PI/2;
+  (function place(n,a0,a1){n.a0=a0;n.a1=a1;let a=a0;for(const k of n.kids){const da=(a1-a0)*k.leaves/n.leaves;place(k,a,a+da);a+=da;}})(t.root,A0,A0+2*Math.PI);
+  for(const n of t.nodes){if(!n.depth)continue;const r0=C+(n.depth-1)*ring,r1=r0+ring;
+    const g=el('g',{class:'hit','data-id':n.id,'data-act':'focus'});
+    el('path',{d:arcPath(r0,r1,n.a0,n.a1),fill:col[n.id],'fill-opacity':Math.max(0.5,1-0.08*(n.depth-1)),stroke:'#dfe6ee','stroke-width':1.2},g);
+    // label
+    const mid=(n.a0+n.a1)/2,rm=(r0+r1)/2,arcH=(n.a1-n.a0)*r0;const name=nm(n.id),sp=partnerTxt(n.id);
+    const W=ring-12;let fsA=0,fsB=0;
+    if(sp){fsA=Math.min(19,W/(0.58*Math.max(name.length,sp.length+2)),arcH/2.5);}
+    const one=sp?name+' ⚭ '+sp:name;fsB=Math.min(19,W/(0.58*one.length),arcH/1.25);
+    const fs=Math.max(fsA,fsB);if(fs<4)continue;
+    let deg=mid*180/Math.PI;const flip=Math.cos(mid)<0;if(flip)deg+=180;
+    const tg=el('g',{transform:`translate(${polar(rm,mid).join(',')}) rotate(${deg})`},g);
+    if(fsA>fsB){el('text',{x:0,y:-fsA*0.2,'text-anchor':'middle','font-size':fsA,fill:'#fff','font-weight':600},tg,name);
+      el('text',{x:0,y:fsA*0.95,'text-anchor':'middle','font-size':fsA,fill:'#ffe9a8'},tg,'⚭ '+sp);}
+    else el('text',{x:0,y:fsB*0.35,'text-anchor':'middle','font-size':fsB,fill:'#fff','font-weight':600},tg,one);}
+  // centre
+  const g=el('g',{class:'hit','data-id':focus,'data-act':'up'});
+  el('circle',{r:C,fill:'#eee',stroke:'#8a8a8a','stroke-width':2},g);
+  const name=nm(focus),sp=partnerTxt(focus);const f1=Math.min(20,200/(0.6*name.length)),f2=sp?Math.min(15,210/(0.58*(sp.length+2))):0;
+  el('text',{x:0,y:sp?-8:4,'text-anchor':'middle','font-size':f1,'font-weight':700,fill:'#1d2a3a'},g,name);
+  if(sp)el('text',{x:0,y:f2+8,'text-anchor':'middle','font-size':f2,fill:'#8a5a00'},g,'⚭ '+sp);
+  el('text',{x:0,y:62,'text-anchor':'middle','font-size':12,fill:'#555'},g,focus===ROOT||!upOf(focus)?'(root)':'(click: up one level)');
+  return`<div class="t">Fan chart</div>Each ring is one generation of descendants; arc size ∝ number of leaf descendants. Colours = branches from the centre person.<br>Click an arc to drill in · click the centre to go up one generation.`;}
+
+/* ---------- VIEW: descendant tree (collapsible) ---------- */
+function defaultCollapse(){collapsed.clear();const t=tidy(focus,kidsOf,99,false);for(const n of t.nodes)if(n.depth>=2&&n.kids.length)collapsed.add(n.id);}
+function drawTree(){const t=tidy(focus,kidsOf,99,true);const W=200,H=40,CW=240,RH=48;
+  for(const n of t.nodes){n.x=n.depth*CW;n.y=n.pos*RH;}
+  for(const n of t.nodes)if(n.parent){const p=n.parent,mx=p.x+W/2+(CW-W)/2;link(`M${p.x+W/2},${p.y}H${mx}V${n.y}H${n.x-W/2}`,colorOf(n.id),1.4);}
+  for(const n of t.nodes){const badge=n.all?(collapsed.has(n.id)?'＋'+n.all:'−'):'';
+    const g=card(n.x,n.y,W,H,n.id,{act:'toggle',badge});if(n.id===selected)g.querySelector('rect').setAttribute('stroke','#ffd600'),g.querySelector('rect').setAttribute('stroke-width',3);}
+  return`<div class="t">Descendant tree</div>Generations run left → right. Opens showing 3 generations. Click a card to expand / collapse its branch (＋n = hidden children). Use ▲ Up or the search to re-root.`;}
+
+/* ---------- VIEW: radial tree ---------- */
+function drawRadial(){const t=tidy(focus,kidsOf,99,false);const R=Math.max(150,t.leaves*14/(2*Math.PI)/Math.max(1,t.depth))*1;
+  const step=Math.max(140,t.leaves*12/(2*Math.PI*Math.max(1,t.depth)));
+  for(const n of t.nodes){n.a=-Math.PI/2+2*Math.PI*(n.pos+0.5)/t.leaves;n.r=n.depth*step;[n.x,n.y]=polar(n.r,n.a);}
+  if(t.nodes.length===1){t.root.x=t.root.y=0;}
+  for(const n of t.nodes)if(n.parent){const p=n.parent;const rm=(p.r+n.r)/2;const[c1x,c1y]=polar(rm,p.depth?p.a:n.a),[c2x,c2y]=polar(rm,n.a);
+    link(`M${p.x},${p.y}C${c1x},${c1y} ${c2x},${c2y} ${n.x},${n.y}`,colorOf(n.id),1.3);}
+  for(const n of t.nodes){const g=el('g',{class:'hit','data-id':n.id,'data-act':'focus'});
+    el('circle',{cx:n.x,cy:n.y,r:n.depth?7:16,fill:colorOf(n.id),stroke:n.id===focus?'#ffd600':'#1d2a3a','stroke-width':n.id===focus?3:1},g);
+    if(!n.depth){el('text',{x:0,y:-24,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#1d2a3a'},g,nm(n.id));continue;}
+    let deg=n.a*180/Math.PI;const flip=Math.cos(n.a)<0;const lbl=nm(n.id)+(partnerTxt(n.id)?' ⚭ '+partnerTxt(n.id):'');
+    const tg=el('g',{transform:`translate(${n.x},${n.y}) rotate(${flip?deg+180:deg})`},g);
+    el('text',{x:flip?-11:11,y:4,'text-anchor':flip?'end':'start','font-size':11,fill:'#1d2a3a'},tg,lbl);}
+  return`<div class="t">Radial tree</div>The centre person with descendants on concentric circles (one per generation). Click any dot or name to re-centre.`;}
+
+/* ---------- VIEW: ancestor (pedigree) chart ---------- */
+function drawPedigree(){const t=tidy(focus,parentsOf,99,false);const W=210,H=40,CW=250,RH=52;
+  for(const n of t.nodes){n.x=n.depth*CW;n.y=n.pos*RH;}
+  for(const n of t.nodes)if(n.parent){const p=n.parent,mx=p.x+W/2+(CW-W)/2;link(`M${p.x+W/2},${p.y}H${mx}V${n.y}H${n.x-W/2}`,'#6b7a90',1.4);}
+  for(const n of t.nodes)card(n.x,n.y,W,H,n.id);
+  // generation headers
+  for(let d=0;d<=t.depth;d++)el('text',{x:d*CW,y:-40,'text-anchor':'middle','font-size':13,'font-weight':600,fill:'#2b3a52'},vp,d===0?'Selected person':d===1?'Parents':d===2?'Grandparents':'Great-'.repeat(d-2)+'grandparents');
+  const note=t.depth===0?' (no parents are recorded for this person — try a younger person)':'';
+  return`<div class="t">Ancestor chart</div>Pedigree of the selected person: parents, grandparents and further ancestors to the right${note}. Click any card to make it the selected person.`;}
+
+/* ---------- VIEW: hourglass ---------- */
+let hourFull=false;
+function drawHour(){const W=170,H=38,VG=54;
+  // ancestors above: single column
+  const anc=[];(function upw(id,d){if(d>12)return;for(const p of parentsOf(id)){anc.push({id:p,d,from:id});}for(const p of parentsOf(id))upw(p,d+1);})(focus,1);
+  const seenA=new Set();const col=anc.filter(a=>!seenA.has(a.id)&&seenA.add(a.id)).sort((a,b)=>b.d-a.d);
+  let y=-VG-((col.length-1)*VG);const pos={};pos[focus]={x:0,y:0};
+  col.forEach(a=>{pos[a.id]={x:0,y};y+=VG;});
+  for(const a of col){const p=pos[a.id],c=pos[a.from];link(`M${p.x-W/2},${p.y}H${-W/2-18-a.d*6}V${c.y}H${c.x-W/2}`,'#6b7a90',1.3);}
+  col.forEach(a=>card(pos[a.id].x,pos[a.id].y,W,H,a.id));
+  card(0,0,W+30,H+8,focus);
+  // descendants below
+  const depth=hourFull?99:2;const t=tidy(focus,kidsOf,depth,false);const CW=W+14;
+  const off=t.root.pos;for(const n of t.nodes){n.x=(n.pos-off)*CW;n.y=n.depth*(VG+30);}
+  for(const n of t.nodes)if(n.parent){const p=n.parent,my=p.y+(n.y-p.y)/2+6;link(`M${p.x},${p.y+H/2+(p.depth?0:4)}V${my}H${n.x}V${n.y-H/2}`,colorOf(n.id),1.3);}
+  for(const n of t.nodes)if(n.depth)card(n.x,n.y,W,H,n.id);
+  el('text',{x:-W/2-30,y:-VG/2+4,'text-anchor':'end','font-size':12,fill:'#2b3a52','font-weight':600},vp,'▲ Ancestors');
+  el('text',{x:-W/2-30,y:VG+8,'text-anchor':'end','font-size':12,fill:'#2b3a52','font-weight':600},vp,'▼ Descendants');
+  const btn=el('g',{class:'hit','data-act':'hourtoggle','data-id':''});
+  el('rect',{x:W/2+40,y:-16,width:150,height:32,rx:6,fill:'#e0a526',stroke:'#1d2a3a'},btn);
+  el('text',{x:W/2+115,y:5,'text-anchor':'middle','font-size':13,'font-weight':600,fill:'#1d2a3a'},btn,hourFull?'Show 2 generations':'Expand all descendants');
+  return`<div class="t">Hourglass</div>Ancestors stacked in a single column above, the selected person in the middle, descendants spread below (2 generations; use the gold button to expand). Click any card to re-centre.`;}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-act="hourtoggle"]');if(g&&!moved){hourFull=!hourFull;render(true);}},true);
+
+/* ---------- VIEW: genogram ---------- */
+function symbol(x,y,id,big){const s=big?26:22;const g=el('g',{class:'hit','data-id':id,'data-act':'focus'});const p=P[id];
+  const fill=colorOf(id),st=id===focus?'#ffd600':'#1d2a3a',sw=id===focus?4:1.6;
+  if(p.s==='M')el('rect',{x:x-s,y:y-s,width:2*s,height:2*s,fill,stroke:st,'stroke-width':sw},g);
+  else if(p.s==='F')el('circle',{cx:x,cy:y,r:s,fill,stroke:st,'stroke-width':sw},g);
+  else el('path',{d:`M${x},${y-s}L${x+s},${y}L${x},${y+s}L${x-s},${y}Z`,fill,stroke:st,'stroke-width':sw},g);
+  if(p.d){el('path',{d:`M${x-s*.7},${y-s*.7}L${x+s*.7},${y+s*.7}M${x+s*.7},${y-s*.7}L${x-s*.7},${y+s*.7}`,stroke:'#dfe6ee','stroke-width':2.5},g);}
+  if(!blood.has(id))el('circle',{cx:x+s-4,cy:y-s+4,r:4,fill:'#ffe9a8',stroke:'#1d2a3a'},g);
+  // name label (wrapped into ≤2 lines)
+  const words=P[id].n.split(' ');let l1='',l2='';for(const w of words){if((l1+' '+w).trim().length<=14&&!l2)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim();}
+  const fs=Math.min(12,120/(0.58*Math.max(l1.length,l2.length,1)));
+  el('text',{x,y:y+s+14,'text-anchor':'middle','font-size':fs,fill:'#1d2a3a','font-weight':id===focus?700:500},g,l1);
+  if(l2)el('text',{x,y:y+s+14+fs+1,'text-anchor':'middle','font-size':fs,fill:'#1d2a3a'},g,l2);
+  return g;}
+function drawGeno(){const SP=130,Y0=-190,Y1=0,Y2=200,Y3=380;
+  const pf=P[focus].c[0]&&F[P[focus].c[0]];const sibs=pf?pf.k.slice():[focus];
+  const sps=spousesOf(focus);
+  // focus block: focus + spouses with their children underneath
+  const fams=sps.length?sps.map(s=>({sp:s.id,kids:F[s.f].k,f:s.f})):[{sp:null,kids:P[focus].f.flatMap(f=>F[f].k),f:null}];
+  const blockW=Math.max(sps.length+1,fams.reduce((a,b)=>a+Math.max(1,b.kids.length),0))*SP;
+  const idx=sibs.indexOf(focus);const xs={};
+  let x=-(idx)*SP-SP; sibs.forEach((s,i)=>{if(i<idx){xs[s]=-blockW/2-(idx-i)*SP+SP/2;}});
+  sibs.forEach((s,i)=>{if(i>idx)xs[s]=blockW/2+(i-idx)*SP-SP/2;});
+  // place focus & spouses
+  const unitX=[];const n=sps.length+1;const fx=-(n-1)*SP/2;xs[focus]=fx;sps.forEach((s,i)=>xs['sp'+i]=fx+(i+1)*SP);
+  // children: distribute under each couple
+  let cx=-blockW/2+SP/2;const kidPos=[];
+  fams.forEach((fm,i)=>{const px=fm.sp?(xs[focus]+xs['sp'+i])/2:xs[focus];const ks=fm.kids;const start=cx;
+    ks.forEach(k=>{kidPos.push({id:k,x:cx,px,fam:i});cx+=SP;});if(!ks.length)cx+=SP;fm.px=px;fm.x0=start;fm.x1=cx-SP;});
+  // sibling line + parents
+  const sx=sibs.map(s=>xs[s]);const sMin=Math.min(...sx,xs[focus]),sMax=Math.max(...sx,xs[focus]);
+  if(pf){const pm=(sMin+sMax)/2;const fa=pf.h,mo=pf.w;
+    if(fa&&mo){link(`M${pm-SP/2+24},${Y0}H${pm+SP/2-24}`,'#1d2a3a',2.2);}
+    link(`M${pm},${Y0}V${(Y0+Y1)/2}`,'#1d2a3a',1.8);link(`M${sMin},${(Y0+Y1)/2}H${sMax}`,'#1d2a3a',1.8);
+    sibs.forEach(s=>link(`M${xs[s]},${(Y0+Y1)/2}V${Y1-24}`,'#1d2a3a',1.8));
+    if(fa)symbol(fa&&mo?pm-SP/2:pm,Y0,fa);if(mo)symbol(fa&&mo?pm+SP/2:pm,Y0,mo);
+    // grandparents
+    [[fa,pm-SP/2],[mo,pm+SP/2]].forEach(([p,px])=>{if(!p)return;const gf=P[p].c[0]&&F[P[p].c[0]];if(!gf)return;const gx=px+(px<pm?-SP*0.55:SP*0.55);
+      const gp=[gf.h,gf.w].filter(Boolean);gp.forEach((q,i)=>{const qx=gx+(i-(gp.length-1)/2)*SP*0.8;symbol(qx,Y0-180,q);});
+      if(gp.length===2)link(`M${gx-SP*0.4+22},${Y0-180}H${gx+SP*0.4-22}`,'#1d2a3a',2);
+      link(`M${gx},${Y0-180}V${Y0-90}H${px}V${Y0-26}`,'#1d2a3a',1.5);});}
+  // marriage lines from focus to each spouse
+  sps.forEach((s,i)=>{const a=xs[focus],b=xs['sp'+i];el('path',{d:i?`M${a},${Y1-26}V${Y1-34-i*10}H${b}V${Y1-24}`:`M${a},${Y1}H${b}`,fill:'none',stroke:'#8a5a00','stroke-width':2.4});});
+  // children lines
+  fams.forEach((fm,i)=>{if(!fm.kids.length)return;const yb=i?Y1-34-i*10:Y1;link(`M${fm.px},${yb}V${(Y1+Y2)/2+20}`,'#1d2a3a',1.8);
+    link(`M${Math.min(fm.x0,fm.px)},${(Y1+Y2)/2+20}H${Math.max(fm.x1,fm.px)}`,'#1d2a3a',1.8);});
+  kidPos.forEach(k=>link(`M${k.x},${(Y1+Y2)/2+20}V${Y2-24}`,'#1d2a3a',1.8));
+  sibs.forEach(s=>{if(s!==focus)symbol(xs[s],Y1,s);});
+  symbol(xs[focus],Y1,focus,true);sps.forEach((s,i)=>symbol(xs['sp'+i],Y1,s.id));
+  kidPos.forEach(k=>{symbol(k.x,Y2,k.id);
+    // grandchildren count marker
+    const gk=kidsOf(k.id).length;if(gk){link(`M${k.x},${Y2+52}V${Y2+70}`,'#6b7a90',1.2);el('text',{x:k.x,y:Y2+84,'text-anchor':'middle','font-size':11,fill:'#2b3a52'},vp,gk+' child'+(gk>1?'ren':''));}});
+  return`<div class="t">Genogram</div>□ male · ○ female · ◇ sex unknown · ✕ deceased · small gold dot = married into the family · gold outline = selected. Brown lines = marriages; black lines = parent → child. Shows grandparents, parents, siblings, spouses and children. Click any symbol to re-centre.`;}
+
+/* ---------- VIEW: network (force-directed, everyone) ---------- */
+let NET=null;
+function buildNet(){const nodes=PO.map((id,i)=>({id,x:(Math.random()-0.5)*1200,y:(gen[id]||0)*150-450,vx:0,vy:0}));const ix={};nodes.forEach((n,i)=>ix[n.id]=i);
+  const edges=[];for(const f of FO){const x=F[f];if(x.h&&x.w)edges.push([ix[x.h],ix[x.w],'s']);for(const c of x.k){if(x.h)edges.push([ix[x.h],ix[c],'p']);if(x.w)edges.push([ix[x.w],ix[c],'p']);}}
+  // seeded positions by branch angle for stability
+  nodes.forEach(n=>{const b=branch[n.id]===undefined?0:branch[n.id];const a=(b+0.5)/10*2*Math.PI;const r=(gen[n.id]||0)*130+40+Math.random()*60;n.x=Math.cos(a)*r;n.y=Math.sin(a)*r;});
+  const N=nodes.length;for(let it=0;it<320;it++){const alpha=1-it/320;
+    for(let i=0;i<N;i++){const a=nodes[i];for(let j=i+1;j<N;j++){const b=nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+0.01;if(d2>90000)continue;const f=900/d2*alpha;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}}
+    for(const[i,j,t]of edges){const a=nodes[i],b=nodes[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1;const L=t==='s'?22:55;const f=(d-L)/d*0.08*alpha;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+    for(const n of nodes){n.vx-=n.x*0.002;n.vy-=n.y*0.002;n.x+=Math.max(-30,Math.min(30,n.vx));n.y+=Math.max(-30,Math.min(30,n.vy));n.vx*=0.55;n.vy*=0.55;}}
+  NET={nodes,edges,ix};}
+function drawNet(){if(!NET)buildNet();const{nodes,edges,ix}=NET;const fi=ix[focus];const nb=new Set([fi]);
+  for(const[i,j]of edges){if(i===fi)nb.add(j);if(j===fi)nb.add(i);}
+  for(const[i,j,t]of edges){const a=nodes[i],b=nodes[j];const on=i===fi||j===fi;
+    el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:on?(t==='s'?'#8a5a00':'#b00020'):(t==='s'?'#b8925a':'#8796ab'),'stroke-width':on?2.5:t==='s'?1.6:0.8,'stroke-dasharray':t==='s'?'4 2':'','stroke-opacity':on?1:0.7});}
+  for(const n of nodes){const i=ix[n.id];const g=el('g',{class:'hit','data-id':n.id,'data-act':'net'});const on=nb.has(i);
+    el('circle',{cx:n.x,cy:n.y,r:n.id===ROOT?10:i===fi?9:blood.has(n.id)?6:4.5,fill:colorOf(n.id),stroke:i===fi?'#ffd600':on?'#1d2a3a':'#dfe6ee','stroke-width':i===fi?3:1},g);
+    el('text',{x:n.x,y:n.y-(on?10:8),'text-anchor':'middle','font-size':on?(i===fi?12:9):5,'font-weight':on?600:400,fill:'#1d2a3a',opacity:on?1:0.85},g,P[n.id].n);}
+  return`<div class="t">Network</div>All ${PO.length} people as one connected web. Solid lines = parent → child, dashed brown = marriage. Large dots = blood descendants, small = married in; colours = the 10 root branches. Click a dot to highlight that person's direct connections (red/brown). Zoom in to read every name.`;}
+
+/* ---------- VIEW: relationship finder ---------- */
+const relA=document.getElementById('relA'),relB=document.getElementById('relB');
+const label=id=>`${nm(id)} [${id}]`;
+document.getElementById('dl').innerHTML=INDEX.map(x=>`<option value="${esc(label(x.id))}">`).join('');
+const idFrom=v=>{const m=/\[([^\]]+)\]\s*$/.exec(v||'');if(m&&P[m[1]])return m[1];const q=(v||'').trim().toLowerCase();const f=INDEX.find(x=>nm(x.id).toLowerCase()===q)||INDEX.find(x=>x.t.startsWith(q));return f&&q?f.id:null;};
+document.getElementById('relGo').onclick=()=>drawRel();
+document.getElementById('relSwap').onclick=()=>{const t=relA.value;relA.value=relB.value;relB.value=t;drawRel();};
+relA.addEventListener('change',()=>drawRel());relB.addEventListener('change',()=>drawRel());
+function ancDist(id){const m=new Map([[id,0]]);const q=[id];while(q.length){const c=q.shift();for(const p of parentsOf(c))if(!m.has(p)){m.set(p,m.get(c)+1);q.push(p);}}return m;}
+const ord=n=>['','first','second','third','fourth','fifth','sixth'][n]||n+'th';
+function term(a,b){ // what A is to B
+  if(a===b)return'the same person';const sx=P[a].s;const g=(m,f,n)=>sx==='M'?m:sx==='F'?f:n;
+  const A=ancDist(a),B=ancDist(b);let best=null;for(const[k,da]of A)if(B.has(k)){const s=da+B.get(k);if(!best||s<best.s)best={k,da,db:B.get(k),s};}
+  if(best){const{da,db}=best;const gg=n=>n>0?'great-'.repeat(n):'';
+    if(da===0)return db===1?g('father','mother','parent'):db===2?g('grandfather','grandmother','grandparent'):gg(db-2)+g('grandfather','grandmother','grandparent');
+    if(db===0)return da===1?g('son','daughter','child'):da===2?g('grandson','granddaughter','grandchild'):gg(da-2)+g('grandson','granddaughter','grandchild');
+    if(da===1&&db===1)return g('brother','sister','sibling');
+    if(da===1)return db===2?g('uncle','aunt','uncle/aunt'):gg(db-3)+'grand-'+g('uncle','aunt','uncle/aunt');
+    if(db===1)return (da>2?gg(da-3)+'grand-':'')+g('nephew','niece','nephew/niece');
+    const c=Math.min(da,db)-1,r=Math.abs(da-db);return ord(c)+' cousin'+(r?(r===1?' once':r===2?' twice':' '+r+' times')+' removed':'');}
+  return null;}
+function relText(a,b){let t=term(a,b);if(t)return`${nm(a)} is ${nm(b)}'s ${t}.`;
+  if(spousesOf(a).some(s=>s.id===b))return`${nm(a)} is ${nm(b)}'s ${P[a].s==='M'?'husband':P[a].s==='F'?'wife':'spouse'}.`;
+  for(const s of spousesOf(b)){t=term(a,s.id);if(t)return`${nm(a)} is the ${t} of ${nm(b)}'s spouse ${nm(s.id)} (in-law).`;}
+  for(const s of spousesOf(a)){t=term(s.id,b);if(t)return`${nm(a)} is the spouse of ${nm(s.id)}, who is ${nm(b)}'s ${t}.`;}
+  return`${nm(a)} and ${nm(b)} are connected through marriage — see the path below.`;}
+function path(a,b){const prev=new Map([[a,null]]);const q=[a];while(q.length){const c=q.shift();if(c===b)break;
+  const nb=[...parentsOf(c).map(x=>[x,'child of']),...kidsOf(c).map(x=>[x,'parent of']),...spousesOf(c).map(s=>[s.id,'spouse of'])];
+  for(const[x,r]of nb)if(!prev.has(x)){prev.set(x,{from:c,r});q.push(x);}}
+  if(!prev.has(b))return null;const out=[];let c=b;while(c!==a){const p=prev.get(c);out.unshift({id:c,r:p.r,from:p.from});c=p.from;}return out;}
+function drawRel(){if(view!=='rel'){return;}clear();const a=idFrom(relA.value)||focus,b=idFrom(relB.value)||ROOT;relA.value=label(a);relB.value=label(b);
+  const pth=path(a,b)||[];const W=230,H=42,GAP=78;
+  el('text',{x:0,y:-70,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#1d2a3a'},vp,relText(a,b));
+  el('text',{x:0,y:-48,'text-anchor':'middle','font-size':13,fill:'#2b3a52'},vp,`Shortest path: ${pth.length} step${pth.length===1?'':'s'}`);
+  // zig-zag column of cards
+  const seq=[{id:a}].concat(pth);let y=0;
+  seq.forEach((s,i)=>{const x=0;if(i){link(`M${x},${y-GAP+H/2}V${y-H/2}`,'#6b7a90',2);
+      el('text',{x:x+10,y:y-GAP/2+4,'font-size':12,fill:'#8a5a00','font-style':'italic'},vp,`${nm(seq[i-1].id)} is ${relWord(seq[i-1].id,s.id,s.r)}`);}
+    card(x,y,W,H,s.id,{act:'relpick'});y+=GAP;});
+  T.k=1;fit();
+  legend(`<div class="t">Relationship</div>Choose any two people (or use the search box to set Person B). Shows how they are related and the chain of parent / child / marriage links between them. Click a card to open it in the Fan chart.`);showInfo(a);}
+function relWord(x,y,r){const s=P[x].s;if(r==='child of')return(s==='M'?'son':s==='F'?'daughter':'child')+' of ↓';if(r==='parent of')return(s==='M'?'father':s==='F'?'mother':'parent')+' of ↓';return(s==='M'?'husband':s==='F'?'wife':'spouse')+' of ↓';}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-act="relpick"]');if(g&&!moved){e.stopPropagation();view='fan';setFocus(g.getAttribute('data-id'));}},true);
+
+/* ---------- VIEW: statistics ---------- */
+function drawStats(){const G={};for(const id of PO){const g=gen[id]===undefined?-1:gen[id];G[g]=G[g]||{b:0,s:0,d:0};blood.has(id)?G[g].b++:G[g].s++;if(P[id].d)G[g].d++;}
+  const gs=Object.keys(G).map(Number).sort((a,b)=>a-b);const maxV=Math.max(...gs.map(g=>G[g].b+G[g].s));const BW=560;
+  el('text',{x:0,y:-30,'font-size':18,'font-weight':700,fill:'#1d2a3a'},vp,'People per generation');
+  gs.forEach((g,i)=>{const y=i*40;const t=G[g];const wb=t.b/maxV*BW,ws=t.s/maxV*BW;
+    el('text',{x:-12,y:y+19,'text-anchor':'end','font-size':13,fill:'#1d2a3a'},vp,g<0?'Unplaced':'Generation '+(g+1));
+    el('rect',{x:0,y,width:wb,height:28,fill:'#1f3b73'});el('rect',{x:wb,y,width:ws,height:28,fill:'#a64b00'});
+    el('text',{x:wb+ws+8,y:y+19,'font-size':12,fill:'#1d2a3a'},vp,`${t.b} blood + ${t.s} spouses/in-laws · ${t.d} deceased`);});
+  let y0=gs.length*40+20;el('rect',{x:0,y:y0,width:14,height:14,fill:'#1f3b73'});el('text',{x:20,y:y0+12,'font-size':12},vp,'Blood descendants');
+  el('rect',{x:160,y:y0,width:14,height:14,fill:'#a64b00'});el('text',{x:180,y:y0+12,'font-size':12},vp,'Spouses & in-law relatives');
+  // branches
+  y0+=70;el('text',{x:0,y:y0,'font-size':18,'font-weight':700,fill:'#1d2a3a'},vp,`Branches from ${nm(ROOT)}`);
+  const kids=kidsOf(ROOT);const cnt=kids.map(k=>[...blood].filter(x=>x!==ROOT&&branch[x]===branch[k]).length);const mx=Math.max(...cnt);
+  kids.forEach((k,i)=>{const y=y0+20+i*40;const g=el('g',{class:'hit','data-id':k,'data-act':'focus'});
+    el('text',{x:-12,y:y+19,'text-anchor':'end','font-size':13,fill:'#1d2a3a'},g,nm(k));
+    el('rect',{x:0,y,width:cnt[i]/mx*BW,height:28,fill:colorOf(k)},g);
+    el('text',{x:cnt[i]/mx*BW+8,y:y+19,'font-size':12,fill:'#1d2a3a'},g,`${cnt[i]} blood members · ${kidsOf(k).length} child${kidsOf(k).length===1?'':'ren'}`);});
+  // donut living/deceased
+  const dead=PO.filter(id=>P[id].d).length,liv=PO.length-dead;const cx=BW+330,cy=110,r=95;const a=dead/PO.length*2*Math.PI-Math.PI/2;
+  el('text',{x:cx,y:-30,'text-anchor':'middle','font-size':18,'font-weight':700,fill:'#1d2a3a'},vp,'Recorded status');
+  el('path',{d:arcPath(55,r,-Math.PI/2,a),fill:'#455a64'});el('path',{d:arcPath(55,r,a,3*Math.PI/2),fill:'#2e7d32'});
+  vp.lastChild.setAttribute('transform',`translate(${cx},${cy})`);vp.children[vp.children.length-2].setAttribute('transform',`translate(${cx},${cy})`);
+  el('text',{x:cx,y:cy+6,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#1d2a3a'},vp,PO.length);
+  el('text',{x:cx,y:cy+r+26,'text-anchor':'middle','font-size':13,fill:'#455a64'},vp,`${dead} deceased (†)`);
+  el('text',{x:cx,y:cy+r+44,'text-anchor':'middle','font-size':13,fill:'#2e7d32'},vp,`${liv} living / not recorded`);
+  const multi=PO.filter(id=>spousesOf(id).length>1);
+  el('text',{x:cx,y:cy+r+84,'text-anchor':'middle','font-size':13,fill:'#1d2a3a'},vp,`${FO.length} families · ${blood.size} blood descendants`);
+  el('text',{x:cx,y:cy+r+102,'text-anchor':'middle','font-size':13,fill:'#1d2a3a'},vp,`${Math.max(...gs)+1} generations · ${multi.length} with 2+ spouses`);
+  return`<div class="t">Statistics</div>Family size by generation, size of each of the ${kids.length} branches founded by the root couple's children, and recorded deceased status. Click a branch bar to open it.`;}
+
+
+/* ---------- landing page ---------- */
+const VDESC={fan:'Circular chart of every generation',tree:'Expandable left-to-right tree',radial:'Descendants on concentric circles',pedigree:'Parents, grandparents and beyond',hour:'Ancestors above, descendants below',geno:'Symbols for family units',net:'Everyone as one connected web',rel:'How any two people are related',stats:'Numbers by generation and branch'};
+function buildHome(){const kids=kidsOf(ROOT);const dead=PO.filter(id=>P[id].d).length;const gens=Math.max(...[...blood].map(x=>gen[x]))+1;
+  const cnt=kids.map(k=>[...blood].filter(x=>x!==ROOT&&branch[x]===branch[k]).length);const mx=Math.max(...cnt);
+  const G={};for(const id of blood)G[gen[id]]=(G[gen[id]]||0)+1;const bigG=Object.keys(G).sort((a,b)=>G[b]-G[a])[0];
+  const youngest=[...blood].filter(x=>gen[x]===gens-1).map(nm);
+  const big=kids[cnt.indexOf(mx)];const inl=PO.length-blood.size;
+  const SC=['#1f3b73','#0b7a75','#a64b00','#7a1f8f','#2e7d32','#b00020'];
+  const stats=[[PO.length,'people recorded'],[FO.length,'families'],[blood.size,'blood descendants'],[inl,'spouses & in-laws'],[gens,'generations'],[dead,'deceased (†)']];
+  document.getElementById('home').innerHTML=`<div class="wrap"><div class="hero"><div class="eyebrow">Family tree · ${gens} generations</div>
+   <h1>Mangalathu Family</h1><div class="couple">Descendants of ${esc(nm(ROOT))} ⚭ ${esc(partnerTxt(ROOT))}</div>
+   <div class="tag">An interactive record of the Mangalathu family. It links ${PO.length} people across ${gens} generations through parents, children and marriages.</div>
+   <button class="start" data-home-v="fan">Explore the family tree →</button></div>
+   <div class="stats">${stats.map((x,i)=>`<div class="stat" style="background:${SC[i]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+   <h2>Family summary</h2><div class="summary">
+   The family begins with <b>${esc(nm(ROOT))}</b> and <b>${esc(partnerTxt(ROOT))}</b>, whose <b>${kids.length} children</b> each founded a branch: ${kids.map(k=>esc(P[k].n)).join(', ')}.
+   Together the branches hold <b>${blood.size} blood descendants</b>, and <b>${inl} spouses and in-law relatives</b> have joined the family through marriage.
+   The largest branch is <b>${esc(P[big].n)}'s</b>, with ${mx} descendants, and generation ${+bigG+1} is the largest, with ${G[bigG]} blood members.
+   The youngest recorded generation (generation ${gens}) includes ${youngest.slice(0,6).map(esc).join(', ')}${youngest.length>6?' and '+(youngest.length-6)+' others':''}.
+   ${dead} people are marked as deceased (†).</div>
+   <h2>The ${kids.length} branches</h2><div class="branches">${kids.map((k,i)=>`<div class="br" data-home-id="${k}" style="background:${PAL[i%PAL.length]}"><div class="n">${esc(nm(k))}</div><div class="s">⚭ ${esc(partnerTxt(k)||'—')}</div><div class="bar"><i style="width:${Math.max(4,cnt[i]/mx*100)}%"></i></div><div class="c">${cnt[i]} descendants · ${kidsOf(k).length} child${kidsOf(k).length===1?'':'ren'}</div></div>`).join('')}</div>
+   <h2>Ways to explore</h2><div class="views">${VIEWS.filter(v=>v[0]!=='home').map(([k,l])=>`<div class="vw" data-home-v="${k}"><b>${l}</b><span>${VDESC[k]}</span></div>`).join('')}</div>
+   </div>`;}
+document.getElementById('home').addEventListener('click',e=>{const v=e.target.closest('[data-home-v]'),b=e.target.closest('[data-home-id]');
+  if(b){focus=b.getAttribute('data-home-id');selected=focus;showInfo(focus);goView('fan');}else if(v){focus=ROOT;showInfo(focus);goView(v.getAttribute('data-home-v'));}});
+function goView(v){view=v;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));if(v==='tree')defaultCollapse();render(true);}
+/* ---------- render ---------- */
+function clear(){while(vp.firstChild)vp.removeChild(vp.firstChild);hideTip();}
+function legend(h){document.getElementById('legend').innerHTML=h;}
+function layout(){const th=document.getElementById('top').offsetHeight;const relH=view==='rel'?44:0;
+  document.getElementById('crumbs').style.top=(th+4)+'px';document.getElementById('tools').style.top=(th+6)+'px';
+  const rel=document.getElementById('rel');rel.style.top=(th+46)+'px';rel.style.display=view==='rel'?'flex':'none';
+  svg.style.top=(th+44+relH)+'px';svg.style.height=(innerHeight-th-44-relH)+'px';svg.setAttribute('width',innerWidth);svg.setAttribute('height',innerHeight-th-44-relH);}
+const DRAW={fan:drawFan,tree:drawTree,radial:drawRadial,pedigree:drawPedigree,hour:drawHour,geno:drawGeno,net:drawNet,stats:drawStats};
+function render(refit=true){const H=view==='home';const hm=document.getElementById('home');
+  for(const i of ['chart','tools','crumbs','legend','info'])document.getElementById(i).style.visibility=H?'hidden':'visible';
+  if(H){layout();hm.style.top=document.getElementById('top').offsetHeight+'px';hm.style.display='block';document.getElementById('rel').style.display='none';hideTip();return;}hm.style.display='none';if(view==='stats'||view==='rel'){infoEl.classList.add('min');document.getElementById('infoT').textContent='+';}layout();crumbs();if(view==='rel'){drawRel();return;}clear();const h=DRAW[view]();legend(h);if(refit)fit(view==='fan'?0.96:0.94);}
+function setFocus(id,o={}){if(!P[id])return;const prev=focus;focus=id;selected=id;showInfo(id);
+  if(view==='tree'&&o.search){defaultCollapse();}
+  if(view==='rel'){relA.value=label(id);}
+  if(o.keep){const t={...T};render(false);T=t;apply();return;}
+  if(view==='tree'&&!o.search&&prev!==id)defaultCollapse();
+  render(true);
+  if(o.search&&view==='net'){centerOn(id,2.2);}}
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" class="${k===view?'on':''}">${l}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;
+  tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(view==='tree')defaultCollapse();render(true);});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>render(true),150);});
+buildHome();showInfo(focus);render(true);
+</script>
+</body>
+</html>
