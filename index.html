@@ -16,6 +16,9 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",Roboto,Ari
 #tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto;max-width:100%;scrollbar-width:thin}
 #tabs button{background:#3d5070;color:#e6ecf4;border:1px solid #556b8f;border-radius:6px;padding:6px 9px;font-size:13px;cursor:pointer;white-space:nowrap}
 #tabs button.on{background:#e0a526;color:#1d2a3a;border-color:#e0a526;font-weight:600}
+/* The GEDCOM maintenance control is hidden until the private keyboard shortcut is used. */
+#gedUpdateBtn{display:none}
+#gedUpdateBtn.ged-update-visible{display:inline-flex;align-items:center}
 #tools{position:fixed;right:10px;z-index:15;display:flex;gap:5px}
 #tools button{min-width:36px;height:34px;border-radius:6px;border:1px solid #8796ab;background:#2b3a52;color:#f1f4f8;font-size:15px;cursor:pointer;padding:0 9px}
 #crumbs{position:fixed;left:10px;right:250px;z-index:14;font-size:12.5px;color:#2b3a52;white-space:nowrap;overflow-x:auto;padding:4px 0}
@@ -81,7 +84,7 @@ svg text{user-select:none;-webkit-user-select:none}
   <h1>Mangalathu Family</h1>
   <div id="searchWrap"><input id="search" placeholder="Search name…" autocomplete="off"><div id="results" style="display: none;"></div></div>
   <div id="tabs"><button data-v="home" class="on">Home</button><button data-v="index" class="">Name index</button><button data-v="fan" class="">Fan chart</button><button data-v="tree" class="">Descendant tree</button><button data-v="radial" class="">Radial tree</button><button data-v="pedigree" class="">Ancestor chart</button><button data-v="hour" class="">Hourglass</button><button data-v="geno" class="">Genogram</button><button data-v="rel" class="">Relationship</button><button data-v="stats" class="">Statistics</button></div>
-  <button id="gedUpdateBtn" type="button" style="background:#e0a526;color:#1d2a3a;border:1px solid #e0a526;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap">Update from GEDCOM</button>
+  <button id="gedUpdateBtn" type="button" aria-hidden="false" title="Update from GEDCOM (Alt+Shift+U)" style="background:#e0a526;color:#1d2a3a;border:1px solid #e0a526;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap" class="ged-update-visible">Update from GEDCOM</button>
   <input id="gedFileInput" type="file" accept=".ged,.gedcom,text/plain" hidden="">
 </div>
 <div id="crumbs" style="visibility: hidden; top: 58px;"></div>
@@ -112,7 +115,7 @@ svg text{user-select:none;-webkit-user-select:none}
    Together the branches hold <b>270 blood descendants</b>, and <b>184 spouses and in-law relatives</b> have joined the family through marriage.
    The largest branch is <b>Kunjan's</b>, with 103 descendants, and generation 5 is the largest, with 88 blood members.
    The youngest recorded generation (generation 7) includes Aditya Karthikeyan, Yuvan, Dhyuthi, Sia Ananthu, Dev Bhatnagar, Gayathri and 21 others.
-   106 people are marked as deceased (†).</div>
+   106 people are marked as deceased (†). The Mangalathu family is also proud to have <b>11 Doctors</b> presently among its members.<br><br>The Mangalathu family takes immense pride in its members serving our nation across diverse fields, from <b>ISRO and Civil Services to Defence, Police, Judiciary, Politics, Education, Healthcare, Engineering, Science, Technology, Literature and Social Reform</b>. We are particularly proud of distinguished personalities like <b>Professor M. K. Sanu</b>, whose invaluable contributions to Malayalam literature, education and society have left a lasting legacy. Our family members continue to uphold the values of excellence, dedication and service, contributing towards building a stronger, better and more progressive India.</div>
    <h2>The 8 branches</h2><div class="branches"><div class="br" data-home-id="I26" style="background:#1f3b73"><div class="n">Kunjan †</div><div class="s">⚭ Kai † &amp; Parvathy †</div><div class="bar"><i style="width:100%"></i></div><div class="c">103 descendants · 3 children</div></div><div class="br" data-home-id="I41" style="background:#0b7a75"><div class="n">Krishnan MC †</div><div class="s">⚭ Echiramma †</div><div class="bar"><i style="width:36.89320388349515%"></i></div><div class="c">38 descendants · 1 child</div></div><div class="br" data-home-id="I44" style="background:#a64b00"><div class="n">Koma †</div><div class="s">⚭ Ayyappan †</div><div class="bar"><i style="width:21.35922330097087%"></i></div><div class="c">22 descendants · 5 children</div></div><div class="br" data-home-id="I45" style="background:#7a1f8f"><div class="n">Vava †</div><div class="s">⚭ Kunjupillai (Vava) †</div><div class="bar"><i style="width:62.13592233009708%"></i></div><div class="c">64 descendants · 3 children</div></div><div class="br" data-home-id="I46" style="background:#2e7d32"><div class="n">Kesavan †</div><div class="s">⚭ Bhavani †</div><div class="bar"><i style="width:6.796116504854369%"></i></div><div class="c">7 descendants · 1 child</div></div><div class="br" data-home-id="I47" style="background:#b00020"><div class="n">Sankaran †</div><div class="s">⚭ Kunjamma †</div><div class="bar"><i style="width:6.796116504854369%"></i></div><div class="c">7 descendants · 3 children</div></div><div class="br" data-home-id="I48" style="background:#455a64"><div class="n">Govindan †</div><div class="s">⚭ Meenakshi †</div><div class="bar"><i style="width:20.388349514563107%"></i></div><div class="c">21 descendants · 5 children</div></div><div class="br" data-home-id="I49" style="background:#6d4c41"><div class="n">Ammukunju †</div><div class="s">⚭ Kunjupillai Ammukunju</div><div class="bar"><i style="width:6.796116504854369%"></i></div><div class="c">7 descendants · 1 child</div></div></div>
    <h2>Ways to explore</h2><div class="views"><div class="vw" data-home-v="index"><b>Name index</b><span>Alphabetical list of every family member</span></div><div class="vw" data-home-v="fan"><b>Fan chart</b><span>Circular chart of every generation</span></div><div class="vw" data-home-v="tree"><b>Descendant tree</b><span>Expandable left-to-right tree</span></div><div class="vw" data-home-v="radial"><b>Radial tree</b><span>Descendants on concentric circles</span></div><div class="vw" data-home-v="pedigree"><b>Ancestor chart</b><span>Parents, grandparents and beyond</span></div><div class="vw" data-home-v="hour"><b>Hourglass</b><span>Ancestors above, descendants below</span></div><div class="vw" data-home-v="geno"><b>Genogram</b><span>Symbols for family units</span></div><div class="vw" data-home-v="rel"><b>Relationship</b><span>How any two people are related</span></div><div class="vw" data-home-v="stats"><b>Statistics</b><span>Numbers by generation and branch</span></div></div>
    </div></div>
@@ -123,6 +126,17 @@ svg text{user-select:none;-webkit-user-select:none}
 (function(){
  const btn=document.getElementById('gedUpdateBtn');
  const input=document.getElementById('gedFileInput');
+ // Alt+Shift+U toggles the maintenance button; it stays hidden on normal page loads.
+ document.addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName||'').toLowerCase();
+  if(e.altKey&&e.shiftKey&&!e.ctrlKey&&e.key.toLowerCase()==='u'&&
+     !e.repeat&&!['input','textarea','select'].includes(tag)&&!e.target.isContentEditable){
+   e.preventDefault();
+   const visible=btn.classList.toggle('ged-update-visible');
+   btn.setAttribute('aria-hidden',String(!visible));
+   if(visible)btn.focus();
+  }
+ });
  btn.addEventListener('click',()=>input.click());
  input.addEventListener('change',async()=>{
   const file=input.files[0]; if(!file)return;
@@ -582,7 +596,7 @@ function drawStats(){const G={};for(const id of PO){const g=gen[id]===undefined?
 
 /* ---------- landing page ---------- */
 const VDESC={index:'Alphabetical list of every family member',fan:'Circular chart of every generation',tree:'Expandable left-to-right tree',radial:'Descendants on concentric circles',pedigree:'Parents, grandparents and beyond',hour:'Ancestors above, descendants below',geno:'Symbols for family units',net:'Everyone as one connected web',rel:'How any two people are related',stats:'Numbers by generation and branch'};
-function buildHome(){const kids=kidsOf(ROOT);const dead=PO.filter(id=>P[id].d).length;const gens=Math.max(...[...blood].map(x=>gen[x]))+1;
+function buildHome(){const kids=kidsOf(ROOT);const dead=PO.filter(id=>P[id].d).length;const doctorCount=PO.filter(id=>!P[id].d&&/^Dr\b\.?/i.test((P[id].n||'').trim())).length;const gens=Math.max(...[...blood].map(x=>gen[x]))+1;
   const cnt=kids.map(k=>[...blood].filter(x=>x!==ROOT&&branch[x]===branch[k]).length);const mx=Math.max(...cnt);
   const G={};for(const id of blood)G[gen[id]]=(G[gen[id]]||0)+1;const bigG=Object.keys(G).sort((a,b)=>G[b]-G[a])[0];
   const youngest=[...blood].filter(x=>gen[x]===gens-1).map(nm);
@@ -599,7 +613,7 @@ function buildHome(){const kids=kidsOf(ROOT);const dead=PO.filter(id=>P[id].d).l
    Together the branches hold <b>${blood.size} blood descendants</b>, and <b>${inl} spouses and in-law relatives</b> have joined the family through marriage.
    The largest branch is <b>${esc(P[big].n)}'s</b>, with ${mx} descendants, and generation ${+bigG+1} is the largest, with ${G[bigG]} blood members.
    The youngest recorded generation (generation ${gens}) includes ${youngest.slice(0,6).map(esc).join(', ')}${youngest.length>6?' and '+(youngest.length-6)+' others':''}.
-   ${dead} people are marked as deceased (†).</div>
+   ${dead} people are marked as deceased (†). The Mangalathu family is also proud to have <b>${doctorCount} Doctor${doctorCount===1?'':'s'}</b> presently among its members.<br><br>The Mangalathu family takes immense pride in its members serving our nation across diverse fields, from <b>ISRO and Civil Services to Defence, Police, Judiciary, Politics, Education, Healthcare, Engineering, Science, Technology, Literature and Social Reform</b>. We are particularly proud of distinguished personalities like <b>Professor M. K. Sanu</b>, whose invaluable contributions to Malayalam literature, education and society have left a lasting legacy. Our family members continue to uphold the values of excellence, dedication and service, contributing towards building a stronger, better and more progressive India.</div>
    <h2>The ${kids.length} branches</h2><div class="branches">${kids.map((k,i)=>`<div class="br" data-home-id="${k}" style="background:${PAL[i%PAL.length]}"><div class="n">${esc(nm(k))}</div><div class="s">⚭ ${esc(partnerTxt(k)||'—')}</div><div class="bar"><i style="width:${Math.max(4,cnt[i]/mx*100)}%"></i></div><div class="c">${cnt[i]} descendants · ${kidsOf(k).length} child${kidsOf(k).length===1?'':'ren'}</div></div>`).join('')}</div>
    <h2>Ways to explore</h2><div class="views">${VIEWS.filter(v=>v[0]!=='home').map(([k,l])=>`<div class="vw" data-home-v="${k}"><b>${l}</b><span>${VDESC[k]}</span></div>`).join('')}</div>
    </div>`;}
