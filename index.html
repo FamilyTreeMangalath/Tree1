@@ -84,7 +84,7 @@ svg text{user-select:none;-webkit-user-select:none}
   <h1>Mangalathu Family</h1>
   <div id="searchWrap"><input id="search" placeholder="Search name…" autocomplete="off"><div id="results" style="display: none;"></div></div>
   <div id="tabs"><button data-v="home" class="on">Home</button><button data-v="index" class="">Name index</button><button data-v="fan" class="">Fan chart</button><button data-v="tree" class="">Descendant tree</button><button data-v="radial" class="">Radial tree</button><button data-v="pedigree" class="">Ancestor chart</button><button data-v="hour" class="">Hourglass</button><button data-v="geno" class="">Genogram</button><button data-v="rel" class="">Relationship</button><button data-v="stats" class="">Statistics</button></div>
-  <button id="gedUpdateBtn" type="button" aria-hidden="false" title="Update from GEDCOM (Alt+Shift+U)" style="background:#e0a526;color:#1d2a3a;border:1px solid #e0a526;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap" class="ged-update-visible">Update from GEDCOM</button>
+  <button id="gedUpdateBtn" type="button" aria-hidden="true" title="Update from GEDCOM (Alt+Shift+U)" style="background:#e0a526;color:#1d2a3a;border:1px solid #e0a526;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap" class="">Update from GEDCOM</button>
   <input id="gedFileInput" type="file" accept=".ged,.gedcom,text/plain" hidden="">
 </div>
 <div id="crumbs" style="visibility: hidden; top: 58px;"></div>
@@ -144,6 +144,9 @@ svg text{user-select:none;-webkit-user-select:none}
    const ged=await file.text(), data=parseGedcom(ged);
    if(!Object.keys(data.P).length)throw new Error('No INDI (individual) records found.');
    if(!confirm('Found '+data.po.length+' people and '+data.fo.length+' families. Create an updated copy of this website?'))return;
+   // Hide the maintenance button before capturing the updated HTML, so it is hidden in the downloaded copy too.
+   btn.classList.remove('ged-update-visible');
+   btn.setAttribute('aria-hidden','true');
    const doc='<!DOCTYPE html>'+document.documentElement.outerHTML;
    const json=JSON.stringify(data).replace(/</g,'\\u003c');
    const updated=doc.replace(/(<script id="family-data" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);
